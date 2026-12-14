@@ -16,6 +16,25 @@ Use it to capture:
 
 Write concrete entries so future agents can continue work without replaying prior terminal sessions.
 
+## 2026-12-14 - Explicitly Enable Cloudflare Workers Preview URLs
+
+Status: done locally and pushed to PR #59
+
+Summary:
+
+- diagnosed missing Preview URL on PR #59: `wrangler@4.168.0` (introduced in PR #58) sends `Cloudflare-Workers-Script-Api-Date: 2025-08-01` in `subdomainDeploy`; because `wrangler.jsonc` declares custom `routes` (`sorcererxw.com`) without explicit `workers_dev` or `preview_urls`, merging PR #58 defaulted `workers_dev` to `false` and automatically disabled remote `previews_enabled` on Cloudflare
+- explicitly set `"workers_dev": false` and `"preview_urls": true` in `wrangler.jsonc` so production `wrangler deploy` keeps `blog.xw.workers.dev` disabled while keeping `<version/branch>-blog.xw.workers.dev` Preview URLs enabled
+
+Files:
+
+- Updated: `wrangler.jsonc`, `docs/task-ledger.md`
+
+Verification:
+
+- `pnpm build`: PASS (`dist/server/wrangler.json` confirmed `{ workers_dev: false, preview_urls: true }`).
+- `pnpm exec wrangler deploy --dry-run`: PASS.
+- `git diff --check`: PASS.
+
 ## 2026-12-14 - Update Projects Catalog for bri.so, positionbar.com, and spelltip.com
 
 Status: done locally
