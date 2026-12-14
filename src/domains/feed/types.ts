@@ -48,7 +48,7 @@ export type FeedRichTextSegment = {
 export type FeedItem = {
   id: string;
   type: FeedItemType;
-  source: "notion" | SocialSource;
+  source: "local" | "notion" | SocialSource;
   title: string;
   summary: string;
   summaryRichText?: FeedRichTextSegment[];

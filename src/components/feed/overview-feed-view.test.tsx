@@ -114,7 +114,7 @@ describe("OverviewFeed", () => {
     expect(markup.indexOf("Feed item summary")).toBeLessThan(markup.indexOf("May 1, 2026"));
   });
 
-  it("renders Notion project emoji before the overview title", () => {
+  it("renders project emoji before the overview title", () => {
     const markup = renderToStaticMarkup(
       <OverviewFeed
         initialFilter={{ type: "projects" }}
@@ -123,6 +123,7 @@ describe("OverviewFeed", () => {
             destination: { kind: "external", href: "https://example.com/project" },
             id: "project:one",
             metaLabel: "Project",
+            source: "local",
             title: "Project One",
             titleEmoji: "◇",
             type: "projects",

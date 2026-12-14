@@ -109,6 +109,27 @@ describe("ProjectsList", () => {
     expect(markup).toContain('href="https://example.com/short"');
   });
 
+  it("renders projects without an external URL as non-clickable cards", () => {
+    const markup = renderToStaticMarkup(
+      <ProjectsList
+        items={[
+          {
+            id: "unlinked-project",
+            title: "Unlinked Project",
+            description: "Work in progress",
+            url: "",
+            emoji: "🍌",
+          },
+        ]}
+      />,
+    );
+
+    expect(markup).toContain("Unlinked Project");
+    expect(markup).toContain("Work in progress");
+    expect(markup).not.toContain("<a ");
+    expect(markup).not.toContain("Visit project ↗");
+  });
+
   it("renders an explicit empty state when no projects exist", () => {
     const markup = renderToStaticMarkup(<ProjectsList items={[]} />);
 

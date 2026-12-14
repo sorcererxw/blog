@@ -22,7 +22,16 @@ vi.mock("@/domains/article/list-articles", () => ({
 }));
 
 vi.mock("@/domains/projects/list-projects", () => ({
-  listProjects: vi.fn(async () => []),
+  listProjects: vi.fn(() => [
+    {
+      description: "Local project summary.",
+      emoji: "🧪",
+      id: "local-project",
+      period: new Date("2026-05-17T00:00:00.000Z"),
+      title: "Local Project",
+      url: "https://example.com/local-project",
+    },
+  ]),
 }));
 
 vi.mock("@/domains/social/x-sync", () => ({
@@ -40,7 +49,6 @@ vi.mock("@/integrations/kv/provider-wrappers", () => ({
   })),
   withCachedArticleSource: vi.fn((source) => source),
   withCachedHomeSource: vi.fn((source) => source),
-  withCachedProjectSource: vi.fn((source) => source),
   withCachedThoughtProvider: vi.fn((provider) => provider),
 }));
 
@@ -59,8 +67,14 @@ describe("loadHomePageData", () => {
     expect(mocks.loadNotionHomePage).toHaveBeenCalledTimes(1);
     expect(result.seo.description).toBe("Home intro description");
     expect(result.seo.title).toBe("sorcererxw");
-    expect(result.feedItems).toHaveLength(1);
+    expect(result.feedItems).toHaveLength(2);
     expect(result.feedItems[0]?.title).toBe("TanStack Migration");
+    expect(result.feedItems[1]).toMatchObject({
+      id: "project:local-project",
+      source: "local",
+      title: "Local Project",
+      type: "projects",
+    });
     expect(result.seo.structuredData.length).toBeGreaterThanOrEqual(3);
   });
 });

@@ -227,7 +227,7 @@ The Profile Hero is sourced from one fixed Notion Profile Page, not a profile da
 
 The fixed Profile Hero page id is provided by Wrangler `vars.NOTION_INTRO_PAGE_ID`.
 
-Blog Entries are sourced from the Notion database id provided by Wrangler `vars.NOTION_BLOG_DATABASE_ID`. Projects are sourced from the Notion database id provided by Wrangler `vars.NOTION_PROJECTS_DATABASE_ID`. A Blog Entry's Notion page cover is part of the public content model and should be preserved for both Overview Feed media previews and `/articles/[slug]` detail hero images.
+Blog Entries are sourced from the Notion database id provided by Wrangler `vars.NOTION_BLOG_DATABASE_ID`. Projects were originally sourced from Notion (`vars.NOTION_PROJECTS_DATABASE_ID`) and are now superseded by `docs/specs/2026-12-14-local-projects-convergence-design.md`, which moves Projects into the repository-owned catalog `src/content/projects.ts`. A Blog Entry's Notion page cover is part of the public content model and should be preserved for both Overview Feed media previews and `/articles/[slug]` detail hero images.
 
 The Profile Hero renders the full Notion Profile Page content rather than extracting only a small whitelist of fields. The renderer should still preserve the role of the surface as a Profile Hero, not an article-detail page.
 

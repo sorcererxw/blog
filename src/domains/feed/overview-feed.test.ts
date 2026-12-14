@@ -80,7 +80,7 @@ describe("overview feed", () => {
       "project:https://example.com/project",
     ]);
     expect(feed.map((item) => item.type)).toEqual(["social", "writing", "social", "projects"]);
-    expect(feed.map((item) => item.source)).toEqual(["x", "notion", "telegram", "notion"]);
+    expect(feed.map((item) => item.source)).toEqual(["x", "notion", "telegram", "local"]);
     expect(feed.map((item) => item.titleEmoji ?? null)).toEqual([null, "✦", null, "◇"]);
   });
 
@@ -88,7 +88,7 @@ describe("overview feed", () => {
     const untimed: FeedItem = {
       id: "untimed",
       type: "projects",
-      source: "notion",
+      source: "local",
       title: "Untimed",
       summary: "",
       displayedAt: null,
@@ -139,9 +139,11 @@ describe("overview feed", () => {
   });
 
   it("uses project external targets when present and keeps untimed projects at the bottom", () => {
-    const linked = projectToFeedItem(project());
+    const linked = projectToFeedItem(project({ id: "sample-project" }));
     const unlinked = projectToFeedItem(project({ title: "No link", url: "" }));
 
+    expect(linked.id).toBe("project:sample-project");
+    expect(linked.source).toBe("local");
     expect(linked.destination).toEqual({
       kind: "external",
       href: "https://example.com/project",

@@ -84,9 +84,9 @@ export const projectToFeedItem = (project: ProjectListItem): FeedItem => {
       } as const);
 
   return {
-    id: `project:${project.url || project.title}`,
+    id: `project:${project.id || project.url || project.title}`,
     type: "projects",
-    source: "notion",
+    source: "local",
     title: project.title,
     summary: project.description,
     titleEmoji: project.emoji,

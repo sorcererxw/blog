@@ -16,6 +16,75 @@ Use it to capture:
 
 Write concrete entries so future agents can continue work without replaying prior terminal sessions.
 
+## 2026-12-14 - Update Projects Catalog for bri.so, positionbar.com, and spelltip.com
+
+Status: done locally
+
+Summary:
+
+- inspected live metadata/pages on `https://bri.so/`, `https://positionbar.com/`, and `https://spelltip.com/`, plus launch announcements on `sorcererxw.com` / X (`@sorcererxw`)
+- updated `bri` in `src/content/projects.ts` from the legacy agent-feeds description to its current RSS-to-podcast positioning (`🎙️`, `"Too many unread feeds? Bri turns them into podcasts, so you can keep up anywhere."`)
+- added `positionbar` (`📊`, `https://positionbar.com/`, `period: "2026-11-24"`, macOS menu bar read-only multi-account portfolio tracker)
+- added `spelltip` (`🪄`, `https://spelltip.com/`, `period: "2026-12-06"`, interactive demos for exact UI/UX/visual/game-feel/architecture terms)
+- updated catalog assertions in `src/domains/projects/list-projects.test.ts` (15 total projects: 10 timed, 5 undated)
+
+Files:
+
+- Updated: `src/content/projects.ts`, `src/domains/projects/list-projects.test.ts`, `docs/verification.md`, `docs/task-ledger.md`
+
+Verification:
+
+- `pnpm test`: PASS (`40` files, `145` tests).
+- `pnpm typecheck`: PASS (`0` errors).
+- `pnpm lint`: PASS (`0` errors, `0` warnings).
+- `pnpm build`: PASS (`2.13s`).
+- Local Cloudflare Worker (`wrangler dev --config dist/server/wrangler.json --port 3329`) HTTP check on `/?type=projects`: PASS (`200`, `15` project cards, top entries `🪄SpellTip` `Dec 6, 2026`, `📊PositionBar` `Nov 24, 2026`, `🧪荒诞函数` `Aug 5, 2026`, `🎙️Bri` `May 18, 2026`).
+- `git diff --check`: PASS.
+
+## 2026-12-14 - Converge Projects from Notion into Repository
+
+Status: done locally
+
+Summary:
+
+- queried the live Notion Projects database (`63605072597640c4b666cd334b428aee`) and confirmed all 13 public projects had zero page body blocks
+- authored design spec (`docs/specs/2026-12-14-local-projects-convergence-design.md`) and plan (`docs/plans/2026-12-14-local-projects-convergence.md`)
+- created repository-owned typed catalog `src/content/projects.ts` with all 13 migrated projects; migrated the 5 projects whose Notion `Period` was `null` with `period: null` (fixing the legacy `new Date(0)` / `Jan 1, 1970` display bug so they render as `"Undated"` at the bottom of the feed) and migrated `WHAT THE JIKE!` (whose Notion `Link` was `null`) with `url: null` so it renders as a non-clickable feed item instead of linking to a private `app.notion.com` URL
+- refactored `src/domains/projects/types.ts` and `src/domains/projects/list-projects.ts` into a synchronous, validated local domain use case (`ProjectEntry` -> `ProjectListItem`, unique-id and ISO-date checks, timed-newest-first then undated ordering)
+- updated `src/domains/feed/types.ts` and `src/domains/feed/overview-feed.ts` so `projectToFeedItem()` emits `source: "local"` and `id: \`project:${project.id || project.url || project.title}\``
+- updated `src/server-handlers/home-data.ts` to call `listProjects()` directly without Notion or KV caching
+- deleted `src/integrations/notion/projects.ts`, `src/integrations/notion/projects.test.ts`, and `src/integrations/kv/projects-cache.ts`; removed `withCachedProjectSource` and `key.projects` from `src/integrations/kv/provider-wrappers.ts`
+- updated `src/components/projects/projects-list.tsx` to remove Notion-specific empty-state copy and gracefully render projects without an external URL
+- removed `NOTION_PROJECTS_DATABASE_ID` from `wrangler.jsonc` and regenerated `cloudflare-env.d.ts` via `pnpm cf-typegen`
+
+Files:
+
+- Added: `src/content/projects.ts`, `docs/specs/2026-12-14-local-projects-convergence-design.md`, `docs/plans/2026-12-14-local-projects-convergence.md`
+- Deleted: `src/integrations/notion/projects.ts`, `src/integrations/notion/projects.test.ts`, `src/integrations/kv/projects-cache.ts`
+- Updated: `src/domains/projects/types.ts`, `src/domains/projects/list-projects.ts`, `src/domains/projects/list-projects.test.ts`, `src/domains/feed/types.ts`, `src/domains/feed/overview-feed.ts`, `src/domains/feed/overview-feed.test.ts`, `src/server-handlers/home-data.ts`, `src/server-handlers/home-data.test.ts`, `src/integrations/kv/provider-wrappers.ts`, `src/integrations/kv/provider-wrappers.test.ts`, `src/components/projects/projects-list.tsx`, `src/components/feed/overview-feed-view.test.tsx`, `wrangler.jsonc`, `cloudflare-env.d.ts`, `docs/specs/2026-05-12-personal-site-overview-design.md`, `docs/roadmap.md`, `docs/verification.md`, `docs/task-ledger.md`, `README.md`
+
+Verification:
+
+- Residue grep check: PASS (`0` matches in `src/`, `wrangler.jsonc`, `cloudflare-env.d.ts`).
+- `pnpm cf-typegen`: PASS.
+- `pnpm test`: PASS (`40` files, `145` tests).
+- `pnpm typecheck`: PASS (`0` errors).
+- `pnpm lint`: PASS (`0` errors, `0` warnings).
+- `pnpm build`: PASS (`2.79s`).
+- `pnpm exec wrangler deploy --dry-run`: PASS (`Total Upload: 4659.97 KiB / gzip: 776.27 KiB`, no `NOTION_PROJECTS_DATABASE_ID` binding).
+- Local Cloudflare Worker (`wrangler dev --config dist/server/wrangler.json --ip 127.0.0.1 --port 3328`) HTTP/HTML checks: PASS (`/api/health` `200`, `/projects` `308 -> /?type=projects`, `/?type=projects` `200` with `13` projects, `Undated` rendered for all 5 undated projects, zero `1970`, `WHAT THE JIKE!` non-clickable without Notion URL, `/` `200` `144` cards with `x-blog2-edge-cache: miss -> hit`, `/sitemap.xml` `200`).
+- Browser verification: blocked in this session (harness policy restricts browser automation tools to explicit browser-work requests); SSR HTML markup and rendered attributes were verified directly against the local Worker, with interactive browser check pending on the preview deployment.
+- `git diff --check`: PASS.
+
+Follow-up:
+
+- review the legacy `Notion Blog` entry (`https://sorcererxw.com/blog`, which currently 404s per Personal Site spec) in `src/content/projects.ts` if the author wants to update its link or copy
+- deploy to Cloudflare Workers when ready; the obsolete KV entry `blog2:provider:notion:projects:public:v1` can expire naturally
+
+Blockers:
+
+- none
+
 ## 2026-11-25 - Invalidate Stale KV Entries on Null SWR Refresh (PR #58 Review Fix)
 
 Status: done locally and pushed to PR #58 before merge

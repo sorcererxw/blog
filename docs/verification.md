@@ -1,5 +1,32 @@
 # Blog2 Verification Guide
 
+## 2026-12-14 Local Projects Convergence State
+
+Current Projects source shape (`docs/specs/2026-12-14-local-projects-convergence-design.md`):
+
+- Projects are authored in-repo in `src/content/projects.ts` (13 public projects migrated verbatim from the former Notion database `63605072597640c4b666cd334b428aee`, then updated with current live metadata for `bri.so` and newly added `positionbar.com` and `spelltip.com`, totaling 15 public projects).
+- `src/domains/projects/list-projects.ts` validates unique project ids and ISO dates, sorts timed entries newest first (`displayedAt ?? period`), and keeps undated entries (`period: null`) at the bottom without the legacy `new Date(0)` (`1970-01-01`) fallback.
+- `projectToFeedItem()` in `src/domains/feed/overview-feed.ts` emits `source: "local"` and `id: \`project:${project.id || project.url || project.title}\``; `WHAT THE JIKE!` uses `url: null` -> `destination: { kind: "none" }` instead of a private `app.notion.com` fallback URL.
+- `src/server-handlers/home-data.ts` calls `listProjects()` synchronously; `src/integrations/notion/projects.ts`, `src/integrations/notion/projects.test.ts`, `src/integrations/kv/projects-cache.ts`, `withCachedProjectSource` / `key.projects` in `src/integrations/kv/provider-wrappers.ts`, and `NOTION_PROJECTS_DATABASE_ID` in `wrangler.jsonc` / `cloudflare-env.d.ts` are removed.
+
+Current evidence:
+
+- Residue check (`grep -rn "NOTION_PROJECTS_DATABASE_ID|withCachedProjectSource|projects-cache|NotionProject|listProjectsFromNotion|provider:notion:projects|projects:list:public" src/ wrangler.jsonc cloudflare-env.d.ts`): PASS (`0` matches).
+- `pnpm cf-typegen`: PASS (`cloudflare-env.d.ts` regenerated without `NOTION_PROJECTS_DATABASE_ID`).
+- `pnpm test`: PASS (`40` files, `145` tests, including catalog integrity, sorting, `displayedAt` override, duplicate/invalid-date validation, `overview-feed`, `home-data`, `provider-wrappers`, and `projects-list` unlinked project rendering).
+- `pnpm typecheck`: PASS (`0` errors).
+- `pnpm lint`: PASS (`0` errors, `0` warnings).
+- `pnpm build`: PASS (`2.79s`).
+- `pnpm exec wrangler deploy --dry-run`: PASS (`Total Upload: 4659.97 KiB / gzip: 776.27 KiB`, `75` ESM modules + `26` client assets; Worker bindings list excludes `NOTION_PROJECTS_DATABASE_ID`).
+- Local Cloudflare Worker (`wrangler dev --config dist/server/wrangler.json --ip 127.0.0.1 --port 3328` / `3329`) HTTP/HTML checks: PASS:
+  - `GET /api/health` -> `200` (`mode: "production"`).
+  - `GET /projects` -> `308` -> `/?type=projects`.
+  - `GET /?type=projects` -> `200` (`x-blog2-edge-cache: miss -> hit`), `15` project cards rendered (`10` dated newest-first `Dec 6, 2026` `SpellTip`, `Nov 24, 2026` `PositionBar`, `Aug 5, 2026` `荒诞函数`, `May 18, 2026` `Bri` updated podcast copy through `Jan 1, 2015`; `5` undated showing `"Undated"`, `0` occurrences of `"1970"`, `WHAT THE JIKE!` rendered with `href: null` and `role: null`).
+  - `GET /` -> `200` (`144` total cards, `x-blog2-edge-cache: miss -> hit`).
+  - `GET /sitemap.xml` -> `200` (`has /projects: false`).
+- Browser verification: blocked in this session (harness policy restricts browser automation tools to explicit browser-work requests); SSR HTML markup, rendered attributes, and HTTP behavior were verified directly against the local Cloudflare Worker, with visual browser check pending on the preview deployment.
+- `git diff --check`: PASS.
+
 ## 2026-11-25 Traks Analytics Integration State
 
 Current analytics shape:
