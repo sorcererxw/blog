@@ -15,7 +15,6 @@ import {
   createPublicProviderCache,
   withCachedArticleSource,
   withCachedHomeSource,
-  withCachedProjectSource,
   withCachedThoughtProvider,
 } from "@/integrations/kv/provider-wrappers";
 import { createKvXSocialPostStore } from "@/integrations/kv/x-social-post-store";
@@ -26,10 +25,6 @@ import {
   loadNotionHomePage,
   type HomePageRecord,
 } from "@/integrations/notion/home";
-import {
-  createNotionProjectSource,
-  listProjectsFromNotion,
-} from "@/integrations/notion/projects";
 import { getWorkerEnv } from "@/lib/cloudflare-env";
 
 const FALLBACK_HOME_DESCRIPTION =
@@ -81,10 +76,6 @@ export async function loadHomePageData() {
     createBlogArticleSource(),
     providerCache,
   );
-  const projectSource = withCachedProjectSource(
-    createNotionProjectSource(listProjectsFromNotion),
-    providerCache,
-  );
   const thoughtProvider = withCachedThoughtProvider(
     listThoughts,
     providerCache,
@@ -92,11 +83,11 @@ export async function loadHomePageData() {
   const xPostsPromise = env.BLOG_CACHE
     ? listStoredXSocialPosts(createKvXSocialPostStore(env.BLOG_CACHE))
     : Promise.resolve([]);
+  const projects = listProjects();
 
-  const [homePage, articles, projects, thoughts, xPosts] = await Promise.all([
+  const [homePage, articles, thoughts, xPosts] = await Promise.all([
     homeSource.loadHomePage(),
     listArticles({ source: articleSource }),
-    listProjects({ source: projectSource }),
     thoughtProvider(),
     xPostsPromise,
   ]);

@@ -1,4 +1,16 @@
+export type ProjectEntry = {
+  id: string;
+  title: string;
+  description: string;
+  url?: string | null;
+  emoji?: string | null;
+  period?: string | null;
+  displayedAt?: string | null;
+  presentationIntent?: "feature" | null;
+};
+
 export type ProjectListItem = {
+  id?: string;
   title: string;
   description: string;
   url: string;
@@ -6,9 +18,4 @@ export type ProjectListItem = {
   displayedAt?: Date | null;
   presentationIntent?: "feature" | null;
   period?: Date | null;
-};
-
-export type NotionProjectRecord = ProjectListItem & {
-  id: string;
-  period: Date;
 };

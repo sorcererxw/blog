@@ -3,8 +3,6 @@ import type { NotionArticleRecord } from "@/domains/article/types";
 import type { HomePageRecord, HomePageSource } from "@/integrations/notion/home";
 import type { NotionArticleSource } from "@/integrations/notion/articles";
 import type { NotionArticleDetailSource } from "@/integrations/notion/article-detail";
-import type { NotionProjectRecord } from "@/domains/projects/types";
-import type { NotionProjectSource } from "@/integrations/notion/projects";
 import { sortThoughtsNewestFirst } from "@/domains/thoughts/snapshot";
 import type { ThoughtListItem } from "@/domains/thoughts/types";
 import { getWorkerEnv, waitUntilInWorker } from "@/lib/cloudflare-env";
@@ -31,7 +29,6 @@ const key = {
       ? "blog2:provider:notion:articles:wip:v1"
       : "blog2:provider:notion:articles:published:v1",
   home: "blog2:provider:notion:home:v1",
-  projects: "blog2:provider:notion:projects:public:v1",
   thoughts: ({
     channelUsername,
     maxPages,
@@ -89,21 +86,6 @@ export function withCachedArticleSource(
         cache,
         key.articles(options.includeWip === true),
         () => source.listArticles(options),
-        swrOptions,
-      ),
-  };
-}
-
-export function withCachedProjectSource(
-  source: NotionProjectSource,
-  cache: ProviderCache,
-): NotionProjectSource {
-  return {
-    listProjects: () =>
-      readThroughProviderCache<NotionProjectRecord[]>(
-        cache,
-        key.projects,
-        source.listProjects,
         swrOptions,
       ),
   };

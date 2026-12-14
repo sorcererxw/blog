@@ -1,0 +1,130 @@
+import type { ProjectEntry } from "@/domains/projects/types";
+
+export const PROJECTS: readonly ProjectEntry[] = [
+  {
+    id: "spelltip",
+    title: "SpellTip",
+    description:
+      "Interactive demos for exact UI, UX, visual styles, game feel, and architecture terms. Name the effect once instead of explaining it in circles.",
+    url: "https://spelltip.com/",
+    emoji: "🪄",
+    period: "2026-12-06",
+  },
+  {
+    id: "positionbar",
+    title: "PositionBar",
+    description:
+      "A read-only portfolio tracker for your Mac menu bar—accounts, equity, and P&L across exchanges, brokers, and on-chain wallets.",
+    url: "https://positionbar.com/",
+    emoji: "📊",
+    period: "2026-11-24",
+  },
+  {
+    id: "equation-lol",
+    title: "荒诞函数",
+    description: "万物皆可拟合",
+    url: "https://equation.lol/",
+    emoji: "🧪",
+    period: "2026-08-05",
+  },
+  {
+    id: "bri",
+    title: "Bri",
+    description:
+      "Too many unread feeds? Bri turns them into podcasts, so you can keep up anywhere.",
+    url: "https://bri.so/",
+    emoji: "🎙️",
+    period: "2026-05-18",
+  },
+  {
+    id: "hopter",
+    title: "Hopter",
+    description: "Remote control for your own coding agents",
+    url: "https://hopter.dev",
+    emoji: "🛫",
+    period: "2026-05-08",
+  },
+  {
+    id: "noisemake",
+    title: "造声 Noisemake",
+    description: "给文本注入一些小错误，让它更像手工写出来的",
+    url: "https://noisemake.xyz",
+    emoji: "🌝",
+    period: "2026-05-01",
+  },
+  {
+    id: "0apr",
+    title: "免息分期值多少钱",
+    description:
+      "免息分期非常诱人，节省下来的现金流可以通过投资获取额外的收益，但到底免息分期相当于多少钱呢？希望这个工具可以帮助您理性消费。",
+    url: "https://0apr.sorcererxw.com",
+    emoji: "💴",
+    period: "2024-03-14",
+  },
+  {
+    id: "imgggg",
+    title: "imgggg",
+    description: "Capture and share anything as imagggge~",
+    url: "https://imgg.gg",
+    emoji: "👻",
+    period: "2022-01-01",
+  },
+  {
+    id: "figshot",
+    title: "Figshot",
+    description:
+      "Dynamically convert Figma frames to image links, insert them into websites, articles, and anywhere else, and sync automatically.",
+    url: "https://www.figshot.io",
+    emoji: "🖼️",
+    period: "2021-07-01",
+  },
+  {
+    id: "sorcery-icon-pack",
+    title: "Sorcery Icon Pack",
+    description:
+      "An icon pack with thousands of Material-Design icons for Android. The first app can replace Pixel Launcher icon with Root and system icon with Xposed.",
+    url: "https://play.google.com/store/apps/details?id=com.sorcerer.sorcery.iconpack",
+    emoji: "🔮",
+    period: "2015-01-01",
+  },
+  {
+    id: "notion-blog",
+    title: "Notion Blog",
+    description: "Use Notion as my blog CMS.",
+    url: "https://sorcererxw.com/blog",
+    emoji: "🗃️",
+    period: null,
+  },
+  {
+    id: "what-the-jike",
+    title: "WHAT THE JIKE!",
+    description: "Working In Progress...",
+    url: null,
+    emoji: "🍌",
+    period: null,
+  },
+  {
+    id: "ilove-works",
+    title: "ilove.works",
+    description: "A simple web app to flash the slogans of hard work.",
+    url: "https://ilove.works",
+    emoji: "💼",
+    period: null,
+  },
+  {
+    id: "intent-interceptor",
+    title: "Intent Interceptor",
+    description: "Use Xposed to intercept all intent in system.",
+    url: "https://github.com/sorcererxw/IntentInterceptor",
+    emoji: "🥷",
+    period: null,
+  },
+  {
+    id: "jikeview",
+    title: "Jikeview",
+    description: "Telegram bot that converts Jike posts to Telegram messages.",
+    url: "https://t.me/jikeview_bot",
+    emoji: "📝",
+    period: null,
+  },
+];
