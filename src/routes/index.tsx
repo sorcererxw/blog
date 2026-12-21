@@ -1,12 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 
 import { OverviewFeed } from "@/components/feed/overview-feed-view";
-import {
-  hasHomeTableBlock,
-  type RichContentTableComponents,
-} from "@/components/home/intro-content";
 import { ProfileHero } from "@/components/home/profile-hero";
 import { parseFeedFilter } from "@/domains/feed/overview-feed";
 import { AGENT_DISCOVERY_LINK_HEADER } from "@/domains/seo/agent-discovery";
@@ -38,32 +34,8 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
-  const { feedItems, homePage, seo } = Route.useLoaderData();
+  const { feedItems, profile, seo } = Route.useLoaderData();
   const search = Route.useSearch();
-  const hasTable = useMemo(
-    () => hasHomeTableBlock(homePage.blocks),
-    [homePage.blocks],
-  );
-  const [tableComponents, setTableComponents] = useState<
-    RichContentTableComponents | undefined
-  >(undefined);
-
-  useEffect(() => {
-    if (!hasTable) {
-      return;
-    }
-
-    let cancelled = false;
-    void import("@/components/rich-content/rich-content-table").then((mod) => {
-      if (!cancelled) {
-        setTableComponents(mod);
-      }
-    });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [hasTable]);
 
   const initialFilter = useMemo(() => {
     const url = new URL("https://sorcererxw.com/");
@@ -79,7 +51,7 @@ function HomePage() {
   return (
     <>
       <StructuredDataScripts seo={seo} />
-      <ProfileHero blocks={homePage.blocks} tableComponents={tableComponents} />
+      <ProfileHero profile={profile} />
       <OverviewFeed initialFilter={initialFilter} items={feedItems} />
     </>
   );

@@ -1,12 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
 
-const mocks = vi.hoisted(() => ({
-  loadNotionHomePage: vi.fn(async () => ({
-    blocks: [],
-    id: "home",
-  })),
-}));
-
 vi.mock("@/domains/article/list-articles", () => ({
   listArticles: vi.fn(async () => [
     {
@@ -48,24 +41,17 @@ vi.mock("@/integrations/kv/provider-wrappers", () => ({
     set: vi.fn(async () => undefined),
   })),
   withCachedArticleSource: vi.fn((source) => source),
-  withCachedHomeSource: vi.fn((source) => source),
   withCachedThoughtProvider: vi.fn((provider) => provider),
-}));
-
-vi.mock("@/integrations/notion/home", () => ({
-  createNotionHomeSource: vi.fn((loadHomePage) => ({ loadHomePage })),
-  getHomeDescription: vi.fn(() => "Home intro description"),
-  loadNotionHomePage: mocks.loadNotionHomePage,
 }));
 
 import { loadHomePageData } from "./home-data";
 
 describe("loadHomePageData", () => {
-  it("loads homepage intro, serialized feed items, and SEO structured data", async () => {
+  it("loads local profile, serialized feed items, and SEO structured data", async () => {
     const result = await loadHomePageData();
 
-    expect(mocks.loadNotionHomePage).toHaveBeenCalledTimes(1);
-    expect(result.seo.description).toBe("Home intro description");
+    expect(result.profile.greeting).toBe("Hey, sorcererxw here.");
+    expect(result.seo.description).toContain("Hey, sorcererxw here.");
     expect(result.seo.title).toBe("sorcererxw");
     expect(result.feedItems).toHaveLength(2);
     expect(result.feedItems[0]?.title).toBe("TanStack Migration");

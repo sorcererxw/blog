@@ -16,6 +16,37 @@ Use it to capture:
 
 Write concrete entries so future agents can continue work without replaying prior terminal sessions.
 
+## 2026-12-21 - Converge Profile Hero from Notion into Local `src/content/profile.ts` (PR #60)
+
+Status: done locally and pushing to PR #60
+
+Summary:
+
+- authored `docs/specs/2026-12-21-local-profile-convergence-design.md` and `docs/plans/2026-12-21-local-profile-convergence.md`, mirroring the earlier local Projects convergence (`src/content/projects.ts`)
+- added typed in-repo profile catalog (`src/domains/profile/types.ts`, `src/content/profile.ts`, `src/domains/profile/get-profile.ts`, `src/domains/profile/get-profile.test.ts`), migrating live Profile Hero copy, updating broken `/blog` -> `/?type=writing` and `/projects` -> `/?type=projects`, and adding `X` (`https://x.com/sorcererxw`)
+- rewrote `src/components/home/profile-hero.tsx` (and `profile-hero.test.tsx`) to render `ProfileContent` directly inside `.frame-grimoire`, removed homepage `hasHomeTableBlock` / `rich-content-table` lazy import from `src/routes/index.tsx`, and switched `src/server-handlers/home-data.ts` (`getHomeData`, `getHomeMetadata`) to synchronous `getProfile()` with zero Notion or KV calls
+- deleted `src/integrations/notion/home.ts`, `src/integrations/notion/home.test.ts`, `src/components/home/intro.tsx`, `src/components/home/intro-content.tsx`, `src/components/home/intro.module.css`, and `src/components/home/intro.test.tsx`
+- removed `withCachedHomeSource` / `key.home` from `src/integrations/kv/provider-wrappers.ts`, `./intro.module.css` from `eslint.config.mjs`, and `NOTION_INTRO_PAGE_ID` from `wrangler.jsonc` + regenerated `cloudflare-env.d.ts` via `pnpm cf-typegen`
+- updated `README.md`, `docs/roadmap.md`, `docs/specs/2026-05-12-personal-site-overview-design.md`, and `docs/verification.md`
+
+Files:
+
+- Created: `docs/specs/2026-12-21-local-profile-convergence-design.md`, `docs/plans/2026-12-21-local-profile-convergence.md`, `src/domains/profile/types.ts`, `src/content/profile.ts`, `src/domains/profile/get-profile.ts`, `src/domains/profile/get-profile.test.ts`
+- Updated: `src/components/home/profile-hero.tsx`, `src/components/home/profile-hero.test.tsx`, `src/routes/index.tsx`, `src/server-handlers/home-data.ts`, `src/server-handlers/home-data.test.ts`, `src/integrations/kv/provider-wrappers.ts`, `src/integrations/kv/provider-wrappers.test.ts`, `wrangler.jsonc`, `cloudflare-env.d.ts`, `eslint.config.mjs`, `README.md`, `docs/roadmap.md`, `docs/specs/2026-05-12-personal-site-overview-design.md`, `docs/verification.md`, `docs/task-ledger.md`
+- Deleted: `src/integrations/notion/home.ts`, `src/integrations/notion/home.test.ts`, `src/components/home/intro.tsx`, `src/components/home/intro-content.tsx`, `src/components/home/intro.module.css`, `src/components/home/intro.test.tsx`
+
+Verification:
+
+- residue grep across `src/`, `wrangler.jsonc`, `cloudflare-env.d.ts`, `eslint.config.mjs`: PASS (`0` matches)
+- `pnpm cf-typegen`: PASS
+- `pnpm test`: PASS (`39` files, `140` tests)
+- `pnpm typecheck`: PASS (`0` errors)
+- `pnpm lint`: PASS (`0` errors, `0` warnings)
+- `pnpm build`: PASS
+- `pnpm exec wrangler deploy --dry-run`: PASS (`Total Upload: 4652.35 KiB / gzip: 774.73 KiB`, `71` ESM modules + `29` client assets; Worker bindings list excludes `NOTION_INTRO_PAGE_ID`)
+- `git diff --check`: PASS
+- browser verification: skipped per harness policy (no explicit browser-work request); live preview HTML verified via `curl` after PR #60 Cloudflare Workers Builds deploy
+
 ## 2026-12-21 - Improve Typography Contrast, Stroke Weight, and Reading Clarity (PR #60)
 
 Status: done locally and pushing to PR #60

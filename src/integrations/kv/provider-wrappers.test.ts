@@ -6,7 +6,6 @@ import {
 import {
   withCachedArticleDetailSource,
   withCachedArticleSource,
-  withCachedHomeSource,
   withCachedThoughtProvider,
 } from "./provider-wrappers";
 
@@ -56,11 +55,8 @@ describe("provider wrappers", () => {
     expect(provider.listArticles).toHaveBeenCalledTimes(2);
   });
 
-  it("wraps home, article detail, and thoughts providers", async () => {
+  it("wraps article detail and thoughts providers", async () => {
     const cache = createMemoryProviderCache();
-    const homeProvider = {
-      loadHomePage: vi.fn(async () => ({ blocks: [], id: "home" })),
-    };
     const detailProvider = {
       getArticleBySlug: vi.fn(async () => ({
         blocks: [],
@@ -85,18 +81,14 @@ describe("provider wrappers", () => {
       },
     ]);
 
-    const home = withCachedHomeSource(homeProvider, cache);
     const detail = withCachedArticleDetailSource(detailProvider, cache);
     const thoughts = withCachedThoughtProvider(thoughtsProvider, cache);
 
-    await home.loadHomePage();
-    await home.loadHomePage();
     await detail.getArticleBySlug({ slug: "article" });
     await detail.getArticleBySlug({ slug: "article" });
     await thoughts();
     await thoughts();
 
-    expect(homeProvider.loadHomePage).toHaveBeenCalledTimes(1);
     expect(detailProvider.getArticleBySlug).toHaveBeenCalledTimes(1);
     expect(thoughtsProvider).toHaveBeenCalledTimes(1);
   });

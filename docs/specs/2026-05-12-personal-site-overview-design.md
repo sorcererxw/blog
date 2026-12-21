@@ -43,7 +43,7 @@ Core rules:
 - `Profile Hero` appears before the `Overview Feed`.
 - `Overview Feed` reads from an app-owned `Overview Feed Index`.
 - `Overview Feed Index` targets a ten minute freshness window.
-- `Profile Hero` is sourced from Notion and targets a one hour freshness window.
+- `Profile Hero` is authored in-repo under `src/content/profile.ts` (superseding the original Notion-backed one-hour freshness design per `docs/specs/2026-12-21-local-profile-convergence-design.md`).
 - `Feed Item` types for v1 are `Blog Entry`, `Project`, and `Social Post`.
 - `Social Post` carries a `Social Source` such as Telegram channel or Twitter, but source does not create a separate presentation component family.
 - `Stack Inventory` is not part of the Personal Site product surface and is not a feed item type.
@@ -223,9 +223,7 @@ Keep the current Astro + Cloudflare direction and continue using Cloudflare KV o
 
 The homepage should read the normalized Overview Feed Index rather than pulling every Content Source during the request.
 
-The Profile Hero is sourced from one fixed Notion Profile Page, not a profile database. The implementation should not introduce an active-record selection rule unless a later product decision requires multiple profile variants.
-
-The fixed Profile Hero page id is provided by Wrangler `vars.NOTION_INTRO_PAGE_ID`.
+The Profile Hero was originally sourced from a fixed Notion Profile Page (`vars.NOTION_INTRO_PAGE_ID`) and is now superseded by `docs/specs/2026-12-21-local-profile-convergence-design.md`, which moves Profile Hero into the repository-owned typed module `src/content/profile.ts`, read synchronously with no Notion API call or KV wrapper.
 
 Blog Entries are sourced from the Notion database id provided by Wrangler `vars.NOTION_BLOG_DATABASE_ID`. Projects were originally sourced from Notion (`vars.NOTION_PROJECTS_DATABASE_ID`) and are now superseded by `docs/specs/2026-12-14-local-projects-convergence-design.md`, which moves Projects into the repository-owned catalog `src/content/projects.ts`. A Blog Entry's Notion page cover is part of the public content model and should be preserved for both Overview Feed media previews and `/articles/[slug]` detail hero images.
 

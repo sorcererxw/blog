@@ -10,7 +10,7 @@ Included:
 
 - Profile Hero and Overview Feed on `/`
 - article details on `/articles/[slug]`
-- Notion-backed writing and profile content, plus repository-owned project entries in `src/content/projects.ts`
+- Notion-backed writing, plus repository-owned profile (`src/content/profile.ts`) and project entries (`src/content/projects.ts`)
 - runtime Telegram public-page ingestion for social feed items
 - Cloudflare Worker deployment through `@opennextjs/cloudflare`
 - Cloudflare KV-backed canonical media caching behind app abstractions

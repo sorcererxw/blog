@@ -1,16 +1,34 @@
-import type { HomePageBlock } from "@/integrations/notion/home";
+import { Fragment } from "react";
 
-import {
-  HomePageContentBase,
-  type RichContentTableComponents,
-} from "./intro-content";
+import { SiteLink } from "@/components/navigation/site-link";
+import type {
+  ProfileContent,
+  ProfileRichTextSegment,
+} from "@/domains/profile/types";
 
 type ProfileHeroProps = {
-  blocks: HomePageBlock[];
-  tableComponents?: RichContentTableComponents;
+  profile: ProfileContent;
 };
 
-export function ProfileHero({ blocks, tableComponents }: ProfileHeroProps) {
+function renderSegment(segment: ProfileRichTextSegment, index: number) {
+  if (segment.kind === "text") {
+    return <Fragment key={index}>{segment.text}</Fragment>;
+  }
+
+  return (
+    <SiteLink
+      key={index}
+      className="break-words text-foreground underline decoration-primary/70 underline-offset-4 transition-colors hover:text-primary"
+      href={segment.href}
+      rel={segment.external ? "noreferrer" : undefined}
+      target={segment.external ? "_blank" : undefined}
+    >
+      {segment.label}
+    </SiteLink>
+  );
+}
+
+export function ProfileHero({ profile }: ProfileHeroProps) {
   return (
     <section
       aria-label="Profile hero"
@@ -19,10 +37,19 @@ export function ProfileHero({ blocks, tableComponents }: ProfileHeroProps) {
     >
       <div className="frame-grimoire">
         <div className="max-h-none overflow-visible bg-card p-6 sm:p-8">
-          <HomePageContentBase
-            blocks={blocks}
-            tableComponents={tableComponents}
-          />
+          <div className="max-w-3xl space-y-4">
+            <h1 className="m-0 font-heading text-2xl font-semibold leading-tight tracking-tight text-foreground sm:text-3xl">
+              {profile.greeting}
+            </h1>
+            {profile.paragraphs.map((paragraph, paragraphIndex) => (
+              <p
+                key={paragraphIndex}
+                className="m-0 text-base leading-relaxed text-foreground"
+              >
+                {paragraph.map(renderSegment)}
+              </p>
+            ))}
+          </div>
         </div>
       </div>
       <div aria-hidden="true" className="dither-rule mt-10" />

@@ -1,5 +1,27 @@
 # Blog2 Verification Guide
 
+## 2026-12-21 Local Profile Convergence State
+
+Current Profile Hero source shape (`docs/specs/2026-12-21-local-profile-convergence-design.md`):
+
+- Profile Hero content is authored in-repo in `src/content/profile.ts` (typed via `src/domains/profile/types.ts` and accessed synchronously through `getProfile()` / `getProfilePlainTextDescription()` in `src/domains/profile/get-profile.ts`).
+- Live copy was migrated verbatim from the former Notion intro page (`"Hey, sorcererxw here."`, software engineer bio, Telegram, GitHub, JIKE), with the broken `/blog` link updated to `/?type=writing`, `/projects` updated to `/?type=projects`, and `X` (`https://x.com/sorcererxw`) added.
+- `ProfileHero` (`src/components/home/profile-hero.tsx`) renders `ProfileContent` directly inside `.frame-grimoire` without Notion block types, `intro.module.css`, or homepage dynamic `rich-content-table` imports.
+- `src/server-handlers/home-data.ts` reads `getProfile()` synchronously for both SSR route data and homepage metadata (`getHomeMetadata()` now makes zero Notion/KV calls).
+- Removed `src/integrations/notion/home.ts`, `src/integrations/notion/home.test.ts`, `src/components/home/intro.tsx`, `src/components/home/intro-content.tsx`, `src/components/home/intro.module.css`, `src/components/home/intro.test.tsx`, `withCachedHomeSource` / `key.home` in `src/integrations/kv/provider-wrappers.ts`, `./intro.module.css` from `eslint.config.mjs`, and `NOTION_INTRO_PAGE_ID` from `wrangler.jsonc` / `cloudflare-env.d.ts`.
+
+Current evidence:
+
+- Residue check (`rg -n 'NOTION_INTRO_PAGE_ID|withCachedHomeSource|loadNotionHomePage|HomePageBlock|HomePageContent|intro-content|provider:notion:home|notion/home|intro\.module\.css|hasHomeTableBlock|createNotionHomeSource|getHomeDescription|HomePageRecord' src wrangler.jsonc cloudflare-env.d.ts eslint.config.mjs`): PASS (`0` matches).
+- `pnpm cf-typegen`: PASS (`cloudflare-env.d.ts` regenerated without `NOTION_INTRO_PAGE_ID`).
+- `pnpm test`: PASS (`39` files, `140` tests, including `src/domains/profile/get-profile.test.ts`, `src/components/home/profile-hero.test.tsx`, `src/server-handlers/home-data.test.ts`, and `src/integrations/kv/provider-wrappers.test.ts`).
+- `pnpm typecheck`: PASS (`0` errors).
+- `pnpm lint`: PASS (`0` errors, `0` warnings).
+- `pnpm build`: PASS.
+- `pnpm exec wrangler deploy --dry-run`: PASS (`Total Upload: 4652.35 KiB / gzip: 774.73 KiB`, `71` ESM modules + `29` client assets; Worker bindings list excludes `NOTION_INTRO_PAGE_ID`).
+- `git diff --check`: PASS.
+- Browser verification: not run in this session (harness policy restricts browser automation tools to explicit browser-work requests); live preview HTML on Cloudflare Workers Builds (`https://t3-spelltip-dither-redesign-blog.xw.workers.dev/`) is verified via `curl` after push.
+
 ## 2026-12-21 SpellTip Dither Visual Redesign State
 
 Current visual system shape (`docs/specs/2026-12-21-spelltip-dither-redesign-design.md`, `DESIGN.md`):
