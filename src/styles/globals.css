@@ -1,8 +1,8 @@
-@import "@fontsource/libre-bodoni/latin-400.css";
-@import "@fontsource/libre-bodoni/latin-500.css";
-@import "@fontsource/libre-bodoni/latin-600.css";
-@import "@fontsource/courier-prime/latin-400.css";
-@import "@fontsource/courier-prime/latin-700.css";
+@import "@fontsource/instrument-serif/latin-400.css";
+@import "@fontsource/instrument-serif/latin-400-italic.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
+@import "@fontsource/ibm-plex-mono/latin-600.css";
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -16,76 +16,90 @@
 [data-theme="light"],
 [data-theme="default"] {
   color-scheme: light;
-  --font-heading-system: "Libre Bodoni", Georgia, serif;
-  --font-courier-prime-system: "Courier Prime", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --radius: 0.625rem;
-  --background: oklch(97.02% 0.0081 56.06);
-  --foreground: oklch(21.03% 0.0081 56.06);
-  --card: oklch(100% 0.004 56.06);
-  --card-foreground: oklch(21.03% 0.0081 56.06);
-  --popover: oklch(100% 0.0024 56.06);
-  --popover-foreground: oklch(21.03% 0.0081 56.06);
-  --primary: oklch(21.03% 0.0081 56.06);
-  --primary-foreground: oklch(99.11% 0 0);
-  --secondary: oklch(94% 0.0081 56.06);
-  --secondary-foreground: oklch(21.03% 0.0059 56.06);
-  --muted: oklch(94% 0.0081 56.06);
-  --muted-foreground: oklch(55.17% 0.0162 56.06);
-  --accent: oklch(94% 0.0081 56.06);
-  --accent-foreground: oklch(21.03% 0.0081 56.06);
-  --destructive: var(--color-red-500);
-  --destructive-foreground: var(--color-red-700);
-  --info: var(--color-blue-500);
-  --info-foreground: var(--color-blue-700);
-  --success: var(--color-emerald-500);
-  --success-foreground: var(--color-emerald-700);
-  --warning: var(--color-amber-500);
-  --warning-foreground: var(--color-amber-700);
-  --border: oklch(90% 0.0081 56.06);
-  --input: oklch(90% 0.0081 56.06);
-  --ring: oklch(80.53% 0.1034 56.06);
+  --font-heading-system:
+    "Instrument Serif", Georgia, "Songti SC", "Noto Serif CJK SC",
+    "Noto Serif SC", serif;
+  --font-sans-system:
+    -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-mono-system:
+    "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", monospace;
+  --radius: 0px;
+  --background: #f4f1e8;
+  --foreground: #171715;
+  --card: #faf8f2;
+  --card-foreground: #171715;
+  --popover: #faf8f2;
+  --popover-foreground: #171715;
+  --primary: #9e6b24;
+  --primary-foreground: #faf8f2;
+  --secondary: #ebe6da;
+  --secondary-foreground: #171715;
+  --muted: #ebe6da;
+  --muted-foreground: #5f5b51;
+  --accent: #9e6b24;
+  --accent-foreground: #faf8f2;
+  --destructive: #b44335;
+  --destructive-foreground: #faf8f2;
+  --info: #2d6496;
+  --info-foreground: #214a70;
+  --success: #2f7d53;
+  --success-foreground: #1f5c3b;
+  --warning: #9e6b24;
+  --warning-foreground: #785016;
+  --border: rgb(23 23 21 / 0.16);
+  --input: rgb(23 23 21 / 0.22);
+  --ring: #9e6b24;
+  --surface-sunken: #ece7db;
+  --dither-dot: rgb(23 23 21 / 0.16);
+  --dither-dot-subtle: rgb(23 23 21 / 0.055);
+  --dither-amber: rgb(158 107 36 / 0.24);
+  --dither-amber-strong: rgb(158 107 36 / 0.42);
 }
 
 .dark,
 [data-theme="dark"] {
   color-scheme: dark;
-  --background: oklch(12% 0.0081 56.06);
-  --foreground: oklch(99.11% 0.0081 56.06);
-  --card: oklch(21.03% 0.0162 56.06);
-  --card-foreground: oklch(99.11% 0.0081 56.06);
-  --popover: oklch(21.03% 0.0162 56.06);
-  --popover-foreground: oklch(99.11% 0.0081 56.06);
-  --primary: oklch(99.11% 0.0081 56.06);
-  --primary-foreground: oklch(21.03% 0.0081 56.06);
-  --secondary: oklch(27.4% 0.0081 56.06);
-  --secondary-foreground: oklch(99.11% 0 0);
-  --muted: oklch(27.4% 0.0081 56.06);
-  --muted-foreground: oklch(70.5% 0.0162 56.06);
-  --accent: oklch(27.4% 0.0081 56.06);
-  --accent-foreground: oklch(99.11% 0.0081 56.06);
-  --destructive: color-mix(
-    in srgb,
-    var(--color-red-500) 90%,
-    var(--color-white)
-  );
-  --destructive-foreground: var(--color-red-400);
-  --info: var(--color-blue-500);
-  --info-foreground: var(--color-blue-400);
-  --success: var(--color-emerald-500);
-  --success-foreground: var(--color-emerald-400);
-  --warning: var(--color-amber-500);
-  --warning-foreground: var(--color-amber-400);
-  --border: oklch(28% 0.0081 56.06);
-  --input: oklch(39.64% 0.0081 56.06);
-  --ring: oklch(80.53% 0.1034 56.06);
+  --background: #141413;
+  --foreground: #ede9dc;
+  --card: #171715;
+  --card-foreground: #ede9dc;
+  --popover: #171715;
+  --popover-foreground: #ede9dc;
+  --primary: #d4a359;
+  --primary-foreground: #141413;
+  --secondary: #1d1d1b;
+  --secondary-foreground: #ede9dc;
+  --muted: #1d1d1b;
+  --muted-foreground: #a8a396;
+  --accent: #d4a359;
+  --accent-foreground: #141413;
+  --destructive: #c25a4b;
+  --destructive-foreground: #ede9dc;
+  --info: #6fa3d6;
+  --info-foreground: #9bc3ea;
+  --success: #5ea87f;
+  --success-foreground: #8ad0a9;
+  --warning: #d4a359;
+  --warning-foreground: #e8be7d;
+  --border: rgb(230 226 211 / 0.16);
+  --input: rgb(230 226 211 / 0.22);
+  --ring: #d4a359;
+  --surface-sunken: #10100f;
+  --dither-dot: rgb(230 226 211 / 0.18);
+  --dither-dot-subtle: rgb(230 226 211 / 0.055);
+  --dither-amber: rgb(212 163 89 / 0.34);
+  --dither-amber-strong: rgb(212 163 89 / 0.52);
 }
 
 @theme inline {
-  --font-sans: var(--font-courier-prime-system);
+  --font-sans: var(--font-sans-system);
   --font-heading: var(--font-heading-system);
-  --font-display: var(--font-courier-prime-system);
-  --font-code: var(--font-courier-prime-system);
-  --font-mono: var(--font-courier-prime-system);
+  --font-serif: var(--font-heading-system);
+  --font-display: var(--font-sans-system);
+  --font-code: var(--font-mono-system);
+  --font-mono: var(--font-mono-system);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-ring: var(--ring);
@@ -111,6 +125,12 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-surface-sunken: var(--surface-sunken);
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
   --animate-skeleton: skeleton 2s -1s infinite linear;
   @keyframes skeleton {
     to {
@@ -125,11 +145,11 @@
   }
 
   html {
-    @apply font-display;
+    @apply font-sans;
   }
 
   :where(h1, h2, h3, h4, h5, h6) {
-    @apply font-heading;
+    @apply font-heading font-normal;
   }
 
   :where(pre, code) {
@@ -138,11 +158,149 @@
 
   body {
     @apply bg-background text-foreground;
+    background-image: radial-gradient(var(--dither-dot-subtle) 1px, transparent 0);
+    background-size: 4px 4px;
+  }
+
+  ::selection {
+    background-color: var(--dither-amber-strong);
+    color: var(--foreground);
   }
 }
 
 @layer utilities {
   .font-code {
     font-family: var(--font-code);
+  }
+
+  .bg-dither {
+    background-image: radial-gradient(var(--dither-dot) 1px, transparent 0);
+    background-size: 4px 4px;
+  }
+
+  .bg-dither-subtle {
+    background-image: radial-gradient(var(--dither-dot-subtle) 1px, transparent 0);
+    background-size: 4px 4px;
+  }
+
+  .bg-dither-amber {
+    background-image: radial-gradient(var(--dither-amber) 1px, transparent 0);
+    background-size: 4px 4px;
+  }
+
+  .bg-dither-checker {
+    background-image:
+      linear-gradient(45deg, var(--dither-dot) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--dither-dot) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--dither-dot) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--dither-dot) 75%);
+    background-size: 4px 4px;
+    background-position:
+      0 0,
+      0 2px,
+      2px -2px,
+      -2px 0;
+  }
+
+  .frame-grimoire {
+    isolation: isolate;
+    position: relative;
+    border: 1px solid var(--border);
+    background-color: var(--background);
+    background-image: radial-gradient(var(--dither-dot) 1px, transparent 0);
+    background-size: 4px 4px;
+    border-radius: 0;
+    padding: 9px;
+  }
+
+  .frame-grimoire::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid var(--border);
+    background-color: var(--card);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .dither-rule {
+    height: 8px;
+    width: 100%;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background-color: var(--background);
+    background-image: radial-gradient(var(--dither-dot) 1px, transparent 0);
+    background-size: 4px 4px;
+  }
+
+  .publication-home-title {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--foreground);
+  }
+
+  .publication-home-summary {
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.75;
+    color: var(--muted-foreground);
+  }
+
+  .publication-note {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: var(--muted-foreground);
+  }
+
+  .publication-button,
+  .publication-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 0;
+    background-color: var(--card);
+    padding: 0.625rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--foreground);
+    cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease,
+      transform 150ms ease;
+    box-shadow: 4px 4px 0 0 var(--dither-amber);
+  }
+
+  .publication-button:hover,
+  .publication-link:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background-image: radial-gradient(var(--dither-amber) 1px, transparent 0);
+    background-size: 4px 4px;
+    transform: translate(-1px, -1px);
+  }
+
+  .publication-button:active,
+  .publication-link:active {
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0 0 var(--dither-amber);
+  }
+
+  .publication-button:focus-visible,
+  .publication-link:focus-visible {
+    outline: 1px solid var(--primary);
+    outline-offset: 2px;
   }
 }

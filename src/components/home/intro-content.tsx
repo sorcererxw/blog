@@ -1,8 +1,7 @@
 import { Fragment, type ComponentType, type ReactNode } from "react";
 
-import { SiteLink } from "@/components/navigation/site-link";
-
 import { ResponsiveRemoteImage } from "@/components/media/responsive-remote-image";
+import { SiteLink } from "@/components/navigation/site-link";
 import {
   Card,
   CardContent,
@@ -11,8 +10,8 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { cn } from "@/lib/utils";
 import type { HomePageBlock } from "@/integrations/notion/home";
+import { cn } from "@/lib/utils";
 
 import styles from "./intro.module.css";
 
@@ -143,7 +142,7 @@ function renderRichText(richText: NotionRichText[]): ReactNode[] {
     if (href) {
       content = (
         <SiteLink
-          className="break-all text-primary underline underline-offset-4"
+          className="break-all text-foreground underline decoration-primary/70 underline-offset-4 transition-colors hover:text-primary"
           href={href}
           rel="noreferrer"
           target="_blank"
@@ -155,7 +154,7 @@ function renderRichText(richText: NotionRichText[]): ReactNode[] {
 
     if (segment.annotations?.code) {
       content = (
-        <code className="rounded bg-muted px-1 py-0.5 font-code text-sm">
+        <code className="border border-border bg-surface-sunken px-1.5 py-0.5 font-code text-xs text-foreground">
           {content}
         </code>
       );
@@ -205,9 +204,12 @@ function renderListItems(
   const ListTag = ordered ? "ol" : "ul";
 
   return (
-    <ListTag className={cn("grid grid-cols-1 gap-3 pl-5", listClass)}>
+    <ListTag className={cn("grid grid-cols-1 gap-2.5 pl-5", listClass)}>
       {items.map((item) => (
-        <li key={item.id} className="text-base text-foreground md:text-lg">
+        <li
+          key={item.id}
+          className="text-base leading-relaxed text-foreground/90"
+        >
           <div className="space-y-3">
             <div>{renderRichText(getRichText(item))}</div>
             {item.children.length > 0 ? (
@@ -232,7 +234,7 @@ function renderBlock(
     case "heading_1":
       return (
         <>
-          <h1 className="font-heading text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl md:text-5xl">
+          <h1 className="font-heading text-4xl font-normal leading-none tracking-tight text-foreground sm:text-5xl md:text-6xl">
             {renderRichText(getRichText(block))}
           </h1>
           {renderChildren(block, tableComponents)}
@@ -241,7 +243,7 @@ function renderBlock(
     case "heading_2":
       return (
         <>
-          <h2 className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-3xl md:text-4xl">
+          <h2 className="font-heading text-3xl font-normal tracking-tight text-foreground sm:text-4xl">
             {renderRichText(getRichText(block))}
           </h2>
           {renderChildren(block, tableComponents)}
@@ -250,7 +252,7 @@ function renderBlock(
     case "heading_3":
       return (
         <>
-          <h3 className="font-heading text-xl font-semibold tracking-tight text-foreground sm:text-2xl md:text-3xl">
+          <h3 className="font-heading text-2xl font-normal tracking-tight text-foreground sm:text-3xl">
             {renderRichText(getRichText(block))}
           </h3>
           {renderChildren(block, tableComponents)}
@@ -281,10 +283,12 @@ function renderBlock(
       const icon = callout?.icon?.type === "emoji" ? callout.icon.emoji : null;
 
       return (
-        <Card className={styles.callout}>
-          <CardContent className="grid grid-cols-[auto_1fr] gap-4 pt-4">
-            <div className="pt-1 text-xl text-muted-foreground">{icon ?? "!"}</div>
-            <div className="space-y-3 text-base leading-8 text-foreground md:text-lg">
+        <Card className={cn(styles.callout, "bg-surface-sunken bg-dither-subtle")}>
+          <CardContent className="grid grid-cols-[auto_1fr] gap-4 pt-5">
+            <div className="pt-0.5 font-mono text-base text-primary">
+              {icon ?? "!"}
+            </div>
+            <div className="space-y-3 text-base leading-relaxed text-foreground">
               <div>{renderRichText(getRichText(block))}</div>
               {renderChildren(block, tableComponents)}
             </div>
@@ -325,7 +329,7 @@ function renderBlock(
 
       return (
         <>
-          <figure className="space-y-3">
+          <figure className="space-y-2.5">
             <ResponsiveRemoteImage
               alt={caption || ""}
               className="object-cover"
@@ -357,16 +361,18 @@ function renderBlock(
             target="_blank"
           >
             <Card className={styles.bookmark}>
-              <CardHeader className="gap-2">
-                <CardDescription className="text-sm font-medium text-muted-foreground">
+              <CardHeader className="gap-1.5">
+                <CardDescription className="font-mono text-xs uppercase tracking-widest text-primary">
                   Reference
                 </CardDescription>
-                <CardTitle className="font-heading text-xl text-foreground">
+                <CardTitle className="font-heading text-2xl text-foreground">
                   {readPlainText(bookmark?.caption) || url}
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="break-all text-sm text-muted-foreground">{url}</p>
+                <p className="break-all font-mono text-xs text-muted-foreground">
+                  {url}
+                </p>
               </CardContent>
             </Card>
           </SiteLink>
@@ -384,7 +390,7 @@ function renderBlock(
     case "toggle":
       return (
         <details>
-          <summary className="cursor-pointer font-medium text-foreground">
+          <summary className="cursor-pointer font-mono text-sm font-medium text-foreground">
             {renderRichText(getRichText(block))}
           </summary>
           {renderChildren(block, tableComponents)}
@@ -400,7 +406,7 @@ function renderBlock(
       return (
         <div
           className={cn(
-            "grid gap-4",
+            "grid gap-6",
             columns.length === 2
               ? "md:grid-cols-2"
               : columns.length === 3
@@ -564,8 +570,8 @@ export function HomePageContentBase({
         aria-label="Home page content empty state"
       >
         <div className={styles.emptyState}>
-          <Card>
-            <CardContent>
+          <Card className="bg-surface-sunken bg-dither-subtle">
+            <CardContent className="space-y-2 pt-5">
               <CardTitle>Home</CardTitle>
               <CardDescription>The home page content is empty.</CardDescription>
             </CardContent>

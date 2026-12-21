@@ -1,5 +1,31 @@
 # Blog2 Verification Guide
 
+## 2026-12-21 SpellTip Dither Visual Redesign State
+
+Current visual system shape (`docs/specs/2026-12-21-spelltip-dither-redesign-design.md`, `DESIGN.md`):
+
+- Typography migrated from `@fontsource/libre-bodoni` + `@fontsource/courier-prime` to self-hosted `@fontsource/instrument-serif` (400 normal/italic) + `@fontsource/ibm-plex-mono` (400/500/600) + system sans prose (`src/styles/globals.css`).
+- Design tokens use `--radius: 0px` architectural corners with SpellTip dark obsidian/brass (`#141413`, `#171715`, `#10100f`, `#ede9dc`, `#a8a396`, `#d4a359`) and archival parchment/burnished-bronze light (`#f4f1e8`, `#faf8f2`, `#ece7db`, `#171715`, `#5f5b51`, `#9e6b24`) palettes.
+- Dither texture primitives live in `src/styles/globals.css` (`.bg-dither`, `.bg-dither-subtle`, `.bg-dither-amber`, `.bg-dither-checker`, `.frame-grimoire`, `.dither-rule`, `.publication-button`, `.publication-link`), with `src/lib/utils.ts` extending `tailwind-merge`'s `bg-image` class group so `bg-dither*` composes cleanly alongside `bg-card` / `bg-surface-sunken`.
+- Crisp 8×8 pixel SVG markers live in `src/components/ui/pixel-glyph.tsx` (`shape-rendering="crispEdges"`) and are used across filter tabs, feed badges, Profile Hero, Article Detail Hero, and `PublicBoundary`.
+- All coss UI primitives (`card.tsx`, `button.tsx`, `badge.tsx`, `tabs.tsx`, `segmented-control.tsx`, `separator.tsx`, `table.tsx`), shell components (`SiteHeader`, `SiteFooter`, `ThemeToggle`, `PublicBoundary`, `__root.tsx`), Profile Hero, Overview Feed, Article Detail, and secondary list views are unified under the SpellTip Dither language, and `src/domains/feed/feed-layout-engine.ts` matches the updated fonts and `16px` column gap.
+
+Current evidence:
+
+- `pnpm test`: PASS (`40` files, `145` tests).
+- `pnpm typecheck`: PASS (`0` errors).
+- `pnpm lint`: PASS (`0` errors, `0` warnings).
+- `pnpm build`: PASS (`dist/client/assets/globals-DynDnj9y.css` `54,323` bytes, down from `83.33 KB`; verified `Instrument Serif`, `IBM Plex Mono`, `.frame-grimoire`, `.dither-rule`, `.bg-dither*`, `.publication-button`, `#141413`, `#d4a359`, `#f4f1e8`, `#9e6b24`, and zero `Libre Bodoni` / `Courier Prime` residue).
+- `pnpm exec wrangler deploy --dry-run`: PASS (`Total Upload: 4668.60 KiB / gzip: 777.42 KiB`, `75` ESM modules + `26` client assets).
+- Local Cloudflare Worker (`wrangler dev --config dist/server/wrangler.json --ip 127.0.0.1 --port 3330` / `3331`) HTTP/HTML checks: PASS:
+  - `GET /api/health` -> `200` (`production` and `development`).
+  - `GET /projects` -> `308` -> `/?type=projects`.
+  - `GET /blog` -> `404` (`frame-grimoire`, `Page not found.`, `publication-link`).
+  - `GET /` (`APP_ENV=development` without local `NOTION_SECRET`) -> `200` (`x-blog2-edge-cache: miss -> hit`), verified `frame-grimoire`, `dither-rule`, `111` `crispEdges` pixel glyphs, `meta[name="theme-color"]`, preserved `bg-surface-sunken bg-dither-subtle` composition, `104` feed cards (`15` local Projects + `89` live Telegram posts) with coss UI `tabs`/`card`/`badge`.
+  - `GET /?type=projects` -> `200`, `15` project cards (`SpellTip`, `PositionBar`, `Bri`), active Projects tab selected.
+- Browser verification: blocked in this session (harness policy restricts browser automation tools to explicit browser-work requests); compiled CSS, SSR HTML markup, and local Worker HTTP responses were verified directly, with live visual inspection pending on the preview deployment.
+- `git diff --check`: PASS.
+
 ## 2026-12-14 Local Projects Convergence State
 
 Current Projects source shape (`docs/specs/2026-12-14-local-projects-convergence-design.md`):

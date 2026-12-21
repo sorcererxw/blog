@@ -31,6 +31,10 @@ const themeInitScript = `
     root.classList.toggle("dark", theme === "dark");
     root.classList.toggle("light", theme === "light");
     root.dataset.theme = theme;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute("content", theme === "dark" ? "#141413" : "#f4f1e8");
+    }
   } catch (_) {}
 })();
 `;
@@ -38,7 +42,7 @@ const themeInitScript = `
 function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html
-      className="h-full antialiased font-display"
+      className="h-full antialiased font-sans"
       lang="en"
       suppressHydrationWarning
     >
@@ -57,7 +61,7 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <div className="isolate relative flex min-h-svh flex-col">
           <SiteHeader />
-          <main className="flex-1 py-12">{children}</main>
+          <main className="flex-1 py-8 sm:py-12">{children}</main>
           <SiteFooter />
         </div>
         <Scripts />
@@ -72,7 +76,7 @@ function RootNotFound() {
   }, []);
 
   return (
-    <div className="mx-auto flex justify-center">
+    <div className="mx-auto flex w-full max-w-6xl justify-center px-5 py-8">
       <PublicBoundary
         actions={[
           { href: "/", label: "Open homepage" },
@@ -87,35 +91,37 @@ function RootNotFound() {
 
 function RootErrorBoundary() {
   return (
-    <section className="mx-auto grid w-[min(100%_-_2rem,40rem)] gap-5">
-      <div className="space-y-5">
-        <p className="m-0 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-          Publication boundary
-        </p>
-        <h1 className="publication-home-title text-4xl">
-          The page hit an unexpected error.
-        </h1>
-        <p className="publication-home-summary">
-          Retry the page or return to the public reading surfaces. The failure
-          was captured in the app boundary.
-        </p>
-        <div className="flex flex-wrap gap-3">
-          <button
-            className="publication-link"
-            onClick={() => window.location.reload()}
-            type="button"
-          >
-            Try again
-          </button>
-          <SiteLink className="publication-link" href="/">
-            Open homepage
-          </SiteLink>
-          <SiteLink className="publication-link" href="/?type=writing">
-            Open writing
-          </SiteLink>
+    <div className="mx-auto flex w-full max-w-6xl justify-center px-5 py-8">
+      <section className="frame-grimoire w-full max-w-2xl">
+        <div className="space-y-5 bg-card p-6 sm:p-8">
+          <p className="m-0 border-b border-border pb-3 font-mono text-xs font-medium uppercase tracking-widest text-muted-foreground">
+            Publication boundary
+          </p>
+          <h1 className="publication-home-title text-4xl">
+            The page hit an unexpected error.
+          </h1>
+          <p className="publication-home-summary">
+            Retry the page or return to the public reading surfaces. The failure
+            was captured in the app boundary.
+          </p>
+          <div className="flex flex-wrap gap-3 pt-2">
+            <button
+              className="publication-button"
+              onClick={() => window.location.reload()}
+              type="button"
+            >
+              Try again
+            </button>
+            <SiteLink className="publication-link" href="/">
+              Open homepage
+            </SiteLink>
+            <SiteLink className="publication-link" href="/?type=writing">
+              Open writing
+            </SiteLink>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }
 
@@ -131,6 +137,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { content: "width=device-width, initial-scale=1", name: "viewport" },
+      { content: "#141413", name: "theme-color" },
       { title: "sorcererxw" },
     ],
   }),

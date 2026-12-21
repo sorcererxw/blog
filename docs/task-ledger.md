@@ -16,6 +16,51 @@ Use it to capture:
 
 Write concrete entries so future agents can continue work without replaying prior terminal sessions.
 
+## 2026-12-21 - Comprehensive SpellTip Dither Visual Redesign
+
+Status: done locally
+
+Summary:
+
+- inspected live `https://spelltip.com/` HTML and stylesheet (`app-DXOjrwww.css`) to capture SpellTip's authentic 1-bit dither grimoire aesthetic (`--radius: 0px`, `#141413`/`#171715`/`#10100f`/`#ede9dc`/`#a8a396`/`#d4a359`, `.frame-grimoire`, `.bg-dither`, `.bg-dither-subtle`, `.bg-dither-amber`, `Instrument Serif` + `IBM Plex Mono` + sans, 8×8 crisp pixel SVGs)
+- authored design spec (`docs/specs/2026-12-21-spelltip-dither-redesign-design.md`), implementation plan (`docs/plans/2026-12-21-spelltip-dither-redesign.md`), and updated `DESIGN.md`
+- replaced `@fontsource/libre-bodoni` and `@fontsource/courier-prime` with `@fontsource/instrument-serif` and `@fontsource/ibm-plex-mono`
+- rebuilt `src/styles/globals.css` with SpellTip dark obsidian/brass tokens, archival parchment/bronze light tokens, `--radius: 0px`, three-voice typography, and dither utilities (`.bg-dither`, `.bg-dither-subtle`, `.bg-dither-amber`, `.bg-dither-checker`, `.frame-grimoire`, `.dither-rule`, `.publication-button`, `.publication-link`)
+- extended `tailwind-merge` in `src/lib/utils.ts` with a `bg-image` class group for `bg-dither*` so background-color utilities (`bg-card`, `bg-surface-sunken`) are never stripped when composed with dither pattern utilities
+- added `src/components/ui/pixel-glyph.tsx` (crisp 8×8 `shape-rendering="crispEdges"` SVG markers) and restyled all coss UI primitives (`badge.tsx`, `button.tsx`, `card.tsx`, `segmented-control.tsx`, `separator.tsx`, `table.tsx`, `tabs.tsx`) to `0px` architectural geometry with dither hover/active states
+- redesigned global shell (`__root.tsx`, `site-header.tsx`, `site-footer.tsx`, `theme-toggle.tsx`, `public-boundary.tsx`), Profile Hero (`profile-hero.tsx`, `intro-content.tsx`, `intro.module.css`), Overview Feed (`overview-feed-view.tsx`, `masonry-feed.module.css`, `feed-layout-engine.ts`), Article Detail (`article-detail-view.tsx`, `article-detail-view.module.css`), and shared list views (`article-list.tsx`, `projects-list.tsx`, `thoughts-page.tsx`)
+- updated shell and overview feed test assertions (`site-shell.test.tsx`, `overview-feed-view.test.tsx`) while preserving all product, routing, accessibility, and semantic contracts
+
+Files:
+
+- Added: `docs/specs/2026-12-21-spelltip-dither-redesign-design.md`, `docs/plans/2026-12-21-spelltip-dither-redesign.md`, `src/components/ui/pixel-glyph.tsx`
+- Updated: `package.json`, `pnpm-lock.yaml`, `DESIGN.md`, `src/styles/globals.css`, `src/lib/utils.ts`, `src/routes/__root.tsx`, `src/components/ui/badge.tsx`, `src/components/ui/button.tsx`, `src/components/ui/card.tsx`, `src/components/ui/segmented-control.tsx`, `src/components/ui/separator.tsx`, `src/components/ui/table.tsx`, `src/components/ui/tabs.tsx`, `src/components/shell/site-header.tsx`, `src/components/shell/site-footer.tsx`, `src/components/shell/theme-toggle.tsx`, `src/components/shell/public-boundary.tsx`, `src/components/shell/site-shell.test.tsx`, `src/components/home/profile-hero.tsx`, `src/components/home/intro-content.tsx`, `src/components/home/intro.module.css`, `src/components/feed/overview-feed-view.tsx`, `src/components/feed/overview-feed-view.test.tsx`, `src/components/feed/masonry-feed.module.css`, `src/domains/feed/feed-layout-engine.ts`, `src/components/article/article-detail-view.tsx`, `src/components/article/article-detail-view.module.css`, `src/components/article/article-list.tsx`, `src/components/projects/projects-list.tsx`, `src/components/thoughts/thoughts-page.tsx`, `docs/roadmap.md`, `docs/verification.md`, `docs/task-ledger.md`
+
+Decisions:
+
+- kept full dual-theme parity (obsidian/brass dark + archival parchment/bronze light) rather than dark-only so the existing header `ThemeToggle` and OS preference detection continue working seamlessly
+- kept `<strong>` markup plain in rich-text renderers and styled bold contrast in CSS modules to preserve exact DOM expectations
+- registered `bg-dither*` under `tailwind-merge`'s `bg-image` class group in `src/lib/utils.ts` so `cn("bg-surface-sunken bg-dither-subtle")` retains both classes
+
+Verification:
+
+- `pnpm test`: PASS (`40` files, `145` tests).
+- `pnpm typecheck`: PASS (`0` errors).
+- `pnpm lint`: PASS (`0` errors, `0` warnings).
+- `pnpm build`: PASS (`globals-*.css` `54,323` bytes; verified new fonts, dither utilities, and color tokens with zero old font residue).
+- `pnpm exec wrangler deploy --dry-run`: PASS (`Total Upload: 4668.60 KiB / gzip: 777.42 KiB`).
+- Local Cloudflare Worker (`wrangler dev --config dist/server/wrangler.json`) HTTP/HTML checks: PASS (`/api/health` `200`, `/projects` `308`, `/blog` `404` with `.frame-grimoire`, `/` & `/?type=projects` `200` with `x-blog2-edge-cache: hit`, `frame-grimoire`, `dither-rule`, `111` crisp pixel glyphs, and `104` feed cards).
+- Browser verification: blocked in this session (harness policy restricts browser automation tools to explicit browser-work requests); live interactive visual verification pending on preview deployment.
+- `git diff --check`: PASS.
+
+Follow-up:
+
+- visually inspect light and dark modes on the deployed Cloudflare preview URL across `/`, `/?type=writing`, `/?source=x`, and `/articles/<slug>` (especially Shiki code blocks and dither cover scrims)
+
+Blockers:
+
+- none
+
 ## 2026-12-14 - Explicitly Enable Cloudflare Workers Preview URLs
 
 Status: done locally and pushed to PR #59

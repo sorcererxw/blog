@@ -1,18 +1,8 @@
+import { ArrowLeft } from "lucide-react";
 import { Fragment, type ReactNode } from "react";
 
-import { SiteLink } from "@/components/navigation/site-link";
-
-import { cn } from "@/lib/utils";
-import { buildCloudflareImageUrl } from "@/lib/images/cloudflare";
 import { ResponsiveRemoteImage } from "@/components/media/responsive-remote-image";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
+import { SiteLink } from "@/components/navigation/site-link";
 import {
   RichContentTable,
   RichContentTableBody,
@@ -21,13 +11,24 @@ import {
   RichContentTableHeader,
   RichContentTableRow,
 } from "@/components/rich-content/rich-content-table";
-
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { PixelGlyph } from "@/components/ui/pixel-glyph";
+import { Separator } from "@/components/ui/separator";
 import type {
   ArticleDetail,
   ArticleDetailBlock,
   ArticleDetailRichText,
   ArticleDetailTocNode,
 } from "@/domains/article/article-detail-types";
+import { buildCloudflareImageUrl } from "@/lib/images/cloudflare";
+import { cn } from "@/lib/utils";
+
 import styles from "./article-detail-view.module.css";
 
 type ArticleDetailViewProps = {
@@ -113,7 +114,7 @@ function renderRichText(
     if (segment.href) {
       content = (
         <SiteLink
-          className="break-all text-primary underline underline-offset-4"
+          className="break-all text-foreground underline decoration-primary/70 underline-offset-4 transition-colors hover:text-primary"
           href={segment.href}
           rel="noreferrer"
           target="_blank"
@@ -268,10 +269,10 @@ function renderBlock(block: ArticleDetailBlock) {
           <Tag
             className={cn(
               block.level === 1
-                ? "font-heading text-3xl font-semibold tracking-tight text-foreground md:text-4xl"
+                ? "font-heading text-3xl font-normal tracking-tight text-foreground md:text-4xl"
                 : block.level === 2
-                  ? "font-heading text-2xl font-semibold tracking-tight text-foreground md:text-3xl"
-                  : "font-heading text-xl font-semibold tracking-tight text-foreground md:text-2xl",
+                  ? "font-heading text-2xl font-normal tracking-tight text-foreground md:text-3xl"
+                  : "font-heading text-xl font-normal tracking-tight text-foreground md:text-2xl",
             )}
             id={block.id}
           >
@@ -311,12 +312,14 @@ function renderBlock(block: ArticleDetailBlock) {
       }
 
       return (
-        <figure className="space-y-3">
-          <div className="grid gap-2">
+        <figure className="space-y-2.5">
+          <div className="border border-border bg-surface-sunken">
             {block.language ? (
-              <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
-                {block.language}
-              </p>
+              <div className="flex items-center justify-between border-b border-border bg-card bg-dither-subtle px-3.5 py-2">
+                <p className="m-0 font-mono text-xs font-medium uppercase tracking-widest text-muted-foreground">
+                  {block.language}
+                </p>
+              </div>
             ) : null}
             {block.highlightedHtml ? (
               <div
@@ -336,7 +339,7 @@ function renderBlock(block: ArticleDetailBlock) {
       );
     case "image":
       return (
-        <figure className="space-y-3">
+        <figure className="space-y-2.5">
           <ResponsiveRemoteImage
             alt={block.caption ?? ""}
             height={block.height}
@@ -349,7 +352,7 @@ function renderBlock(block: ArticleDetailBlock) {
       );
     case "bookmark":
       return (
-        <figure className="space-y-3">
+        <figure className="space-y-2.5">
           <SiteLink
             className={styles.bookmarkLink}
             href={block.url}
@@ -367,19 +370,23 @@ function renderBlock(block: ArticleDetailBlock) {
                   />
                 </div>
               ) : null}
-              <CardHeader className="gap-2">
-                <CardDescription className="text-sm font-medium text-muted-foreground">
+              <CardHeader className="gap-1.5">
+                <CardDescription className="font-mono text-xs uppercase tracking-widest text-primary">
                   Reference
                 </CardDescription>
-                <CardTitle className="font-heading text-xl text-foreground">
+                <CardTitle className="font-heading text-2xl text-foreground">
                   {block.title ?? block.url}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
                 {block.description ? (
-                  <p className="text-sm text-muted-foreground">{block.description}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {block.description}
+                  </p>
                 ) : null}
-                <p className="break-all text-sm text-muted-foreground">{block.url}</p>
+                <p className="break-all font-mono text-xs text-muted-foreground">
+                  {block.url}
+                </p>
               </CardContent>
             </Card>
           </SiteLink>
@@ -390,10 +397,18 @@ function renderBlock(block: ArticleDetailBlock) {
       return <Separator className={styles.divider} />;
     case "callout":
       return (
-        <Card className={cn(styles.callout, colorToClassName(block.color))}>
-          <CardContent className="grid grid-cols-[auto_1fr] gap-4 pt-4">
-            <div className="pt-1 text-xl text-muted-foreground">{block.emoji ?? "!"}</div>
-            <div className="space-y-3 text-base leading-8 text-foreground md:text-lg">
+        <Card
+          className={cn(
+            styles.callout,
+            "bg-surface-sunken bg-dither-subtle",
+            colorToClassName(block.color),
+          )}
+        >
+          <CardContent className="grid grid-cols-[auto_1fr] gap-4 pt-5">
+            <div className="pt-0.5 font-mono text-base text-primary">
+              {block.emoji ?? "!"}
+            </div>
+            <div className="space-y-3 text-base leading-relaxed text-foreground">
               <div>{renderRichText(block.richText, block.text)}</div>
               {renderChildren(block.children)}
             </div>
@@ -413,7 +428,7 @@ function renderBlock(block: ArticleDetailBlock) {
     case "toggle":
       return (
         <details>
-          <summary className="cursor-pointer font-medium text-foreground">
+          <summary className="cursor-pointer font-mono text-sm font-medium text-foreground">
             {renderRichText(block.richText, block.text)}
           </summary>
           {renderChildren(block.children)}
@@ -422,7 +437,14 @@ function renderBlock(block: ArticleDetailBlock) {
     case "table":
       return renderTableBlock(block);
     case "tableOfContent":
-      return <div className={styles.toc}>{renderToc(block.nodes)}</div>;
+      return (
+        <div className={cn(styles.toc, "border border-border bg-surface-sunken bg-dither-subtle p-4")}>
+          <p className="m-0 font-mono text-xs uppercase tracking-widest text-primary">
+            Contents
+          </p>
+          {renderToc(block.nodes)}
+        </div>
+      );
     case "columns":
       return (
         <div
@@ -444,7 +466,7 @@ function renderBlock(block: ArticleDetailBlock) {
       );
     case "video":
       return (
-        <figure className="space-y-3">
+        <figure className="space-y-2.5">
           <video controls src={block.url} />
           {renderCaption(block.captionRichText, block.caption)}
         </figure>
@@ -531,56 +553,64 @@ export function ArticleDetailView({
   return (
     <article className={cn(styles.article, className)}>
       <div className={styles.page}>
-        <header className={styles.hero}>
-          <div
-            className={styles.coverWrap}
-            aria-hidden={article.cover ? undefined : true}
-          >
-            {article.cover ? (
-              <ResponsiveRemoteImage
-                alt={article.title}
-                className={styles.cover}
-                fetchPriority="high"
-                preset="hero"
-                src={article.cover}
-              />
-            ) : (
-              <div className={cn(styles.cover, styles.coverEmpty)}>
-                <span className={styles.coverFallback}>Article</span>
+        <header className={cn("frame-grimoire", styles.heroFrame)}>
+          <div className={styles.hero}>
+            <div
+              className={styles.coverWrap}
+              aria-hidden={article.cover ? undefined : true}
+            >
+              {article.cover ? (
+                <ResponsiveRemoteImage
+                  alt={article.title}
+                  className={styles.cover}
+                  fetchPriority="high"
+                  preset="hero"
+                  src={article.cover}
+                />
+              ) : (
+                <div className={cn(styles.cover, styles.coverEmpty)}>
+                  <span className={styles.coverFallback}>Article</span>
+                </div>
+              )}
+              <div aria-hidden="true" className={styles.coverScrim} />
+            </div>
+
+            <div className={styles.head}>
+              <div className={styles.kicker}>
+                <PixelGlyph className="text-primary" name="writing" size={12} />
+                <span>Writing</span>
               </div>
-            )}
-          </div>
 
-          <div className={styles.head}>
-            <h1 className={styles.headline}>{article.title}</h1>
+              <h1 className={styles.headline}>{article.title}</h1>
 
-            <div className={styles.byline}>
-              <span className={styles.authorBadge} aria-hidden="true">
-                {iconLabel ? (
-                  <span className={styles.mark}>{iconLabel}</span>
-                ) : article.icon?.kind === "url" ? (
-                  <span
-                    className={styles.iconImage}
-                    style={{
-                      backgroundImage: `url(${buildCloudflareImageUrl(article.icon.value, "icon")})`,
-                    }}
-                  />
-                ) : (
-                  <span className={styles.authorInitial}>S</span>
-                )}
-              </span>
-              <SiteLink className={styles.authorLink} href={authorHref}>
-                sorcererxw
-              </SiteLink>
-              <span className={styles.separator} aria-hidden="true">
-                •
-              </span>
-              <time
-                className={styles.date}
-                dateTime={articleDate.toISOString()}
-              >
-                {date}
-              </time>
+              <div className={styles.byline}>
+                <span className={styles.authorBadge} aria-hidden="true">
+                  {iconLabel ? (
+                    <span className={styles.mark}>{iconLabel}</span>
+                  ) : article.icon?.kind === "url" ? (
+                    <span
+                      className={styles.iconImage}
+                      style={{
+                        backgroundImage: `url(${buildCloudflareImageUrl(article.icon.value, "icon")})`,
+                      }}
+                    />
+                  ) : (
+                    <span className={styles.authorInitial}>S</span>
+                  )}
+                </span>
+                <SiteLink className={styles.authorLink} href={authorHref}>
+                  sorcererxw
+                </SiteLink>
+                <span className={styles.separator} aria-hidden="true">
+                  ·
+                </span>
+                <time
+                  className={styles.date}
+                  dateTime={articleDate.toISOString()}
+                >
+                  {date}
+                </time>
+              </div>
             </div>
           </div>
         </header>
@@ -598,7 +628,8 @@ export function ArticleDetailView({
 
           <footer className={styles.endMatter}>
             <SiteLink className="publication-button" href={archiveHref}>
-              Back to writing
+              <ArrowLeft aria-hidden="true" className="size-3.5" />
+              <span>Back to writing</span>
             </SiteLink>
           </footer>
         </div>

@@ -72,24 +72,24 @@ type AssignOptions = {
   measuredHeights?: Readonly<Record<string, number>>;
 };
 
-const SUMMARY_FONT = '16px "Courier Prime"';
-const SUMMARY_LINE_HEIGHT = 26;
-const QUOTE_FONT = '14px "Courier Prime"';
+const SUMMARY_FONT = '14px "Inter", sans-serif';
+const SUMMARY_LINE_HEIGHT = 22.75;
+const QUOTE_FONT = '14px "Inter", sans-serif';
 const QUOTE_LINE_HEIGHT = 22.75;
 
 const TITLE_STYLE_BY_SIZE: Record<
   ModuleSize,
   { font: string; lineHeight: number }
 > = {
-  compact: { font: '600 18px "Libre Bodoni"', lineHeight: 22.5 },
-  feature: { font: '600 30px "Libre Bodoni"', lineHeight: 37.5 },
-  standard: { font: '600 24px "Libre Bodoni"', lineHeight: 30 },
+  compact: { font: '400 20px "Instrument Serif"', lineHeight: 25 },
+  feature: { font: '400 30px "Instrument Serif"', lineHeight: 37.5 },
+  standard: { font: '400 24px "Instrument Serif"', lineHeight: 30 },
 };
 
 const CARD_HORIZONTAL_CHROME = 42;
 const CARD_VERTICAL_PADDING_AND_BORDER = 42;
-const BADGE_HEIGHT = 18;
-const TIME_HEIGHT = 20;
+const BADGE_HEIGHT = 22;
+const TIME_HEIGHT = 33;
 const QUOTE_BOX_HORIZONTAL_CHROME = 34;
 const QUOTE_BOX_VERTICAL_PADDING_AND_BORDER = 26;
 const QUOTE_AUTHOR_HEIGHT = 26;

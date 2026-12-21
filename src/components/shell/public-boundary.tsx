@@ -1,4 +1,5 @@
 import { SiteLink } from "@/components/navigation/site-link";
+import { PixelGlyph } from "@/components/ui/pixel-glyph";
 
 type BoundaryAction = {
   href: string;
@@ -21,14 +22,21 @@ export function PublicBoundary({
   note,
 }: PublicBoundaryProps) {
   return (
-    <section className="grid w-[min(100%_-_2rem,40rem)] gap-5">
-      <div className="space-y-5">
-        <p className="m-0 text-xs font-semibold uppercase tracking-widest text-muted-foreground">{eyebrow}</p>
-        <h1 className="publication-home-title text-4xl">{title}</h1>
+    <section className="frame-grimoire w-full max-w-2xl">
+      <div className="space-y-5 bg-card p-6 sm:p-8">
+        <p className="m-0 flex items-center gap-2 border-b border-border pb-3 font-mono text-xs font-medium uppercase tracking-widest text-muted-foreground">
+          <PixelGlyph className="text-primary" name="spark" size={12} />
+          <span>{eyebrow}</span>
+        </p>
+        <h1 className="publication-home-title text-4xl sm:text-5xl">{title}</h1>
         <p className="publication-home-summary">{message}</p>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-3 pt-2">
           {actions.map((action) => (
-            <SiteLink key={action.label} className="publication-link" href={action.href}>
+            <SiteLink
+              key={action.label}
+              className="publication-link"
+              href={action.href}
+            >
               {action.label}
             </SiteLink>
           ))}
