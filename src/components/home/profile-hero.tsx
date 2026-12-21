@@ -14,14 +14,16 @@ export function ProfileHero({ blocks, tableComponents }: ProfileHeroProps) {
   return (
     <section
       aria-label="Profile hero"
-      className="relative mx-auto w-full max-w-6xl px-5 pb-10 pt-4 sm:pt-8"
+      className="relative mx-auto w-full max-w-6xl px-5 pb-10 pt-4 sm:pt-6"
       id="profile"
     >
-      <div className="max-h-none overflow-visible">
-        <HomePageContentBase
-          blocks={blocks}
-          tableComponents={tableComponents}
-        />
+      <div className="frame-grimoire">
+        <div className="max-h-none overflow-visible bg-card p-6 sm:p-8">
+          <HomePageContentBase
+            blocks={blocks}
+            tableComponents={tableComponents}
+          />
+        </div>
       </div>
       <div aria-hidden="true" className="dither-rule mt-10" />
     </section>

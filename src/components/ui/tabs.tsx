@@ -47,7 +47,7 @@ export function TabsList({
         "relative z-0 flex w-fit items-center justify-center gap-x-1 text-muted-foreground",
         "data-[orientation=vertical]:flex-col",
         variant === "default"
-          ? "rounded-none bg-surface-sunken/85 p-1"
+          ? "rounded-none border border-border bg-surface-sunken bg-dither-subtle p-1"
           : "border-b border-border data-[orientation=vertical]:border-r data-[orientation=vertical]:border-b-0 data-[orientation=vertical]:px-1 data-[orientation=horizontal]:py-1",
         className,
       )}

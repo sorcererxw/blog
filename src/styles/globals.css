@@ -48,14 +48,14 @@
   --success-foreground: #1f5c3b;
   --warning: #9e6b24;
   --warning-foreground: #785016;
-  --border: rgb(23 23 21 / 0.1);
-  --input: rgb(23 23 21 / 0.16);
+  --border: rgb(23 23 21 / 0.12);
+  --input: rgb(23 23 21 / 0.18);
   --ring: #9e6b24;
   --surface-sunken: #ece7db;
-  --dither-dot: rgb(23 23 21 / 0.16);
-  --dither-dot-subtle: rgb(23 23 21 / 0.05);
-  --dither-amber: rgb(158 107 36 / 0.22);
-  --dither-amber-strong: rgb(158 107 36 / 0.38);
+  --dither-dot: rgb(23 23 21 / 0.17);
+  --dither-dot-subtle: rgb(23 23 21 / 0.07);
+  --dither-amber: rgb(158 107 36 / 0.24);
+  --dither-amber-strong: rgb(158 107 36 / 0.4);
   --dither-shadow-bg: rgb(158 107 36 / 0.08);
   --dither-shadow-dot: rgb(158 107 36 / 0.48);
   --dither-shadow-dot-alt: rgb(23 23 21 / 0.22);
@@ -86,14 +86,14 @@
   --success-foreground: #8ad0a9;
   --warning: #d4a359;
   --warning-foreground: #e8be7d;
-  --border: rgb(230 226 211 / 0.09);
-  --input: rgb(230 226 211 / 0.15);
+  --border: rgb(230 226 211 / 0.12);
+  --input: rgb(230 226 211 / 0.18);
   --ring: #d4a359;
   --surface-sunken: #10100f;
-  --dither-dot: rgb(230 226 211 / 0.16);
-  --dither-dot-subtle: rgb(230 226 211 / 0.05);
-  --dither-amber: rgb(212 163 89 / 0.3);
-  --dither-amber-strong: rgb(212 163 89 / 0.48);
+  --dither-dot: rgb(230 226 211 / 0.18);
+  --dither-dot-subtle: rgb(230 226 211 / 0.075);
+  --dither-amber: rgb(212 163 89 / 0.32);
+  --dither-amber-strong: rgb(212 163 89 / 0.5);
   --dither-shadow-bg: rgb(212 163 89 / 0.09);
   --dither-shadow-dot: rgb(212 163 89 / 0.62);
   --dither-shadow-dot-alt: rgb(230 226 211 / 0.24);
@@ -164,6 +164,8 @@
 
   body {
     @apply bg-background text-foreground;
+    background-image: radial-gradient(var(--dither-dot-subtle) 1px, transparent 0);
+    background-size: 4px 4px;
   }
 
   ::selection {

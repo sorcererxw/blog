@@ -16,7 +16,7 @@ const GLYPH_PATHS: Record<PixelGlyphName, string> = {
     "M2 0h4v1h-4zM1 1h1v1h-1zM6 1h1v1h-1zM0 2h8v1h-8zM0 3h1v4h-1zM3 3h2v4h-2zM7 3h1v4h-1zM1 7h6v1h-6z",
   telegram:
     "M6 0h2v2h-2zM4 1h2v2h-2zM2 2h2v2h-2zM0 3h2v1h-2zM2 4h3v1h-3zM5 3h2v2h-2zM3 5h2v2h-2zM5 5h1v1h-1z",
-  x: "M0 0h2v1h-2zM6 0h2v1h-2zM1 1h2v1h-2zM5 1h2v1h-2zM2 2h4v1h-4zM3 3h2v2h-2zM2 5h4v1h-4zM1 6h2v1h-2zM5 6h2v1h-2zM0 7h2v1h-2zM6 7h2v1h-2z",
+  x: "M1 0h6v1h-6zM0 1h1v4h-1zM7 1h1v4h-1zM2 2h4v1h-4zM2 3h2v1h-2zM1 5h2v1h-2zM4 5h3v1h-3zM2 6h2v1h-2zM2 7h1v1h-1z",
   spark:
     "M3 0h2v2h-2zM2 2h4v1h-4zM0 3h8v2h-8zM2 5h4v1h-4zM3 6h2v2h-2z",
 };
