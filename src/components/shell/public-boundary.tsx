@@ -23,8 +23,8 @@ export function PublicBoundary({
 }: PublicBoundaryProps) {
   return (
     <section className="frame-grimoire w-full max-w-2xl">
-      <div className="space-y-5 bg-card p-6 sm:p-8">
-        <p className="m-0 flex items-center gap-2 border-b border-border pb-3 font-mono text-xs font-medium uppercase tracking-widest text-muted-foreground">
+      <div className="flex flex-col gap-5 bg-card p-6 sm:p-8">
+        <p className="flex items-center gap-2 border-b border-border pb-3 font-mono text-xs font-medium uppercase tracking-widest text-muted-foreground">
           <PixelGlyph className="text-primary" name="spark" size={12} />
           <span>{eyebrow}</span>
         </p>

@@ -18,6 +18,9 @@ describe("ProfileHero", () => {
     expect(markup).toContain('href="https://github.com/sorcererxw"');
     expect(markup).toContain('href="https://x.com/sorcererxw"');
     expect(markup).toContain('href="https://jike.sorcererxw.com/"');
+    expect(markup).toContain("grid max-w-3xl grid-cols-1 gap-5");
+    expect(markup).not.toContain("space-y-");
+    expect(markup).not.toContain('class="m-0');
     expect(markup).not.toContain('href="https://sorcererxw.com/blog"');
     expect(markup).not.toContain('href="#profile"');
     expect(markup).not.toContain("More profile");

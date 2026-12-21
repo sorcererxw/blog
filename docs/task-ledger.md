@@ -16,6 +16,19 @@ Use it to capture:
 
 Write concrete entries so future agents can continue work without replaying prior terminal sessions.
 
+## 2026-12-21 - Fix Profile Hero Vertical Spacing Collapse (`space-y-*` vs `m-0` Tailwind v4 Specificity) (PR #60)
+
+Status: done locally and pushing to PR #60
+
+Summary:
+
+- diagnosed why `ProfileHero` heading and paragraphs collapsed together after removing `intro.module.css`: Tailwind v4 compiles `space-y-*` using zero-specificity `:where(.space-y-4 > :not(:last-child))`, which was overridden by `m-0` utilities on child `<h1>`/`<p>` elements; also restored the original hero heading scale (`text-3xl sm:text-4xl lg:text-5xl`) and `leading-7` (`1.75`) paragraph rhythm matching the former `.reading` typography
+- replaced `space-y-*` + `m-0` collisions with explicit flex/grid `gap-*` stacks in `src/components/home/profile-hero.tsx`, `src/components/shell/public-boundary.tsx`, `src/routes/__root.tsx`, and `src/components/projects/projects-list.tsx`
+
+Files:
+
+- Updated: `src/components/home/profile-hero.tsx`, `src/components/home/profile-hero.test.tsx`, `src/components/shell/public-boundary.tsx`, `src/routes/__root.tsx`, `src/components/projects/projects-list.tsx`, `docs/task-ledger.md`
+
 ## 2026-12-21 - Converge Profile Hero from Notion into Local `src/content/profile.ts` (PR #60)
 
 Status: done locally and pushing to PR #60

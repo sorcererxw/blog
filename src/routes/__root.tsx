@@ -96,8 +96,8 @@ function RootErrorBoundary() {
   return (
     <div className="mx-auto flex w-full max-w-6xl justify-center px-5 py-8">
       <section className="frame-grimoire w-full max-w-2xl">
-        <div className="space-y-5 bg-card p-6 sm:p-8">
-          <p className="m-0 border-b border-border pb-3 font-mono text-xs font-medium uppercase tracking-widest text-muted-foreground">
+        <div className="flex flex-col gap-5 bg-card p-6 sm:p-8">
+          <p className="border-b border-border pb-3 font-mono text-xs font-medium uppercase tracking-widest text-muted-foreground">
             Publication boundary
           </p>
           <h1 className="publication-home-title text-4xl">

@@ -27,8 +27,8 @@ export function ProjectsList({ items, className }: ProjectsListProps) {
       <section aria-label="Projects list empty state" className={cn(className)}>
         <div className="frame-grimoire mx-auto w-[min(100%-2rem,40rem)]">
           <Card className="border-0 bg-card bg-dither-subtle py-12">
-            <CardContent className="space-y-4 text-center">
-              <p className="m-0 font-mono text-xs font-medium uppercase tracking-widest text-muted-foreground">
+            <CardContent className="flex flex-col gap-4 text-center">
+              <p className="font-mono text-xs font-medium uppercase tracking-widest text-muted-foreground">
                 Projects
               </p>
               <h2 className="publication-home-title text-4xl">

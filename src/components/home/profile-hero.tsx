@@ -37,14 +37,14 @@ export function ProfileHero({ profile }: ProfileHeroProps) {
     >
       <div className="frame-grimoire">
         <div className="max-h-none overflow-visible bg-card p-6 sm:p-8">
-          <div className="max-w-3xl space-y-4">
-            <h1 className="m-0 font-heading text-2xl font-semibold leading-tight tracking-tight text-foreground sm:text-3xl">
+          <div className="grid max-w-3xl grid-cols-1 gap-5">
+            <h1 className="font-heading text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">
               {profile.greeting}
             </h1>
             {profile.paragraphs.map((paragraph, paragraphIndex) => (
               <p
                 key={paragraphIndex}
-                className="m-0 text-base leading-relaxed text-foreground"
+                className="text-base leading-7 text-foreground"
               >
                 {paragraph.map(renderSegment)}
               </p>
