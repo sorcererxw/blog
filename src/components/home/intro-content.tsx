@@ -204,7 +204,12 @@ function renderListItems(
   const ListTag = ordered ? "ol" : "ul";
 
   return (
-    <ListTag className={cn("grid grid-cols-1 gap-2.5 pl-5", listClass)}>
+    <ListTag
+      className={cn(
+        "grid min-w-0 grid-cols-[minmax(0,1fr)] gap-2.5 pl-5",
+        listClass,
+      )}
+    >
       {items.map((item) => (
         <li
           key={item.id}

@@ -153,9 +153,12 @@
 .reading ul,
 .reading ol {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.65rem;
   padding-left: 1.25rem;
   margin: 0;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .callout {

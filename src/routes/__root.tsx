@@ -62,9 +62,9 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
       </head>
       <body className="relative min-h-full bg-background text-foreground">
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        <div className="isolate relative flex min-h-svh flex-col">
+        <div className="isolate relative flex min-h-svh flex-col overflow-x-clip">
           <SiteHeader />
-          <main className="flex-1 py-8 sm:py-12">{children}</main>
+          <main className="w-full min-w-0 flex-1 py-8 sm:py-12">{children}</main>
           <SiteFooter />
         </div>
         <Scripts />

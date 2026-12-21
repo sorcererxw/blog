@@ -419,7 +419,7 @@ function renderBlock(block: ArticleDetailBlock) {
       return (
         <div className={styles.todo}>
           <input checked={block.checked} disabled type="checkbox" />
-          <div>
+          <div className="min-w-0">
             <div>{renderRichText(block.richText, block.text)}</div>
             {renderChildren(block.children)}
           </div>

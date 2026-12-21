@@ -417,7 +417,10 @@ function ModuleInner({
     <>
       <MediaGrid eager={eagerMedia} item={item} />
       <div
-        className={cn("grid gap-3 p-5", moduleSize === "compact" && "gap-2")}
+        className={cn(
+          "grid gap-3 p-5 min-w-0 grid-cols-[minmax(0,1fr)]",
+          moduleSize === "compact" && "gap-2",
+        )}
       >
         <div className="justify-self-start">
           <Badge variant="secondary">
@@ -931,10 +934,10 @@ export function OverviewFeed({ initialFilter, items }: OverviewFeedProps) {
                 }}
               >
                 {hydratedLayout.columns.map((column, columnIndex) => (
-                  <div className="flex flex-col gap-5" key={columnIndex}>
+                  <div className="flex min-w-0 flex-col gap-5" key={columnIndex}>
                     {column.items.map(({ item }) => (
                       <div
-                        className={masonryStyles.cell}
+                        className={cn(masonryStyles.cell, "min-w-0")}
                         data-feed-cell-id={item.id}
                         data-feed-transition={transitionStates[item.id]}
                         key={item.id}
@@ -950,12 +953,12 @@ export function OverviewFeed({ initialFilter, items }: OverviewFeedProps) {
               </div>
             ) : (
               <div
-                className="mt-4 flex flex-col gap-5"
+                className="mt-4 flex min-w-0 flex-col gap-5"
                 data-feed-layout="fallback-single-column"
               >
                 {renderedItems.map((item) => (
                   <div
-                    className={masonryStyles.cell}
+                    className={cn(masonryStyles.cell, "min-w-0")}
                     data-feed-transition={transitionStates[item.id]}
                     key={item.id}
                   >

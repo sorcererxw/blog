@@ -234,6 +234,7 @@
   font-size: 1.03125rem;
   line-height: 1.85;
   color: color-mix(in oklab, var(--foreground) 88%, var(--background));
+  overflow-wrap: break-word;
 }
 
 .reading strong {
@@ -360,9 +361,12 @@
 .reading ul,
 .reading ol {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.65rem;
   padding-left: 1.25rem;
   margin: 0;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .inlineCode {
@@ -567,7 +571,9 @@
 
 .toc {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.5rem;
+  min-width: 0;
 }
 
 .tocLink {
@@ -575,6 +581,7 @@
   font-size: 0.8125rem;
   color: var(--muted-foreground);
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
 .tocLink:hover {
@@ -584,13 +591,16 @@
 
 .tocChildren {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.4rem;
   padding-left: 1rem;
+  min-width: 0;
 }
 
 .columns {
   display: grid;
   gap: 1.25rem;
+  min-width: 0;
 }
 
 .columns2 {
@@ -630,6 +640,6 @@
 
   .columns2,
   .columns3 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }

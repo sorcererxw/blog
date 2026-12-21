@@ -131,9 +131,11 @@ describe("ArticleDetailView", () => {
     );
     const readingRule = stylesheet.match(/\.reading\s*\{[\s\S]*?\}/)?.[0];
     const bodyRule = stylesheet.match(/\.body\s*\{[\s\S]*?\}/)?.[0];
+    const listRule = stylesheet.match(/\.reading ul,\s*\.reading ol\s*\{[\s\S]*?\}/)?.[0];
 
     expect(readingRule).toContain("grid-template-columns: minmax(0, 1fr)");
     expect(bodyRule).toContain("grid-template-columns: minmax(0, 1fr)");
+    expect(listRule).toContain("grid-template-columns: minmax(0, 1fr)");
   });
 
   it("renders rich text annotations and advanced notion blocks", () => {
