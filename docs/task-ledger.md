@@ -16,6 +16,19 @@ Use it to capture:
 
 Write concrete entries so future agents can continue work without replaying prior terminal sessions.
 
+## 2026-12-21 - Eliminate Homepage Hydration Flicker via Zero-Duplication SSR 3-Column Masonry & SSR Active Tab Styling (PR #60)
+
+Status: done locally and pushing to PR #60
+
+Summary:
+
+- eliminated the visible vertical row-2 masonry jump and card/image remount flicker between SSR and hydration on `/`: SSR now pre-computes 3-column masonry using `assignFeedLayout(renderedItems, { columnCount: 3, containerWidth: 1112, gap: 20 })` with `contents lg:flex lg:min-w-0 lg:flex-col lg:gap-5` column wrappers and inline `order: chronologicalIndex` (`lg:order-none!` on desktop) so desktop renders zero-gap 3-column masonry at 0ms while mobile/tablet render strict chronological order via CSS `display: contents` + `order`, keeping identical 3-level DOM tree shape across hydration (preventing card/image unmount & remount) with zero DOM duplication
+- eliminated active filter tab flash before hydration in `src/components/ui/tabs.tsx` by styling `data-active:` directly during SSR and seamlessly handing off via `:has(>[data-slot=tab-indicator]:not([hidden]))` once Base UI mounts its sliding indicator
+
+Files:
+
+- Updated: `src/components/feed/overview-feed-view.tsx`, `src/components/feed/overview-feed-view.test.tsx`, `src/components/ui/tabs.tsx`, `docs/task-ledger.md`
+
 ## 2026-12-21 - Render SSR-Visible Responsive Grid on Overview Feed Before Hydration (PR #60)
 
 Status: done locally and pushing to PR #60

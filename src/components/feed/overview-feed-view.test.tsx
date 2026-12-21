@@ -101,8 +101,8 @@ describe("OverviewFeed", () => {
     expect(markup).not.toContain('href="https://t.me/s/example/1"');
     expect(markup).toContain('data-size="standard"');
     expect(markup).not.toContain('data-size="compact"');
-    expect(markup).toContain('data-feed-layout="ssr-responsive-grid"');
-    expect(markup).toContain("grid-cols-1 items-start gap-5 sm:grid-cols-2 lg:grid-cols-3");
+    expect(markup).toContain('data-feed-layout="ssr-masonry"');
+    expect(markup).toContain("contents lg:flex lg:min-w-0 lg:flex-col lg:gap-5");
     expect(markup).toContain('data-overview-feed-reveal="ready"');
     expect(markup).not.toContain('data-overview-feed-reveal="pending"');
     expect(markup).toMatch(/class="[^"]*_cell_[^"]*"/);

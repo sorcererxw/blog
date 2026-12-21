@@ -862,6 +862,22 @@ export function OverviewFeed({ initialFilter, items }: OverviewFeedProps) {
   const activeFilterKey =
     filterLinks.find((link) => link.matches(filter))?.key ?? "all";
 
+  const itemIndexById = useMemo(
+    () => new Map(renderedItems.map((item, index) => [item.id, index])),
+    [renderedItems],
+  );
+  const ssrDesktopLayout = useMemo(
+    () =>
+      assignFeedLayout(renderedItems, {
+        columnCount: 3,
+        containerWidth: 1112,
+        gap: FEED_COLUMN_GAP,
+      }),
+    [renderedItems],
+  );
+  const activeLayout = hydratedLayout ?? ssrDesktopLayout;
+  const isHydratedMasonry = hydratedLayout !== null;
+
   return (
     <section
       aria-label="Overview feed"
@@ -900,51 +916,61 @@ export function OverviewFeed({ initialFilter, items }: OverviewFeedProps) {
       <div aria-live="polite" data-overview-feed-region ref={feedRegionRef}>
         {renderedItems.length > 0 ? (
           <div data-overview-feed-reveal="ready">
-            {hydratedLayout ? (
-              <div
-                className="mt-4 grid gap-5"
-                data-feed-layout="hydrated-masonry"
-                style={{
-                  gridTemplateColumns: `repeat(${hydratedLayout.columns.length}, minmax(0, 1fr))`,
-                }}
-              >
-                {hydratedLayout.columns.map((column, columnIndex) => (
-                  <div className="flex min-w-0 flex-col gap-5" key={columnIndex}>
-                    {column.items.map(({ item }) => (
+            <div
+              className={cn(
+                "mt-4 grid gap-5",
+                !isHydratedMasonry &&
+                  "grid-cols-1 items-start sm:grid-cols-2 lg:grid-cols-3",
+              )}
+              data-feed-layout={
+                isHydratedMasonry ? "hydrated-masonry" : "ssr-masonry"
+              }
+              style={
+                isHydratedMasonry
+                  ? {
+                      gridTemplateColumns: `repeat(${activeLayout.columns.length}, minmax(0, 1fr))`,
+                    }
+                  : undefined
+              }
+            >
+              {activeLayout.columns.map((column, columnIndex) => (
+                <div
+                  className={cn(
+                    isHydratedMasonry
+                      ? "flex min-w-0 flex-col gap-5"
+                      : "contents lg:flex lg:min-w-0 lg:flex-col lg:gap-5",
+                  )}
+                  key={columnIndex}
+                >
+                  {column.items.map(({ item }) => {
+                    const chronologicalIndex = itemIndexById.get(item.id) ?? 0;
+
+                    return (
                       <div
-                        className={cn(masonryStyles.cell, "min-w-0")}
+                        className={cn(
+                          masonryStyles.cell,
+                          "min-w-0",
+                          !isHydratedMasonry && "lg:order-none!",
+                        )}
                         data-feed-cell-id={item.id}
                         data-feed-transition={transitionStates[item.id]}
                         key={item.id}
+                        style={
+                          isHydratedMasonry
+                            ? undefined
+                            : { order: chronologicalIndex }
+                        }
                       >
                         <FeedModule
                           eagerMedia={eagerMediaIds.has(item.id)}
                           item={item}
                         />
                       </div>
-                    ))}
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div
-                className="mt-4 grid grid-cols-1 items-start gap-5 sm:grid-cols-2 lg:grid-cols-3"
-                data-feed-layout="ssr-responsive-grid"
-              >
-                {renderedItems.map((item) => (
-                  <div
-                    className={cn(masonryStyles.cell, "min-w-0")}
-                    data-feed-transition={transitionStates[item.id]}
-                    key={item.id}
-                  >
-                    <FeedModule
-                      eagerMedia={eagerMediaIds.has(item.id)}
-                      item={item}
-                    />
-                  </div>
-                ))}
-              </div>
-            )}
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
           </div>
         ) : (
           <div className="frame-grimoire">

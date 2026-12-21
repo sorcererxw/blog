@@ -84,7 +84,7 @@ export function TabsTab({
   return (
     <TabsPrimitive.Tab
       className={cn(
-        "relative flex shrink-0 grow cursor-pointer items-center justify-center whitespace-nowrap rounded-none border border-transparent font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-primary data-disabled:pointer-events-none data-[orientation=vertical]:w-full data-[orientation=vertical]:justify-start data-active:text-primary data-disabled:opacity-40",
+        "relative flex shrink-0 grow cursor-pointer items-center justify-center whitespace-nowrap rounded-none border border-transparent font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-primary data-disabled:pointer-events-none data-[orientation=vertical]:w-full data-[orientation=vertical]:justify-start data-active:border-primary/55 data-active:bg-card data-active:bg-dither-amber data-active:text-primary data-disabled:opacity-40 [:has(>[data-slot=tab-indicator]:not([hidden]))>&]:border-transparent! [:has(>[data-slot=tab-indicator]:not([hidden]))>&]:bg-transparent! [:has(>[data-slot=tab-indicator]:not([hidden]))>&]:bg-none!",
         segmentedControlItemLayoutClassName,
         segmentedControlItemSizeClassNames[resolvedSize],
         className,
