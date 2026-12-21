@@ -660,7 +660,6 @@ export function OverviewFeed({ initialFilter, items }: OverviewFeedProps) {
     columnWidthKey: 0,
     heights: {},
   });
-  const [hasRevealed, setHasRevealed] = useState(false);
   const measurementPassRef = useRef<{ key: string; count: number }>({
     count: 0,
     key: "",
@@ -860,21 +859,6 @@ export function OverviewFeed({ initialFilter, items }: OverviewFeedProps) {
     renderedItems,
   ]);
 
-  const hasMeasuredInitialMasonry =
-    columnCount === 1 ||
-    (hydratedLayout !== null &&
-      (renderedItems.length === 0 ||
-        (columnWidthKey > 0 &&
-          Math.abs(measuredCache.columnWidthKey - columnWidthKey) <= 1 &&
-          Object.keys(measuredCache.heights).length > 0)));
-  const isFeedLayoutReady =
-    containerWidth !== null && (hasRevealed || hasMeasuredInitialMasonry);
-
-  useIsomorphicLayoutEffect(() => {
-    if (!hasRevealed && isFeedLayoutReady) {
-      setHasRevealed(true);
-    }
-  }, [hasRevealed, isFeedLayoutReady]);
   const activeFilterKey =
     filterLinks.find((link) => link.matches(filter))?.key ?? "all";
 
@@ -914,17 +898,8 @@ export function OverviewFeed({ initialFilter, items }: OverviewFeedProps) {
       </div>
 
       <div aria-live="polite" data-overview-feed-region ref={feedRegionRef}>
-        <noscript>
-          <style>{`[data-overview-feed-reveal="pending"]{opacity:1!important}`}</style>
-        </noscript>
         {renderedItems.length > 0 ? (
-          <div
-            className={cn(
-              "transition-opacity duration-300 ease-out",
-              isFeedLayoutReady ? "opacity-100" : "opacity-0",
-            )}
-            data-overview-feed-reveal={isFeedLayoutReady ? "ready" : "pending"}
-          >
+          <div data-overview-feed-reveal="ready">
             {hydratedLayout ? (
               <div
                 className="mt-4 grid gap-5"
@@ -953,8 +928,8 @@ export function OverviewFeed({ initialFilter, items }: OverviewFeedProps) {
               </div>
             ) : (
               <div
-                className="mt-4 flex min-w-0 flex-col gap-5"
-                data-feed-layout="fallback-single-column"
+                className="mt-4 grid grid-cols-1 items-start gap-5 sm:grid-cols-2 lg:grid-cols-3"
+                data-feed-layout="ssr-responsive-grid"
               >
                 {renderedItems.map((item) => (
                   <div

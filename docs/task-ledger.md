@@ -16,6 +16,19 @@ Use it to capture:
 
 Write concrete entries so future agents can continue work without replaying prior terminal sessions.
 
+## 2026-12-21 - Render SSR-Visible Responsive Grid on Overview Feed Before Hydration (PR #60)
+
+Status: done locally and pushing to PR #60
+
+Summary:
+
+- removed the pre-hydration `opacity-0` veil (`data-overview-feed-reveal="pending"`) on `OverviewFeed` so all feed cards render visibly at first HTML paint without waiting for client JS hydration (improving perceived speed and LCP/CWV)
+- upgraded the SSR fallback layout from `fallback-single-column` (`flex-col`) to a responsive CSS Grid (`grid grid-cols-1 items-start gap-5 sm:grid-cols-2 lg:grid-cols-3`, `data-feed-layout="ssr-responsive-grid"`), keeping mobile 1-column zero-CLS and aligning desktop/tablet top-row cards directly with hydrated 2/3-column masonry placement
+
+Files:
+
+- Updated: `src/components/feed/overview-feed-view.tsx`, `src/components/feed/overview-feed-view.test.tsx`, `docs/task-ledger.md`
+
 ## 2026-12-21 - Adopt Precision Engineering Typography (IBM Plex Sans + IBM Plex Mono + Instrument Serif Wordmark) (PR #60)
 
 Status: done locally and pushing to PR #60
