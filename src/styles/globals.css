@@ -168,52 +168,50 @@
   }
 }
 
-@layer utilities {
-  .font-code {
-    font-family: var(--font-code);
-  }
+@utility font-code {
+  font-family: var(--font-code);
+}
 
-  .bg-dither {
-    background-image: radial-gradient(var(--dither-dot) 1px, transparent 0);
-    background-size: 4px 4px;
-  }
+@utility bg-dither {
+  background-image: radial-gradient(var(--dither-dot) 1px, transparent 0);
+  background-size: 4px 4px;
+}
 
-  .bg-dither-subtle {
-    background-image: radial-gradient(var(--dither-dot-subtle) 1px, transparent 0);
-    background-size: 4px 4px;
-  }
+@utility bg-dither-subtle {
+  background-image: radial-gradient(var(--dither-dot-subtle) 1px, transparent 0);
+  background-size: 4px 4px;
+}
 
-  .bg-dither-amber {
-    background-image: radial-gradient(var(--dither-amber) 1px, transparent 0);
-    background-size: 4px 4px;
-  }
+@utility bg-dither-amber {
+  background-image: radial-gradient(var(--dither-amber) 1px, transparent 0);
+  background-size: 4px 4px;
+}
 
-  .bg-dither-checker {
-    background-image:
-      linear-gradient(45deg, var(--dither-dot) 25%, transparent 25%),
-      linear-gradient(-45deg, var(--dither-dot) 25%, transparent 25%),
-      linear-gradient(45deg, transparent 75%, var(--dither-dot) 75%),
-      linear-gradient(-45deg, transparent 75%, var(--dither-dot) 75%);
-    background-size: 4px 4px;
-    background-position:
-      0 0,
-      0 2px,
-      2px -2px,
-      -2px 0;
-  }
+@utility bg-dither-checker {
+  background-image:
+    linear-gradient(45deg, var(--dither-dot) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--dither-dot) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--dither-dot) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--dither-dot) 75%);
+  background-size: 4px 4px;
+  background-position:
+    0 0,
+    0 2px,
+    2px -2px,
+    -2px 0;
+}
 
-  .frame-grimoire {
-    isolation: isolate;
-    position: relative;
-    border: 1px solid var(--border);
-    background-color: var(--background);
-    background-image: radial-gradient(var(--dither-dot) 1px, transparent 0);
-    background-size: 4px 4px;
-    border-radius: 0;
-    padding: 9px;
-  }
+@utility frame-grimoire {
+  isolation: isolate;
+  position: relative;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+  background-image: radial-gradient(var(--dither-dot) 1px, transparent 0);
+  background-size: 4px 4px;
+  border-radius: 0;
+  padding: 9px;
 
-  .frame-grimoire::before {
+  &::before {
     content: "";
     position: absolute;
     inset: 8px;
@@ -222,16 +220,19 @@
     z-index: -1;
     pointer-events: none;
   }
+}
 
-  .dither-rule {
-    height: 8px;
-    width: 100%;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    background-color: var(--background);
-    background-image: radial-gradient(var(--dither-dot) 1px, transparent 0);
-    background-size: 4px 4px;
-  }
+@utility dither-rule {
+  height: 8px;
+  width: 100%;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background-color: var(--background);
+  background-image: radial-gradient(var(--dither-dot) 1px, transparent 0);
+  background-size: 4px 4px;
+}
+
+@layer utilities {
 
   .publication-home-title {
     font-family: var(--font-heading);
