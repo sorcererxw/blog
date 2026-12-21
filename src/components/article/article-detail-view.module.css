@@ -231,9 +231,9 @@
 .reading li,
 .reading td,
 .reading summary {
-  font-size: 1.03125rem;
+  font-size: 1.0625rem;
   line-height: 1.85;
-  color: color-mix(in oklab, var(--foreground) 88%, var(--background));
+  color: var(--foreground);
   overflow-wrap: break-word;
 }
 

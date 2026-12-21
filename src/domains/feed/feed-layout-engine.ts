@@ -72,8 +72,10 @@ type AssignOptions = {
   measuredHeights?: Readonly<Record<string, number>>;
 };
 
-const SUMMARY_FONT = '14px "IBM Plex Sans", sans-serif';
-const SUMMARY_LINE_HEIGHT = 22.75;
+const SUMMARY_TITLED_FONT = '14px "IBM Plex Sans", sans-serif';
+const SUMMARY_TITLED_LINE_HEIGHT = 22.75;
+const SUMMARY_UNTITLED_FONT = '16px "IBM Plex Sans", sans-serif';
+const SUMMARY_UNTITLED_LINE_HEIGHT = 26;
 const QUOTE_FONT = '14px "IBM Plex Sans", sans-serif';
 const QUOTE_LINE_HEIGHT = 22.75;
 
@@ -290,8 +292,10 @@ export function estimateFeedModule(
     : item.summary;
   const summaryHeight = summaryText
     ? measureText({
-        font: SUMMARY_FONT,
-        lineHeight: SUMMARY_LINE_HEIGHT,
+        font: hasVisibleTitle ? SUMMARY_TITLED_FONT : SUMMARY_UNTITLED_FONT,
+        lineHeight: hasVisibleTitle
+          ? SUMMARY_TITLED_LINE_HEIGHT
+          : SUMMARY_UNTITLED_LINE_HEIGHT,
         maxWidth: textWidth,
         text: summaryText,
         whiteSpace: "pre-wrap",

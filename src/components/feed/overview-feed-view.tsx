@@ -222,19 +222,20 @@ function renderRichTextSegment(
 }
 
 function FeedText({ item }: { item: OverviewFeedViewItem }) {
+  const hasVisibleTitle = item.source !== "telegram" && Boolean(item.title);
+  const textClass = hasVisibleTitle
+    ? "m-0 whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground/85"
+    : "m-0 whitespace-pre-wrap break-words text-base leading-relaxed text-foreground";
+
   if (item.summaryRichText?.length) {
     return (
-      <p className="m-0 whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground/90">
+      <p className={textClass}>
         {item.summaryRichText.map(renderRichTextSegment)}
       </p>
     );
   }
 
-  return item.summary ? (
-    <p className="m-0 whitespace-pre-wrap break-words text-sm leading-relaxed text-muted-foreground">
-      {item.summary}
-    </p>
-  ) : null;
+  return item.summary ? <p className={textClass}>{item.summary}</p> : null;
 }
 
 function MediaGrid({
@@ -381,7 +382,7 @@ function QuotePreview({ quote }: { quote: FeedQuotePreview }) {
           ) : null}
         </div>
       ) : null}
-      <p className="m-0 whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground/90">
+      <p className="m-0 whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground">
         {quote.text}
       </p>
       <QuoteMediaGrid media={quote.media} />

@@ -16,6 +16,20 @@ Use it to capture:
 
 Write concrete entries so future agents can continue work without replaying prior terminal sessions.
 
+## 2026-12-21 - Improve Typography Contrast, Stroke Weight, and Reading Clarity (PR #60)
+
+Status: done locally and pushing to PR #60
+
+Summary:
+
+- deepened text contrast tokens in `src/styles/globals.css` (light `--foreground: #111110`, `--muted-foreground: #4c4840`, `--primary: #94621c`; dark `--foreground: #f2efe6`, `--muted-foreground: #b4afa3`)
+- scoped `-webkit-font-smoothing: antialiased` to dark mode only (`dark:antialiased` on `<html>` in `src/routes/__root.tsx`) so light-mode CJK (`PingFang SC`) and `IBM Plex Sans` strokes retain full crisp weight on macOS Retina displays
+- upgraded untitled social posts (X & Telegram) in `OverviewFeed` from washed-out `14px text-muted-foreground` to full-contrast `16px text-foreground`, upgraded titled summaries to `text-foreground/85`, and upgraded Profile Hero and Article Detail prose to full `var(--foreground)` (`1rem` / `1.0625rem`), syncing `feed-layout-engine.ts` line metrics
+
+Files:
+
+- Updated: `src/styles/globals.css`, `src/routes/__root.tsx`, `src/components/feed/overview-feed-view.tsx`, `src/components/feed/overview-feed-view.test.tsx`, `src/domains/feed/feed-layout-engine.ts`, `src/components/home/intro.module.css`, `src/components/article/article-detail-view.module.css`, `docs/task-ledger.md`
+
 ## 2026-12-21 - Eliminate Homepage Hydration Flicker via Zero-Duplication SSR 3-Column Masonry & SSR Active Tab Styling (PR #60)
 
 Status: done locally and pushing to PR #60

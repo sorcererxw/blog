@@ -82,7 +82,7 @@ describe("OverviewFeed", () => {
     expect(markup).not.toContain("gap-2 p-4");
     expect(markup).not.toContain("p-6");
     expect(markup).toContain(
-      '<p class="m-0 whitespace-pre-wrap break-words text-sm leading-relaxed text-muted-foreground">Feed item summary</p>',
+      '<p class="m-0 whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground/85">Feed item summary</p>',
     );
     expect(markup).toContain(
       '<time class="inline-flex items-center font-mono text-xs uppercase tracking-wider text-muted-foreground transition-colors"',

@@ -59,12 +59,13 @@
 .reading li,
 .reading td,
 .reading summary {
-  font-size: 0.96875rem;
+  font-size: 1rem;
   line-height: 1.75;
+  color: var(--foreground);
 }
 
 .reading p {
-  color: var(--muted-foreground);
+  color: var(--foreground);
 }
 
 .reading strong {

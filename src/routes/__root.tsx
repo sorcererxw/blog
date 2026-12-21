@@ -42,7 +42,7 @@ const themeInitScript = `
 function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html
-      className="h-full antialiased font-sans"
+      className="h-full font-sans dark:antialiased"
       lang="en"
       suppressHydrationWarning
     >
