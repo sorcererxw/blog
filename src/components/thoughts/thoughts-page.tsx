@@ -1,10 +1,9 @@
 import type { ReactNode } from "react";
-
-import { SiteLink } from "@/components/navigation/site-link";
 import React from "react";
 
 import { MasonryFeed } from "@/components/feed/masonry-feed";
 import { ResponsiveRemoteImage } from "@/components/media/responsive-remote-image";
+import { SiteLink } from "@/components/navigation/site-link";
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
@@ -14,14 +13,14 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { listThoughts } from "@/domains/thoughts/list-thoughts";
-import {
-  createPublicProviderCache,
-  withCachedThoughtProvider,
-} from "@/integrations/kv/provider-wrappers";
 import type {
   ThoughtListItem,
   ThoughtRichTextSegment,
 } from "@/domains/thoughts/types";
+import {
+  createPublicProviderCache,
+  withCachedThoughtProvider,
+} from "@/integrations/kv/provider-wrappers";
 import { cn } from "@/lib/utils";
 
 const LOCAL_ID_PREFIX = "1_";
@@ -96,7 +95,7 @@ function renderRichText(segments: ThoughtRichTextSegment[]): ReactNode[] {
     if (segment.url) {
       content = (
         <SiteLink
-          className="pointer-events-auto break-all font-medium text-primary hover:underline"
+          className="pointer-events-auto break-all font-medium text-foreground underline decoration-primary/70 underline-offset-4 hover:text-primary"
           href={segment.url}
           rel="noreferrer"
           target="_blank"
@@ -107,7 +106,7 @@ function renderRichText(segments: ThoughtRichTextSegment[]): ReactNode[] {
     }
 
     if (segment.hashTag) {
-      content = <span className="font-medium text-primary">{content}</span>;
+      content = <span className="font-mono text-xs text-primary">{content}</span>;
     }
 
     if (segment.bold) {
@@ -124,7 +123,7 @@ function renderRichText(segments: ThoughtRichTextSegment[]): ReactNode[] {
 
     if (segment.monospace) {
       content = (
-        <code className="rounded bg-muted px-1 py-0.5 font-code text-sm">
+        <code className="border border-border bg-surface-sunken px-1 py-0.5 font-code text-xs">
           {content}
         </code>
       );
@@ -138,7 +137,7 @@ function renderRichText(segments: ThoughtRichTextSegment[]): ReactNode[] {
       return (
         <blockquote
           key={index}
-          className="my-2 border-l-2 border-border pl-3 text-muted-foreground"
+          className="my-2 border-l-2 border-primary/80 bg-surface-sunken bg-dither-subtle px-3 py-1.5 text-muted-foreground"
         >
           {content}
         </blockquote>
@@ -162,19 +161,25 @@ function ReplyPreview({
   }
 
   const body = (
-    <div className="line-clamp-2 text-sm opacity-80">
-      <span className="mr-1 opacity-60">Replying to</span>
+    <div className="line-clamp-2 text-xs text-muted-foreground">
+      <span className="mr-1 font-mono uppercase tracking-wider text-primary">
+        Replying to
+      </span>
       {preview.text}
     </div>
   );
 
   if (!preview.href) {
-    return <div className="flex flex-row border-l-2 pl-2">{body}</div>;
+    return (
+      <div className="flex flex-row border-l-2 border-primary/70 pl-2.5">
+        {body}
+      </div>
+    );
   }
 
   return (
     <SiteLink
-      className="pointer-events-auto relative z-10 flex flex-row border-l-2 pl-2 hover:opacity-100"
+      className="pointer-events-auto relative z-10 flex flex-row border-l-2 border-primary/70 pl-2.5 transition-colors hover:border-primary"
       href={preview.href}
     >
       {body}
@@ -191,11 +196,11 @@ function WebpagePreview({ item }: { item: ThoughtItem }) {
     item.webpage.photo?.originalUrl ?? item.webpage.photo?.thumbnailUrl ?? null;
 
   return (
-    <Card className="my-4 gap-3 border-none bg-muted/40 py-3 ring-1 ring-foreground/8">
+    <Card className="my-4 gap-3 border border-border bg-surface-sunken bg-dither-subtle py-3">
       {photoSrc ? (
         <ResponsiveRemoteImage
           alt=""
-          className="aspect-[16/9] w-full rounded-t-lg object-cover"
+          className="aspect-[16/9] w-full border-b border-border object-cover"
           height={item.webpage.photo?.height ?? 720}
           preset="thought-photo"
           src={photoSrc}
@@ -203,8 +208,12 @@ function WebpagePreview({ item }: { item: ThoughtItem }) {
         />
       ) : null}
       <CardHeader className="gap-1 px-3 pb-0 pt-0">
-        <div className="text-sm opacity-60">{item.webpage.sitename}</div>
-        <CardTitle className="font-medium">{item.webpage.title}</CardTitle>
+        <div className="font-mono text-xs uppercase tracking-wider text-primary">
+          {item.webpage.sitename}
+        </div>
+        <CardTitle className="font-heading text-lg font-semibold">
+          {item.webpage.title}
+        </CardTitle>
       </CardHeader>
       <CardContent className="px-3 pb-0 pt-0">
         <CardDescription>{item.webpage.description}</CardDescription>
@@ -216,8 +225,10 @@ function WebpagePreview({ item }: { item: ThoughtItem }) {
 function ThoughtsPageBody({ items }: { items: ThoughtItem[] }) {
   if (items.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed p-6 text-sm text-muted-foreground">
-        No thoughts published yet.
+      <div className="frame-grimoire">
+        <div className="bg-card bg-dither-subtle p-6 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+          No thoughts published yet.
+        </div>
       </div>
     );
   }
@@ -235,7 +246,7 @@ function ThoughtsPageBody({ items }: { items: ThoughtItem[] }) {
         return (
           <article
             id={localMessageAnchor(item.id)}
-            className="group relative overflow-hidden rounded-xl border bg-card shadow-sm transition-all hover:shadow-md"
+            className="group relative overflow-hidden rounded-none border border-border bg-card transition-colors hover:border-primary/80"
           >
             <SiteLink
               aria-label={`Open thought from ${dateLabel} in Telegram`}
@@ -244,12 +255,12 @@ function ThoughtsPageBody({ items }: { items: ThoughtItem[] }) {
               rel="noreferrer"
               target="_blank"
             />
-            <div className="relative z-10 space-y-4 p-4 pointer-events-none">
+            <div className="pointer-events-none relative z-10 space-y-4 p-5">
               <ReplyPreview item={item} lookup={lookup} />
 
               {item.forwardedFrom ? (
                 <div className="mb-2 mt-4">
-                  <div className="text-sm opacity-60">
+                  <div className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
                     Forwarded from {item.forwardedFrom}
                   </div>
                 </div>
@@ -267,7 +278,7 @@ function ThoughtsPageBody({ items }: { items: ThoughtItem[] }) {
                       <ResponsiveRemoteImage
                         key={`${item.id}-${photo.id}`}
                         alt=""
-                        className="w-full rounded-lg object-cover"
+                        className="w-full border border-border object-cover"
                         height={photo.height ?? 720}
                         preset="thought-photo"
                         src={src}
@@ -279,7 +290,7 @@ function ThoughtsPageBody({ items }: { items: ThoughtItem[] }) {
               ) : null}
 
               {item.richText.length > 0 ? (
-                <div className="my-4 whitespace-pre-wrap break-words">
+                <div className="my-4 whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground/90">
                   {renderRichText(item.richText)}
                 </div>
               ) : null}
@@ -288,7 +299,7 @@ function ThoughtsPageBody({ items }: { items: ThoughtItem[] }) {
 
               <div
                 className={cn(
-                  "my-4 grid grid-cols-[1fr_auto] items-center gap-3 px-0",
+                  "mt-4 grid grid-cols-[1fr_auto] items-center gap-3 border-t border-border/80 pt-3",
                   item.reactions.length === 0 && "grid-cols-[auto] justify-end",
                 )}
               >
@@ -299,7 +310,7 @@ function ThoughtsPageBody({ items }: { items: ThoughtItem[] }) {
                     </Badge>
                   ))}
                 </div>
-                <div className="flex items-center gap-3 text-sm opacity-60">
+                <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-wider text-muted-foreground">
                   <time dateTime={item.date.toISOString()}>{dateLabel}</time>
                 </div>
               </div>

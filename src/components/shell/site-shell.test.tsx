@@ -35,7 +35,7 @@ describe("site shell", () => {
     expect(markup).toContain("items-center");
     expect(markup).toContain('aria-label="Switch to dark theme"');
     expect(markup).not.toContain("Public routes");
-    expect(markup).not.toContain("border-b");
+    expect(markup).toContain("border-b border-border");
     expect(markup).not.toContain(">Home<");
   });
 
@@ -46,6 +46,7 @@ describe("site shell", () => {
       "Jike",
       "Github",
       "Telegram",
+      "X",
     ]);
   });
 
@@ -58,13 +59,14 @@ describe("site shell", () => {
     expect(markup).toContain("© 2026 sorcererxw");
     expect(markup).toContain("Footer site map");
     expect(markup).toContain("sm:justify-self-end");
-    expect(markup).not.toContain("border-t");
+    expect(markup).toContain("dither-rule");
     expect(markup).not.toContain(">Home<");
     expect(markup).not.toContain(">站内<");
     expect(markup).not.toContain(">站外<");
     expect(markup).toContain('href="https://github.com/sorcererxw"');
     expect(markup).toContain('href="https://t.me/s/tech_bb"');
     expect(markup).toContain('href="https://jike.sorcererxw.com"');
+    expect(markup).toContain('href="https://x.com/sorcererxw"');
     expect(markup).not.toContain('href="/stack"');
     expect(markup).not.toContain('href="/blog"');
     expect(markup).not.toContain('href="/projects"');

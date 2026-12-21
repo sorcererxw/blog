@@ -82,12 +82,13 @@ describe("OverviewFeed", () => {
     expect(markup).not.toContain("gap-2 p-4");
     expect(markup).not.toContain("p-6");
     expect(markup).toContain(
-      '<p class="m-0 whitespace-pre-wrap break-words text-base leading-relaxed text-foreground">Feed item summary</p>',
+      '<p class="m-0 whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground/85">Feed item summary</p>',
     );
     expect(markup).toContain(
-      '<time class="mt-1 inline-flex items-center text-xs uppercase text-foreground"',
+      '<time class="inline-flex items-center font-mono text-xs uppercase tracking-wider text-muted-foreground transition-colors"',
     );
     expect(markup).toContain('data-slot="badge"');
+    expect(markup).toContain('shape-rendering="crispEdges"');
     expect(markup).toContain("Writing");
     expect(markup).not.toContain("chip--default");
     expect(markup).toContain('class="justify-self-start"');
@@ -100,10 +101,10 @@ describe("OverviewFeed", () => {
     expect(markup).not.toContain('href="https://t.me/s/example/1"');
     expect(markup).toContain('data-size="standard"');
     expect(markup).not.toContain('data-size="compact"');
-    expect(markup).toContain('data-feed-layout="fallback-single-column"');
-    expect(markup).toContain('data-overview-feed-reveal="pending"');
-    expect(markup).toContain("opacity-0");
-    expect(markup).toContain('[data-overview-feed-reveal="pending"]{opacity:1!important}');
+    expect(markup).toContain('data-feed-layout="ssr-masonry"');
+    expect(markup).toContain("contents lg:flex lg:min-w-0 lg:flex-col lg:gap-5");
+    expect(markup).toContain('data-overview-feed-reveal="ready"');
+    expect(markup).not.toContain('data-overview-feed-reveal="pending"');
     expect(markup).toMatch(/class="[^"]*_cell_[^"]*"/);
     expect(markup).toContain('data-feed-transition="active"');
     expect(markup).not.toContain("content-visibility");
@@ -191,10 +192,10 @@ describe("OverviewFeed", () => {
     expect(markup).not.toContain("Hidden Telegram title");
     expect(markup).toContain("<strong>rich</strong>");
     expect(markup).toMatch(
-      /<a class="break-all font-semibold text-foreground underline underline-offset-\[0\.12em\]"[^>]+href="https:\/\/example\.com\/rich"/,
+      /<a class="break-all font-medium text-foreground underline decoration-primary\/70 underline-offset-4 transition-colors hover:text-primary"[^>]+href="https:\/\/example\.com\/rich"/,
     );
     expect(markup).toMatch(
-      /<a class="justify-self-start no-underline hover:\[&amp;_time\]:text-foreground hover:\[&amp;_time\]:underline hover:\[&amp;_time\]:underline-offset-4"[^>]+href="https:\/\/t\.me\/s\/example\/1"[\s\S]+<time/,
+      /<a class="justify-self-start no-underline hover:\[&amp;_time\]:text-primary hover:\[&amp;_time\]:underline hover:\[&amp;_time\]:underline-offset-4"[^>]+href="https:\/\/t\.me\/s\/example\/1"[\s\S]+<time/,
     );
     expect(markup).not.toMatch(
       /<a class="block text-inherit no-underline"[^>]+href="https:\/\/t\.me\/s\/example\/1"/,
@@ -280,7 +281,7 @@ describe("OverviewFeed", () => {
     expect(markup).toContain("以前我们说 idea 不值钱");
     expect(markup).toContain('href="https://x.com/supezen/status/3"');
     expect(markup).toContain('src="https://pbs.twimg.com/media/quoted.jpg"');
-    expect(markup).not.toContain("grid-cols-2");
+    expect(markup).not.toContain("mt-3 grid grid-cols-2");
     expect(markup).toContain("aspect-ratio:");
     expect(markup).not.toContain("https://t.co/C6afVyxUzX");
     expect(markup).not.toContain("<span>X post</span>");

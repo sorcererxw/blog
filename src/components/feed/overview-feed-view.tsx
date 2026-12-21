@@ -1,4 +1,5 @@
 import { useRouter } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
 import {
   Fragment,
   memo,
@@ -16,15 +17,16 @@ import { ResponsiveRemoteImage } from "@/components/media/responsive-remote-imag
 import { SiteLink } from "@/components/navigation/site-link";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import {
+  PixelGlyph,
+  type PixelGlyphName,
+} from "@/components/ui/pixel-glyph";
 import { Tabs, TabsList, TabsTab } from "@/components/ui/tabs";
 import {
   assignFeedLayout,
   getFeedModuleSize,
 } from "@/domains/feed/feed-layout-engine";
 import type { OverviewFeedViewItem } from "@/domains/feed/overview-feed-view-model";
-import { cn } from "@/lib/utils";
-
-import masonryStyles from "./masonry-feed.module.css";
 import type {
   FeedDestination,
   FeedFilter,
@@ -33,6 +35,9 @@ import type {
   FeedRichTextSegment,
   ModuleSize,
 } from "@/domains/feed/types";
+import { cn } from "@/lib/utils";
+
+import masonryStyles from "./masonry-feed.module.css";
 
 type OverviewFeedProps = {
   initialFilter: FeedFilter;
@@ -41,38 +46,65 @@ type OverviewFeedProps = {
 
 type TransitionState = "active" | "enter" | "exit";
 
-const filterLinks = [
+const filterLinks: Array<{
+  glyph: PixelGlyphName;
+  href: string;
+  key: string;
+  label: string;
+  matches: (filter: FeedFilter) => boolean;
+}> = [
   {
+    glyph: "all",
     href: "/",
     key: "all",
     label: "All",
     matches: (filter: FeedFilter) => !filter.type && !filter.source,
   },
   {
+    glyph: "writing",
     href: "/?type=writing",
     key: "writing",
     label: "Writing",
     matches: (filter: FeedFilter) => filter.type === "writing",
   },
   {
+    glyph: "projects",
     href: "/?type=projects",
     key: "projects",
     label: "Projects",
     matches: (filter: FeedFilter) => filter.type === "projects",
   },
   {
+    glyph: "telegram",
     href: "/?source=telegram",
     key: "telegram",
     label: "Telegram",
     matches: (filter: FeedFilter) => filter.source === "telegram",
   },
   {
+    glyph: "x",
     href: "/?source=x",
     key: "x",
     label: "X",
     matches: (filter: FeedFilter) => filter.source === "x",
   },
 ];
+
+function getItemGlyph(item: OverviewFeedViewItem): PixelGlyphName {
+  if (item.source === "telegram") {
+    return "telegram";
+  }
+
+  if (item.source === "x") {
+    return "x";
+  }
+
+  if (item.type === "projects") {
+    return "projects";
+  }
+
+  return "writing";
+}
 
 function getEagerMediaLimit(filter: FeedFilter) {
   return filter.type ? 3 : 2;
@@ -136,7 +168,7 @@ function renderRichTextSegment(
   if (segment.url) {
     content = (
       <SiteLink
-        className="break-all font-semibold text-foreground underline underline-offset-[0.12em]"
+        className="break-all font-medium text-foreground underline decoration-primary/70 underline-offset-4 transition-colors hover:text-primary"
         href={segment.url}
         prefetch={false}
         rel="noreferrer"
@@ -148,7 +180,7 @@ function renderRichTextSegment(
   }
 
   if (segment.hashTag) {
-    content = <span className="font-semibold text-foreground">{content}</span>;
+    content = <span className="font-mono text-xs text-primary">{content}</span>;
   }
 
   if (segment.bold) {
@@ -165,7 +197,7 @@ function renderRichTextSegment(
 
   if (segment.monospace) {
     content = (
-      <code className="rounded bg-muted px-1 py-0.5 font-code text-sm">
+      <code className="border border-border bg-surface-sunken px-1 py-0.5 font-code text-xs">
         {content}
       </code>
     );
@@ -178,7 +210,7 @@ function renderRichTextSegment(
   if (segment.quote) {
     return (
       <blockquote
-        className="my-2 border-l-2 border-border pl-3 text-foreground"
+        className="my-2 border-l-2 border-primary/80 bg-surface-sunken bg-dither-subtle px-3 py-1.5 text-foreground"
         key={index}
       >
         {content}
@@ -190,19 +222,20 @@ function renderRichTextSegment(
 }
 
 function FeedText({ item }: { item: OverviewFeedViewItem }) {
+  const hasVisibleTitle = item.source !== "telegram" && Boolean(item.title);
+  const textClass = hasVisibleTitle
+    ? "m-0 whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground/85"
+    : "m-0 whitespace-pre-wrap break-words text-base leading-relaxed text-foreground";
+
   if (item.summaryRichText?.length) {
     return (
-      <p className="m-0 whitespace-pre-wrap break-words text-base leading-relaxed text-foreground">
+      <p className={textClass}>
         {item.summaryRichText.map(renderRichTextSegment)}
       </p>
     );
   }
 
-  return item.summary ? (
-    <p className="m-0 whitespace-pre-wrap break-words text-base leading-relaxed text-foreground">
-      {item.summary}
-    </p>
-  ) : null;
+  return item.summary ? <p className={textClass}>{item.summary}</p> : null;
 }
 
 function MediaGrid({
@@ -220,14 +253,14 @@ function MediaGrid({
     const [media] = item.media;
 
     return (
-      <div className="aspect-[16/10] overflow-hidden bg-muted">
+      <div className="aspect-[16/10] overflow-hidden bg-surface-sunken bg-dither-subtle">
         <ResponsiveRemoteImage
           alt={media.alt}
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.015]"
           fetchPriority={eager ? "high" : undefined}
           height={media.height ?? 720}
-          preset={item.source === "telegram" ? "thought-photo" : "article-card"}
           loading={eager ? "eager" : "lazy"}
+          preset={item.source === "telegram" ? "thought-photo" : "article-card"}
           src={media.src}
           width={media.width ?? 1280}
         />
@@ -236,11 +269,11 @@ function MediaGrid({
   }
 
   return (
-    <div className="grid grid-cols-2 gap-px overflow-hidden bg-muted">
+    <div className="grid grid-cols-2 gap-px overflow-hidden bg-background">
       {item.media.map((media, index) => (
         <div
           className={cn(
-            "aspect-square overflow-hidden bg-muted",
+            "aspect-square overflow-hidden bg-surface-sunken bg-dither-subtle",
             item.media.length % 2 === 1 &&
               index === 0 &&
               "col-span-2 aspect-[16/10]",
@@ -252,10 +285,10 @@ function MediaGrid({
             className="h-full w-full object-cover"
             fetchPriority={eager && index === 0 ? "high" : undefined}
             height={media.height ?? 720}
+            loading={eager && index === 0 ? "eager" : "lazy"}
             preset={
               item.source === "telegram" ? "thought-photo" : "article-card"
             }
-            loading={eager && index === 0 ? "eager" : "lazy"}
             src={media.src}
             width={media.width ?? 1280}
           />
@@ -286,7 +319,7 @@ function QuoteMediaGrid({ media }: { media: FeedMediaPreview[] }) {
 
     return (
       <div
-        className="mt-3 overflow-hidden rounded-md bg-muted"
+        className="mt-3 overflow-hidden bg-surface-sunken bg-dither-subtle"
         style={{ aspectRatio: String(getSingleQuoteMediaAspectRatio(item)) }}
       >
         <ResponsiveRemoteImage
@@ -303,11 +336,11 @@ function QuoteMediaGrid({ media }: { media: FeedMediaPreview[] }) {
   }
 
   return (
-    <div className="mt-3 grid grid-cols-2 gap-px overflow-hidden rounded-md bg-muted">
+    <div className="mt-3 grid grid-cols-2 gap-px overflow-hidden bg-background">
       {visibleMedia.map((item, index) => (
         <div
           className={cn(
-            "aspect-square overflow-hidden bg-muted",
+            "aspect-square overflow-hidden bg-surface-sunken bg-dither-subtle",
             visibleMedia.length % 2 === 1 &&
               index === 0 &&
               "col-span-2 aspect-[16/10]",
@@ -335,16 +368,18 @@ function QuotePreview({ quote }: { quote: FeedQuotePreview }) {
 
   return (
     <SiteLink
-      className="block rounded-lg border border-border px-4 py-3 text-inherit no-underline transition-colors hover:border-foreground/40"
+      className="block border-l-2 border-primary/45 bg-surface-sunken/85 px-4 py-3 text-inherit no-underline transition-colors hover:border-primary hover:bg-surface-sunken"
       href={quote.url}
       prefetch={false}
       rel="noreferrer"
       target="_blank"
     >
       {author || handle ? (
-        <div className="mb-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm leading-tight text-foreground">
+        <div className="mb-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs leading-tight text-foreground">
           {author ? <span className="font-semibold">{author}</span> : null}
-          {handle ? <span className="text-foreground/70">{handle}</span> : null}
+          {handle ? (
+            <span className="font-mono text-muted-foreground">{handle}</span>
+          ) : null}
         </div>
       ) : null}
       <p className="m-0 whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground">
@@ -367,9 +402,12 @@ function ModuleInner({
   moduleSize: ModuleSize;
 }) {
   const isTelegram = item.source === "telegram";
+  const hasDestination = Boolean(
+    footerDestination && footerDestination.kind !== "none",
+  );
   const time = (
     <time
-      className="mt-1 inline-flex items-center text-xs uppercase text-foreground"
+      className="inline-flex items-center font-mono text-xs uppercase tracking-wider text-muted-foreground transition-colors"
       dateTime={item.displayedAt ?? item.sourcePublishedAt ?? undefined}
     >
       {formatFeedDate(item)}
@@ -380,21 +418,32 @@ function ModuleInner({
     <>
       <MediaGrid eager={eagerMedia} item={item} />
       <div
-        className={cn("grid gap-3 p-5", moduleSize === "compact" && "gap-2")}
+        className={cn(
+          "grid gap-3 p-5 min-w-0 grid-cols-[minmax(0,1fr)]",
+          moduleSize === "compact" && "gap-2",
+        )}
       >
         <div className="justify-self-start">
-          <Badge variant="secondary">{item.metaLabel ?? item.type}</Badge>
+          <Badge variant="secondary">
+            <PixelGlyph
+              className="text-primary"
+              name={getItemGlyph(item)}
+              size={10}
+            />
+            <span>{item.metaLabel ?? item.type}</span>
+          </Badge>
         </div>
         {isTelegram || !item.title ? null : (
           <h2
             className={cn(
-              "m-0 flex items-baseline gap-2 font-heading text-2xl font-semibold leading-tight tracking-normal text-foreground",
+              "m-0 flex items-baseline gap-2 font-heading text-xl font-semibold leading-snug tracking-tight text-foreground transition-colors",
+              hasDestination && "group-hover:text-primary",
               moduleSize === "compact" && "text-lg",
-              moduleSize === "feature" && "text-3xl",
+              moduleSize === "feature" && "text-2xl",
             )}
           >
             {item.titleEmoji ? (
-              <span aria-hidden="true" className="shrink-0 ">
+              <span aria-hidden="true" className="shrink-0">
                 {item.titleEmoji}
               </span>
             ) : null}
@@ -403,23 +452,31 @@ function ModuleInner({
         )}
         <FeedText item={item} />
         {item.quote ? <QuotePreview quote={item.quote} /> : null}
-        {footerDestination && footerDestination.kind !== "none" ? (
-          <SiteLink
-            className="justify-self-start no-underline hover:[&_time]:text-foreground hover:[&_time]:underline hover:[&_time]:underline-offset-4"
-            href={footerDestination.href}
-            prefetch={false}
-            rel={
-              footerDestination.kind === "external" ? "noreferrer" : undefined
-            }
-            target={
-              footerDestination.kind === "external" ? "_blank" : undefined
-            }
-          >
-            {time}
-          </SiteLink>
-        ) : (
-          time
-        )}
+        <div className="flex items-center justify-between gap-3 pt-1">
+          {footerDestination && footerDestination.kind !== "none" ? (
+            <SiteLink
+              className="justify-self-start no-underline hover:[&_time]:text-primary hover:[&_time]:underline hover:[&_time]:underline-offset-4"
+              href={footerDestination.href}
+              prefetch={false}
+              rel={
+                footerDestination.kind === "external" ? "noreferrer" : undefined
+              }
+              target={
+                footerDestination.kind === "external" ? "_blank" : undefined
+              }
+            >
+              {time}
+            </SiteLink>
+          ) : (
+            time
+          )}
+          {hasDestination ? (
+            <ArrowUpRight
+              aria-hidden="true"
+              className="size-3.5 shrink-0 text-muted-foreground/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary"
+            />
+          ) : null}
+        </div>
       </div>
     </>
   );
@@ -489,14 +546,18 @@ const FeedModule = memo(function FeedModule({
     }
   };
 
+  const isFeature = moduleSize === "feature";
+
   const surface = (
     <Card
       aria-label={
         destination ? `Open ${item.metaLabel ?? item.type} item` : undefined
       }
       className={cn(
-        "block gap-0 overflow-hidden border border-border px-0 py-0 text-inherit no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-        destination && "cursor-pointer",
+        "relative z-10 block gap-0 overflow-hidden border border-border bg-card px-0 py-0 text-inherit no-underline transition-[transform,border-color,background-color] duration-200 ease-out focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none",
+        isFeature && "border-t-2 border-t-primary/70",
+        destination &&
+          "cursor-pointer group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:border-primary/75 group-focus-within:-translate-x-1 group-focus-within:-translate-y-1 group-focus-within:border-primary/75 group-active:translate-x-0 group-active:translate-y-0",
       )}
       data-size={moduleSize}
       onClick={destination ? handleCardClick : undefined}
@@ -513,7 +574,17 @@ const FeedModule = memo(function FeedModule({
     </Card>
   );
 
-  return <article>{surface}</article>;
+  return (
+    <article className={cn("relative", destination && "group")}>
+      {destination ? (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 border border-primary/45 bg-dither-shadow opacity-0 transition-[opacity,transform] duration-200 ease-out group-hover:translate-x-2 group-hover:translate-y-2 group-hover:opacity-100 group-focus-within:translate-x-2 group-focus-within:translate-y-2 group-focus-within:opacity-100 group-active:translate-x-1 group-active:translate-y-1 motion-reduce:transition-none"
+        />
+      ) : null}
+      {surface}
+    </article>
+  );
 });
 
 function getColumnCount(width: number) {
@@ -548,7 +619,7 @@ function mergeItemsForExit(
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
-const FEED_COLUMN_GAP = 8;
+const FEED_COLUMN_GAP = 20;
 
 type MeasuredHeightCache = {
   columnWidthKey: number;
@@ -590,7 +661,6 @@ export function OverviewFeed({ initialFilter, items }: OverviewFeedProps) {
     columnWidthKey: 0,
     heights: {},
   });
-  const [hasRevealed, setHasRevealed] = useState(false);
   const measurementPassRef = useRef<{ key: string; count: number }>({
     count: 0,
     key: "",
@@ -736,7 +806,9 @@ export function OverviewFeed({ initialFilter, items }: OverviewFeedProps) {
       return;
     }
 
-    const cellNodes = region.querySelectorAll<HTMLElement>("[data-feed-cell-id]");
+    const cellNodes = region.querySelectorAll<HTMLElement>(
+      "[data-feed-cell-id]",
+    );
     if (cellNodes.length === 0) {
       return;
     }
@@ -788,23 +860,24 @@ export function OverviewFeed({ initialFilter, items }: OverviewFeedProps) {
     renderedItems,
   ]);
 
-  const hasMeasuredInitialMasonry =
-    columnCount === 1 ||
-    (hydratedLayout !== null &&
-      (renderedItems.length === 0 ||
-        (columnWidthKey > 0 &&
-          Math.abs(measuredCache.columnWidthKey - columnWidthKey) <= 1 &&
-          Object.keys(measuredCache.heights).length > 0)));
-  const isFeedLayoutReady =
-    containerWidth !== null && (hasRevealed || hasMeasuredInitialMasonry);
-
-  useIsomorphicLayoutEffect(() => {
-    if (!hasRevealed && isFeedLayoutReady) {
-      setHasRevealed(true);
-    }
-  }, [hasRevealed, isFeedLayoutReady]);
   const activeFilterKey =
     filterLinks.find((link) => link.matches(filter))?.key ?? "all";
+
+  const itemIndexById = useMemo(
+    () => new Map(renderedItems.map((item, index) => [item.id, index])),
+    [renderedItems],
+  );
+  const ssrDesktopLayout = useMemo(
+    () =>
+      assignFeedLayout(renderedItems, {
+        columnCount: 3,
+        containerWidth: 1112,
+        gap: FEED_COLUMN_GAP,
+      }),
+    [renderedItems],
+  );
+  const activeLayout = hydratedLayout ?? ssrDesktopLayout;
+  const isHydratedMasonry = hydratedLayout !== null;
 
   return (
     <section
@@ -829,73 +902,82 @@ export function OverviewFeed({ initialFilter, items }: OverviewFeedProps) {
                 }
                 value={link.key}
               >
-                {link.label}
+                <PixelGlyph
+                  className="text-primary"
+                  name={link.glyph}
+                  size={10}
+                />
+                <span>{link.label}</span>
               </TabsTab>
             ))}
           </TabsList>
         </Tabs>
       </div>
+
       <div aria-live="polite" data-overview-feed-region ref={feedRegionRef}>
-        <noscript>
-          <style>{`[data-overview-feed-reveal="pending"]{opacity:1!important}`}</style>
-        </noscript>
         {renderedItems.length > 0 ? (
-          <div
-            className={cn(
-              "transition-opacity duration-300 ease-out",
-              isFeedLayoutReady ? "opacity-100" : "opacity-0",
-            )}
-            data-overview-feed-reveal={isFeedLayoutReady ? "ready" : "pending"}
-          >
-            {hydratedLayout ? (
-              <div
-                className="mt-4 grid gap-2"
-                data-feed-layout="hydrated-masonry"
-                style={{
-                  gridTemplateColumns: `repeat(${hydratedLayout.columns.length}, minmax(0, 1fr))`,
-                }}
-              >
-                {hydratedLayout.columns.map((column, columnIndex) => (
-                  <div className="flex flex-col gap-2" key={columnIndex}>
-                    {column.items.map(({ item }) => (
+          <div data-overview-feed-reveal="ready">
+            <div
+              className={cn(
+                "mt-4 grid gap-5",
+                !isHydratedMasonry &&
+                  "grid-cols-1 items-start sm:grid-cols-2 lg:grid-cols-3",
+              )}
+              data-feed-layout={
+                isHydratedMasonry ? "hydrated-masonry" : "ssr-masonry"
+              }
+              style={
+                isHydratedMasonry
+                  ? {
+                      gridTemplateColumns: `repeat(${activeLayout.columns.length}, minmax(0, 1fr))`,
+                    }
+                  : undefined
+              }
+            >
+              {activeLayout.columns.map((column, columnIndex) => (
+                <div
+                  className={cn(
+                    isHydratedMasonry
+                      ? "flex min-w-0 flex-col gap-5"
+                      : "contents lg:flex lg:min-w-0 lg:flex-col lg:gap-5",
+                  )}
+                  key={columnIndex}
+                >
+                  {column.items.map(({ item }) => {
+                    const chronologicalIndex = itemIndexById.get(item.id) ?? 0;
+
+                    return (
                       <div
-                        className={masonryStyles.cell}
+                        className={cn(
+                          masonryStyles.cell,
+                          "min-w-0",
+                          !isHydratedMasonry && "lg:order-none!",
+                        )}
                         data-feed-cell-id={item.id}
                         data-feed-transition={transitionStates[item.id]}
                         key={item.id}
+                        style={
+                          isHydratedMasonry
+                            ? undefined
+                            : { order: chronologicalIndex }
+                        }
                       >
                         <FeedModule
                           eagerMedia={eagerMediaIds.has(item.id)}
                           item={item}
                         />
                       </div>
-                    ))}
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div
-                className="mt-4 flex flex-col gap-2"
-                data-feed-layout="fallback-single-column"
-              >
-                {renderedItems.map((item) => (
-                  <div
-                    className={masonryStyles.cell}
-                    data-feed-transition={transitionStates[item.id]}
-                    key={item.id}
-                  >
-                    <FeedModule
-                      eagerMedia={eagerMediaIds.has(item.id)}
-                      item={item}
-                    />
-                  </div>
-                ))}
-              </div>
-            )}
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
           </div>
         ) : (
-          <div className="rounded-lg border border-dashed border-border p-8 text-muted-foreground">
-            No feed items match this filter.
+          <div className="frame-grimoire">
+            <div className="bg-card bg-dither-subtle p-8 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+              No feed items match this filter.
+            </div>
           </div>
         )}
       </div>

@@ -1,6 +1,5 @@
 import type { NotionArticleDetailRecord } from "@/domains/article/article-detail-types";
 import type { NotionArticleRecord } from "@/domains/article/types";
-import type { HomePageRecord, HomePageSource } from "@/integrations/notion/home";
 import type { NotionArticleSource } from "@/integrations/notion/articles";
 import type { NotionArticleDetailSource } from "@/integrations/notion/article-detail";
 import { sortThoughtsNewestFirst } from "@/domains/thoughts/snapshot";
@@ -28,7 +27,6 @@ const key = {
     includeWip
       ? "blog2:provider:notion:articles:wip:v1"
       : "blog2:provider:notion:articles:published:v1",
-  home: "blog2:provider:notion:home:v1",
   thoughts: ({
     channelUsername,
     maxPages,
@@ -59,21 +57,6 @@ export async function createPublicProviderCache(): Promise<ProviderCache> {
   return env.BLOG_CACHE
     ? createKvProviderCache(env.BLOG_CACHE, PUBLIC_PROVIDER_CACHE_TTL_SECONDS)
     : createNoopProviderCache();
-}
-
-export function withCachedHomeSource(
-  source: HomePageSource,
-  cache: ProviderCache,
-): HomePageSource {
-  return {
-    loadHomePage: () =>
-      readThroughProviderCache<HomePageRecord>(
-        cache,
-        key.home,
-        source.loadHomePage,
-        swrOptions,
-      ),
-  };
 }
 
 export function withCachedArticleSource(

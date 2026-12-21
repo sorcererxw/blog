@@ -34,6 +34,11 @@ function applyTheme(theme: ColorTheme) {
   root.classList.toggle("dark", theme === "dark");
   root.classList.toggle("light", theme === "light");
   root.dataset.theme = theme;
+
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) {
+    meta.setAttribute("content", theme === "dark" ? "#141413" : "#f4f1e8");
+  }
 }
 
 export function ThemeToggle() {
@@ -58,14 +63,15 @@ export function ThemeToggle() {
         applyTheme(nextTheme);
         window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
       }}
-      size="icon-sm"
-      variant="ghost"
+      size="sm"
+      variant="outline"
     >
       {isDark ? (
-        <Sun aria-hidden="true" className="size-4" />
+        <Sun aria-hidden="true" className="size-3.5" />
       ) : (
-        <Moon aria-hidden="true" className="size-4" />
+        <Moon aria-hidden="true" className="size-3.5" />
       )}
+      <span className="hidden sm:inline">{isDark ? "Light" : "Dark"}</span>
     </Button>
   );
 }

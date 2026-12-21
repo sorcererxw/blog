@@ -72,24 +72,26 @@ type AssignOptions = {
   measuredHeights?: Readonly<Record<string, number>>;
 };
 
-const SUMMARY_FONT = '16px "Courier Prime"';
-const SUMMARY_LINE_HEIGHT = 26;
-const QUOTE_FONT = '14px "Courier Prime"';
+const SUMMARY_TITLED_FONT = '14px "IBM Plex Sans", sans-serif';
+const SUMMARY_TITLED_LINE_HEIGHT = 22.75;
+const SUMMARY_UNTITLED_FONT = '16px "IBM Plex Sans", sans-serif';
+const SUMMARY_UNTITLED_LINE_HEIGHT = 26;
+const QUOTE_FONT = '14px "IBM Plex Sans", sans-serif';
 const QUOTE_LINE_HEIGHT = 22.75;
 
 const TITLE_STYLE_BY_SIZE: Record<
   ModuleSize,
   { font: string; lineHeight: number }
 > = {
-  compact: { font: '600 18px "Libre Bodoni"', lineHeight: 22.5 },
-  feature: { font: '600 30px "Libre Bodoni"', lineHeight: 37.5 },
-  standard: { font: '600 24px "Libre Bodoni"', lineHeight: 30 },
+  compact: { font: '600 18px "IBM Plex Sans"', lineHeight: 24 },
+  feature: { font: '600 24px "IBM Plex Sans"', lineHeight: 30 },
+  standard: { font: '600 20px "IBM Plex Sans"', lineHeight: 26 },
 };
 
 const CARD_HORIZONTAL_CHROME = 42;
 const CARD_VERTICAL_PADDING_AND_BORDER = 42;
-const BADGE_HEIGHT = 18;
-const TIME_HEIGHT = 20;
+const BADGE_HEIGHT = 22;
+const TIME_HEIGHT = 24;
 const QUOTE_BOX_HORIZONTAL_CHROME = 34;
 const QUOTE_BOX_VERTICAL_PADDING_AND_BORDER = 26;
 const QUOTE_AUTHOR_HEIGHT = 26;
@@ -290,8 +292,10 @@ export function estimateFeedModule(
     : item.summary;
   const summaryHeight = summaryText
     ? measureText({
-        font: SUMMARY_FONT,
-        lineHeight: SUMMARY_LINE_HEIGHT,
+        font: hasVisibleTitle ? SUMMARY_TITLED_FONT : SUMMARY_UNTITLED_FONT,
+        lineHeight: hasVisibleTitle
+          ? SUMMARY_TITLED_LINE_HEIGHT
+          : SUMMARY_UNTITLED_LINE_HEIGHT,
         maxWidth: textWidth,
         text: summaryText,
         whiteSpace: "pre-wrap",

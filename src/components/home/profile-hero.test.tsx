@@ -1,37 +1,27 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
-import type { HomePageBlock } from "@/integrations/notion/home";
+import { getProfile } from "@/domains/profile/get-profile";
 
 import { ProfileHero } from "./profile-hero";
 
 describe("ProfileHero", () => {
-  const blocks: HomePageBlock[] = [
-    {
-      id: "profile-heading",
-      type: "heading_1",
-      children: [],
-      heading_1: {
-        rich_text: [{ plain_text: "sorcererxw" }],
-      },
-    },
-    {
-      id: "profile-body",
-      type: "paragraph",
-      children: [],
-      paragraph: {
-        rich_text: [{ plain_text: "Full Notion profile content." }],
-      },
-    },
-  ];
-
-  it("renders the full profile page content without collapsed controls", () => {
-    const markup = renderToStaticMarkup(<ProfileHero blocks={blocks} />);
+  it("renders the local profile content directly without collapsed controls", () => {
+    const markup = renderToStaticMarkup(<ProfileHero profile={getProfile()} />);
 
     expect(markup).toContain('aria-label="Profile hero"');
     expect(markup).toContain('id="profile"');
-    expect(markup).toContain("sorcererxw");
-    expect(markup).toContain("Full Notion profile content.");
+    expect(markup).toContain("Hey, sorcererxw here.");
+    expect(markup).toContain('href="/?type=projects"');
+    expect(markup).toContain('href="/?type=writing"');
+    expect(markup).toContain('href="https://t.me/s/tech_bb"');
+    expect(markup).toContain('href="https://github.com/sorcererxw"');
+    expect(markup).toContain('href="https://x.com/sorcererxw"');
+    expect(markup).toContain('href="https://jike.sorcererxw.com/"');
+    expect(markup).toContain("grid max-w-3xl grid-cols-1 gap-5");
+    expect(markup).not.toContain("space-y-");
+    expect(markup).not.toContain('class="m-0');
+    expect(markup).not.toContain('href="https://sorcererxw.com/blog"');
     expect(markup).not.toContain('href="#profile"');
     expect(markup).not.toContain("More profile");
     expect(markup).not.toContain('href="#overview"');

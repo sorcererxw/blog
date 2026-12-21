@@ -48,4 +48,18 @@ describe("ResponsiveRemoteImage", () => {
     );
     expect(markup).not.toContain("width=1280/");
   });
+
+  it("wraps remote images in the SpellTip dither sheen loading shell", () => {
+    const markup = renderToStaticMarkup(
+      <ResponsiveRemoteImage
+        alt="Hero cover"
+        preset="hero"
+        src="https://images.unsplash.com/photo-1.jpg"
+      />,
+    );
+
+    expect(markup).toContain("dither-image-shell");
+    expect(markup).toContain('data-image-state="loading"');
+    expect(markup).toContain("h-full");
+  });
 });

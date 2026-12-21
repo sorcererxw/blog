@@ -124,6 +124,20 @@ describe("ArticleDetailView", () => {
     expect(endMatterRule).not.toContain("border-top");
   });
 
+  it("constrains article grid tracks with minmax(0, 1fr) so wide code blocks cannot overflow the page", () => {
+    const stylesheet = readFileSync(
+      new URL("./article-detail-view.module.css", import.meta.url),
+      "utf8",
+    );
+    const readingRule = stylesheet.match(/\.reading\s*\{[\s\S]*?\}/)?.[0];
+    const bodyRule = stylesheet.match(/\.body\s*\{[\s\S]*?\}/)?.[0];
+    const listRule = stylesheet.match(/\.reading ul,\s*\.reading ol\s*\{[\s\S]*?\}/)?.[0];
+
+    expect(readingRule).toContain("grid-template-columns: minmax(0, 1fr)");
+    expect(bodyRule).toContain("grid-template-columns: minmax(0, 1fr)");
+    expect(listRule).toContain("grid-template-columns: minmax(0, 1fr)");
+  });
+
   it("renders rich text annotations and advanced notion blocks", () => {
     const markup = renderToStaticMarkup(
       <ArticleDetailView

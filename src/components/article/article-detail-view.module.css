@@ -1,23 +1,26 @@
 .article {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 3rem;
+  min-width: 0;
 }
 
 .page {
-  width: min(100% - 2.5rem, 62rem);
+  width: min(100% - 2.5rem, 64rem);
   margin-inline: auto;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 3rem;
+  min-width: 0;
 }
 
 .hero {
   position: relative;
   overflow: clip;
-  min-height: clamp(24rem, 58vw, 40rem);
-  border-radius: calc(var(--radius) * 2.5);
-  background:
-    linear-gradient(180deg, rgb(10 10 10 / 20%) 0%, rgb(10 10 10 / 72%) 100%),
-    color-mix(in oklab, var(--card) 92%, var(--background) 8%);
+  min-height: clamp(22rem, 52vw, 36rem);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--surface-sunken);
 }
 
 .coverWrap {
@@ -25,27 +28,43 @@
   inset: 0;
 }
 
+.coverWrap > * {
+  width: 100%;
+  height: 100%;
+}
+
 .cover {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: brightness(0.56);
+  filter: brightness(0.5) contrast(1.06);
+}
+
+.coverScrim {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(rgb(237 233 220 / 0.14) 1px, transparent 0),
+    linear-gradient(180deg, rgb(20 20 19 / 0.18) 0%, rgb(20 20 19 / 0.86) 100%);
+  background-size:
+    4px 4px,
+    100% 100%;
 }
 
 .coverEmpty {
   display: flex;
   align-items: center;
   justify-content: center;
-  background:
-    radial-gradient(circle at top, rgb(255 255 255 / 0.08), transparent 52%),
-    linear-gradient(135deg, rgb(255 255 255 / 0.05), transparent 64%),
-    color-mix(in oklab, var(--foreground) 22%, var(--background) 78%);
+  background-color: #141413;
+  background-image: radial-gradient(rgb(212 163 89 / 0.24) 1px, transparent 0);
+  background-size: 4px 4px;
 }
 
 .coverFallback {
+  font-family: var(--font-mono);
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: rgb(255 255 255 / 0.76);
+  color: rgb(237 233 220 / 0.72);
   font-size: 0.75rem;
 }
 
@@ -57,18 +76,33 @@
   flex-direction: column;
   justify-content: flex-end;
   gap: 1rem;
-  max-width: 42rem;
+  max-width: 46rem;
   padding: clamp(1.5rem, 4vw, 3rem);
-  color: white;
+  color: #ede9dc;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: flex-start;
+  border: 1px solid rgb(212 163 89 / 0.45);
+  background-color: rgb(20 20 19 / 0.82);
+  padding: 0.25rem 0.625rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #ede9dc;
 }
 
 .headline {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(2.75rem, 6vw, 4.75rem);
+  font-size: clamp(2rem, 5vw, 3.5rem);
   font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 0.98;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
   text-wrap: balance;
 }
 
@@ -77,7 +111,11 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.65rem;
-  color: rgb(255 255 255 / 0.86);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgb(237 233 220 / 0.84);
 }
 
 .authorBadge {
@@ -87,33 +125,32 @@
   width: 1.5rem;
   height: 1.5rem;
   overflow: hidden;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.14);
-  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 0;
+  background: rgb(20 20 19 / 0.72);
+  border: 1px solid rgb(237 233 220 / 0.28);
 }
 
 .authorInitial {
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 .authorLink {
   color: inherit;
-  font-size: 0.98rem;
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: none;
 }
 
 .authorLink:hover {
+  color: #d4a359;
   text-decoration: underline;
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.25em;
 }
 
 .separator,
 .date {
-  color: rgb(255 255 255 / 0.78);
-  font-size: 0.98rem;
+  color: rgb(237 233 220 / 0.72);
 }
 
 .mark {
@@ -122,7 +159,7 @@
   justify-content: center;
   width: 100%;
   height: 100%;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
 }
 
 .iconImage {
@@ -135,15 +172,35 @@
 
 .body {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 3rem;
   justify-items: center;
+  min-width: 0;
 }
 
 .reading {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
-  width: min(100%, 42rem);
+  width: min(100%, 44rem);
   min-width: 0;
+}
+
+.reading > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.reading figure,
+.reading li,
+.reading details {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.reading iframe {
+  max-width: 100%;
+  border: 1px solid var(--border);
 }
 
 .reading h2,
@@ -151,77 +208,93 @@
 .reading h4 {
   margin: 0;
   font-family: var(--font-heading);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 .reading h2 {
-  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  margin-top: 0.75rem;
 }
 
 .reading h3 {
-  font-size: 1.5rem;
+  font-size: 1.3125rem;
+  margin-top: 0.5rem;
 }
 
 .reading h4 {
-  font-size: 1.25rem;
+  font-size: 1.125rem;
 }
 
 .reading p,
 .reading li,
-.reading figcaption,
 .reading td,
 .reading summary {
-  font-size: 1.05rem;
-  line-height: 1.9;
-  color: color-mix(in oklab, var(--foreground) 84%, var(--background));
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  color: var(--foreground);
+  overflow-wrap: break-word;
 }
 
-.reading p,
+.reading strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
 .reading figcaption {
-  color: color-mix(in oklab, var(--foreground) 84%, var(--background));
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
 }
 
 .reading a {
   color: var(--foreground);
   text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--primary) 70%, transparent);
   text-underline-offset: 0.2em;
+}
+
+.reading a:hover {
+  color: var(--primary);
 }
 
 .reading blockquote {
   margin: 0;
-  border-left: 2px solid var(--border);
-  padding-left: 1rem;
+  border-left: 2px solid var(--primary);
+  background-color: var(--surface-sunken);
+  background-image: radial-gradient(var(--dither-dot-subtle) 1px, transparent 0);
+  background-size: 4px 4px;
+  padding: 0.875rem 1.125rem;
   color: var(--foreground);
-  font-family: var(--font-heading);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.75;
 }
 
 .reading pre {
-  border: 1px solid var(--border);
-  border-radius: calc(var(--radius) * 1.5);
-  background-color: color-mix(
-    in oklab,
-    var(--background) 90%,
-    var(--card) 10%
-  );
-}
-
-.reading pre,
-.reading details {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--surface-sunken);
   padding: 1rem;
 }
 
 .highlightedCode {
+  min-width: 0;
+  max-width: 100%;
   overflow-x: auto;
-  font-size: 0.875rem;
+  font-size: 0.84375rem;
 }
 
 .highlightedCode :global(pre.shiki) {
   margin: 0;
-  border: 1px solid var(--border);
-  border-radius: calc(var(--radius) * 1.5);
+  border: 0;
+  border-radius: 0;
   padding: 1rem;
+  background-color: var(--surface-sunken) !important;
 }
 
 .highlightedCode :global(pre.shiki code) {
@@ -235,20 +308,20 @@
 :global(html.dark) .highlightedCode :global(.shiki),
 :global(html.dark) .highlightedCode :global(.shiki span) {
   color: var(--shiki-dark) !important;
-  background-color: var(--shiki-dark-bg) !important;
   font-style: var(--shiki-dark-font-style) !important;
   font-weight: var(--shiki-dark-font-weight) !important;
   text-decoration: var(--shiki-dark-text-decoration) !important;
 }
 
+:global(html.dark) .highlightedCode :global(pre.shiki) {
+  background-color: var(--surface-sunken) !important;
+}
+
 .reading details {
   border: 1px solid var(--border);
-  border-radius: calc(var(--radius) * 1.5);
-  background-color: color-mix(
-    in oklab,
-    var(--background) 88%,
-    var(--card) 12%
-  );
+  border-radius: 0;
+  background-color: var(--surface-sunken);
+  padding: 1rem;
 }
 
 .reading th,
@@ -259,8 +332,12 @@
 }
 
 .reading th {
-  color: var(--foreground);
-  font-weight: 600;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   vertical-align: top;
 }
 
@@ -277,30 +354,38 @@
 .reading img {
   width: 100%;
   height: auto;
-  border-radius: calc(var(--radius) * 1.5);
+  border-radius: 0;
   border: 1px solid var(--border);
 }
 
 .reading ul,
 .reading ol {
   display: grid;
-  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.65rem;
   padding-left: 1.25rem;
   margin: 0;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .inlineCode {
-  border-radius: 0.375rem;
-  background: color-mix(in oklab, var(--background) 82%, var(--card) 18%);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--surface-sunken);
   padding: 0.1rem 0.35rem;
   font-family: var(--font-code), monospace;
-  font-size: 0.95em;
+  font-size: 0.85em;
+  color: var(--foreground);
+  overflow-wrap: anywhere;
 }
 
 .headingAnchor {
   margin-left: 0.5rem;
   opacity: 0;
+  color: var(--primary);
   text-decoration: none;
+  transition: opacity 150ms ease;
 }
 
 .reading h2:hover .headingAnchor,
@@ -310,16 +395,48 @@
 }
 
 .bookmarkLink {
+  position: relative;
   display: block;
+  text-decoration: none;
+}
+
+.bookmarkLink::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in oklab, var(--primary) 45%, transparent);
+  background-color: var(--dither-shadow-bg);
+  background-image:
+    radial-gradient(var(--dither-shadow-dot) 1.25px, transparent 0),
+    radial-gradient(var(--dither-shadow-dot-alt) 1px, transparent 0);
+  background-size: 6px 6px;
+  background-position:
+    0 0,
+    3px 3px;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease;
+}
+
+.bookmarkLink:hover::before {
+  opacity: 1;
+  transform: translate(8px, 8px);
 }
 
 .bookmark {
+  position: relative;
+  z-index: 1;
   display: block;
-  transition: background-color 160ms ease;
+  transition:
+    transform 200ms ease,
+    border-color 200ms ease;
 }
 
-.bookmark:hover {
-  background-color: var(--accent);
+.bookmarkLink:hover .bookmark {
+  border-color: color-mix(in oklab, var(--primary) 75%, transparent);
+  transform: translate(-4px, -4px);
 }
 
 .bookmarkImageWrap {
@@ -336,36 +453,41 @@
 }
 
 .divider {
-  margin: 0;
+  margin: 0.5rem 0;
 }
 
 .mediaBlock {
-  max-width: 48rem;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
 }
 
 .children {
   margin-top: 1rem;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
+  min-width: 0;
 }
 
 .todo {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 0.75rem;
   align-items: start;
+  min-width: 0;
 }
 
 .listItemContent {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
+  min-width: 0;
 }
 
 .callout {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: start;
-  gap: 1rem;
+  display: block;
+  min-width: 0;
 }
 
 .calloutGray {
@@ -373,103 +495,112 @@
 }
 
 .calloutBrown {
-  color: #8b5a2b;
+  color: #b47b45;
 }
 
 .calloutOrange {
-  color: #c56a15;
+  color: #d48942;
 }
 
 .calloutYellow {
-  color: #9a7b00;
+  color: #d4a359;
 }
 
 .calloutGreen {
-  color: #2f7d32;
+  color: #5ea87f;
 }
 
 .calloutBlue {
-  color: #2563eb;
+  color: #6fa3d6;
 }
 
 .calloutPurple {
-  color: #7c3aed;
+  color: #a386d9;
 }
 
 .calloutPink {
-  color: #db2777;
+  color: #d97aa2;
 }
 
 .calloutRed {
-  color: #dc2626;
+  color: #c25a4b;
 }
 
 .calloutGrayBackground {
-  background: rgb(115 115 115 / 0.08);
+  background-color: rgb(115 115 115 / 0.1);
 }
 
 .calloutBrownBackground {
-  background: rgb(120 75 40 / 0.08);
+  background-color: rgb(140 90 45 / 0.1);
 }
 
 .calloutOrangeBackground {
-  background: rgb(234 88 12 / 0.08);
+  background-color: rgb(212 137 66 / 0.1);
 }
 
 .calloutYellowBackground {
-  background: rgb(202 138 4 / 0.08);
+  background-color: rgb(212 163 89 / 0.1);
 }
 
 .calloutGreenBackground {
-  background: rgb(34 197 94 / 0.08);
+  background-color: rgb(94 168 127 / 0.1);
 }
 
 .calloutBlueBackground {
-  background: rgb(59 130 246 / 0.08);
+  background-color: rgb(111 163 214 / 0.1);
 }
 
 .calloutPurpleBackground {
-  background: rgb(147 51 234 / 0.08);
+  background-color: rgb(163 134 217 / 0.1);
 }
 
 .calloutPinkBackground {
-  background: rgb(236 72 153 / 0.08);
+  background-color: rgb(217 122 162 / 0.1);
 }
 
 .calloutRedBackground {
-  background: rgb(239 68 68 / 0.08);
+  background-color: rgb(194 90 75 / 0.1);
 }
 
 .tableShell {
   overflow-x: auto;
   border: 1px solid var(--border);
-  border-radius: calc(var(--radius) * 1.5);
-  background-color: color-mix(
-    in oklab,
-    var(--background) 88%,
-    var(--card) 12%
-  );
+  border-radius: 0;
+  background-color: var(--card);
 }
 
 .toc {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.5rem;
+  min-width: 0;
 }
 
 .tocLink {
-  font-size: 0.95rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
   color: var(--muted-foreground);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.tocLink:hover {
+  color: var(--primary);
+  text-decoration: underline;
 }
 
 .tocChildren {
   display: grid;
-  gap: 0.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.4rem;
   padding-left: 1rem;
+  min-width: 0;
 }
 
 .columns {
   display: grid;
-  gap: 1rem;
+  gap: 1.25rem;
+  min-width: 0;
 }
 
 .columns2 {
@@ -482,7 +613,9 @@
 
 .column {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
+  min-width: 0;
 }
 
 .endMatter {
@@ -494,20 +627,19 @@
 
 @media (max-width: 640px) {
   .page {
-    width: min(100% - 1.75rem, 62rem);
+    width: min(100% - 1.75rem, 64rem);
   }
 
   .hero {
-    min-height: 22rem;
-    border-radius: calc(var(--radius) * 2);
+    min-height: 20rem;
   }
 
   .headline {
-    font-size: clamp(2.35rem, 11vw, 3.4rem);
+    font-size: clamp(1.75rem, 8vw, 2.5rem);
   }
 
   .columns2,
   .columns3 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }

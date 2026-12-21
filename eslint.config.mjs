@@ -3,7 +3,6 @@ import tseslint from "typescript-eslint";
 
 const allowedCssModuleImports = new Set([
   "./article-detail-view.module.css",
-  "./intro.module.css",
   "./masonry-feed.module.css",
 ]);
 

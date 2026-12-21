@@ -1,6 +1,11 @@
 import { listArticles } from "@/domains/article/list-articles";
 import { buildOverviewFeedIndex } from "@/domains/feed/overview-feed";
 import { serializeOverviewFeedItems } from "@/domains/feed/overview-feed-serialization";
+import {
+  getProfile,
+  getProfilePlainTextDescription,
+} from "@/domains/profile/get-profile";
+import type { ProfileContent } from "@/domains/profile/types";
 import { listProjects } from "@/domains/projects/list-projects";
 import { buildSeo } from "@/domains/seo/build-seo";
 import {
@@ -14,38 +19,29 @@ import { listThoughts } from "@/domains/thoughts/list-thoughts";
 import {
   createPublicProviderCache,
   withCachedArticleSource,
-  withCachedHomeSource,
   withCachedThoughtProvider,
 } from "@/integrations/kv/provider-wrappers";
 import { createKvXSocialPostStore } from "@/integrations/kv/x-social-post-store";
 import { createBlogArticleSource } from "@/integrations/notion/articles";
-import {
-  createNotionHomeSource,
-  getHomeDescription,
-  loadNotionHomePage,
-  type HomePageRecord,
-} from "@/integrations/notion/home";
 import { getWorkerEnv } from "@/lib/cloudflare-env";
 
 const FALLBACK_HOME_DESCRIPTION =
   "A personal site overview with writing, projects, and public notes from sorcererxw.";
 
-export function getHomeSeoDescription(homePage: HomePageRecord) {
-  const description = getHomeDescription(homePage.blocks) || "sorcererxw blog";
+export function getHomeSeoDescription(profile: ProfileContent) {
+  const description = getProfilePlainTextDescription(profile);
 
-  return description === "sorcererxw blog"
-    ? FALLBACK_HOME_DESCRIPTION
-    : description;
+  return description || FALLBACK_HOME_DESCRIPTION;
 }
 
 export function buildHomePageSeo({
   feedStructuredDataItems,
-  homePage,
+  profile,
 }: {
   feedStructuredDataItems: Array<{ name: string; url: string }>;
-  homePage: HomePageRecord;
+  profile: ProfileContent;
 }) {
-  const seoDescription = getHomeSeoDescription(homePage);
+  const seoDescription = getHomeSeoDescription(profile);
 
   return buildSeo({
     description: seoDescription,
@@ -68,10 +64,6 @@ export function buildHomePageSeo({
 export async function loadHomePageData() {
   const providerCache = await createPublicProviderCache();
   const env = await getWorkerEnv();
-  const homeSource = withCachedHomeSource(
-    createNotionHomeSource(loadNotionHomePage),
-    providerCache,
-  );
   const articleSource = withCachedArticleSource(
     createBlogArticleSource(),
     providerCache,
@@ -83,10 +75,10 @@ export async function loadHomePageData() {
   const xPostsPromise = env.BLOG_CACHE
     ? listStoredXSocialPosts(createKvXSocialPostStore(env.BLOG_CACHE))
     : Promise.resolve([]);
+  const profile = getProfile();
   const projects = listProjects();
 
-  const [homePage, articles, thoughts, xPosts] = await Promise.all([
-    homeSource.loadHomePage(),
+  const [articles, thoughts, xPosts] = await Promise.all([
     listArticles({ source: articleSource }),
     thoughtProvider(),
     xPostsPromise,
@@ -123,12 +115,12 @@ export async function loadHomePageData() {
 
   const seo = buildHomePageSeo({
     feedStructuredDataItems,
-    homePage,
+    profile,
   });
 
   return {
     feedItems: serializeOverviewFeedItems(overviewFeedItems),
-    homePage,
+    profile,
     seo,
   };
 }

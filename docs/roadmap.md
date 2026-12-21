@@ -13,8 +13,10 @@ The product direction is now overview-first: one public homepage with a Profile 
 - `docs/specs/2026-05-17-telegram-public-page-runtime-ingestion-design.md` replaces the checked-in Telegram snapshot flow with runtime public-page crawling cached via `BLOG_CACHE` KV SWR
 - `docs/specs/2026-05-18-provider-kv-cache-design.md` keeps external provider caching at the route assembly boundary through thin `BLOG_CACHE` wrappers instead of embedding cache policy inside Notion or Telegram providers
 - `docs/specs/2026-11-25-zero-cost-performance-optimization-design.md` upgrades `BLOG_CACHE` provider wrappers to logical SWR with incremental Telegram refresh, adds single-key X feed snapshots (`social:x:feed:v1`), adds free build-scoped Cloudflare `caches.default` HTML edge caching in `src/server.ts`, slims Shiki to `shiki/core` with a singleton highlighter, and fixes `/media/$id` edge/browser caching and redundant `/media/` `srcSet` markup with zero cost changes
-- `docs/specs/2026-11-25-coss-ui-migration-design.md` supersedes HeroUI v3 and adopts coss UI (`https://coss.com/ui`, built on `@base-ui/react` + Tailwind CSS v4 + `class-variance-authority`) with local registry primitives under `src/components/ui/*` and official coss UI neutral light/dark tokens in `src/styles/globals.css`
+- `docs/specs/2026-11-25-coss-ui-migration-design.md` supersedes HeroUI v3 and adopts coss UI (`https://coss.com/ui`, built on `@base-ui/react` + Tailwind CSS v4 + `class-variance-authority`) with local registry primitives under `src/components/ui/*`
+- `docs/specs/2026-12-21-spelltip-dither-redesign-design.md` redesigns the entire public presentation layer around SpellTip's (`https://spelltip.com/`) 1-bit dither grimoire aesthetic (`--radius: 0px`, `.frame-grimoire`, `.bg-dither*`, `.dither-rule`, 8×8 crisp pixel glyphs, `Instrument Serif` + `IBM Plex Mono` + system sans, obsidian/brass dark + archival parchment/bronze light palettes) while retaining coss UI primitives and all product/runtime invariants
 - `docs/specs/2026-12-14-local-projects-convergence-design.md` converges Projects out of Notion into the repository-owned typed catalog `src/content/projects.ts`, removing `NOTION_PROJECTS_DATABASE_ID`, the Notion projects adapter, and the KV project provider wrapper
+- `docs/specs/2026-12-21-local-profile-convergence-design.md` converges Profile Hero out of Notion into the repository-owned typed module `src/content/profile.ts`, removing `NOTION_INTRO_PAGE_ID`, `src/integrations/notion/home.ts`, `withCachedHomeSource`, and the homepage Notion block/table rendering path
 - repository extraction from `tempura/web/apps/blog2` to standalone `/Users/sorcererxw/repo/sorcererxw/blog` happened on 2026-05-04 with `blog2` history preserved
 - the previous Astro and OpenNext + Next.js migrations remain historical context, not the target architecture
 
@@ -31,7 +33,7 @@ The product direction is now overview-first: one public homepage with a Profile 
 Included:
 
 - one primary public homepage
-- Profile Hero sourced from Notion
+- Profile Hero authored in-repo under `src/content/profile.ts`
 - Overview Feed built from writing, projects, and social posts
 - article detail pages as deep-linked Content Details
 - proxy-owned compatibility redirects for supported old non-blog archive and locale routes
@@ -51,7 +53,7 @@ Excluded:
 
 ## Source of Truth and Storage
 
-- Source of truth for Profile Hero: Notion, with a one hour freshness target
+- Source of truth for Profile Hero: repository-owned `src/content/profile.ts` (under `docs/specs/2026-12-21-local-profile-convergence-design.md`), read synchronously with no Notion API call or KV wrapper
 - Source of truth for Blog Entries: Notion through Wrangler-owned `NOTION_BLOG_DATABASE_ID`
 - Source of truth for Projects: repository-owned `src/content/projects.ts` (under `docs/specs/2026-12-14-local-projects-convergence-design.md`), read synchronously with no Notion API call or KV wrapper
 - Source of truth for Social Posts: their external Social Sources; Telegram currently uses public `t.me/s/tech_bb` pages
@@ -183,7 +185,7 @@ Exit criteria:
 ## Known Architectural Constraints
 
 - Personal Site product, not a public-blog-only product
-- Notion remains authoritative for Profile Hero and Blog Entries; Projects are authored in-repo under `src/content/projects.ts`
+- Notion remains authoritative for Blog Entries; Profile Hero (`src/content/profile.ts`) and Projects (`src/content/projects.ts`) are authored in-repo
 - KV remains the default storage choice unless docs are updated
 - legacy code is reference material, not target architecture
 - the active framework platform is Vite 8 + TanStack Start deployed natively on Cloudflare Workers via `@cloudflare/vite-plugin`
@@ -198,7 +200,7 @@ Exit criteria:
 - Overview Feed cards use client-side card-surface navigation, while the SEO-visible destination anchor lives on the timestamp to avoid nested `<a>` markup around rich-text links
 - ordinary app/domain component styling should use inline Tailwind utilities; CSS modules are reserved for rich text selectors, generated markup selectors, animation keyframes, and documented exceptions; font size, tracking, leading, padding, margin, gap, rounded, and ring utilities should use named Tailwind/coss UI tokens rather than arbitrary values (official coss UI registry primitives under `src/components/ui/` are exempt from the arbitrary token lint rule)
 - current SEO/GEO discovery is defined by `docs/specs/2026-05-18-sitewide-seo-geo-design.md`; filter URLs are browse states that canonicalize to `/`, while sitemap discovery remains `/` plus article detail URLs
-- homepage browser/social metadata stays on a minimal intro-derived path; feed-backed `CollectionPage` / `ItemList` JSON-LD is assembled in the rendered route body, not in `generateMetadata()`
+- homepage browser/social metadata derives directly from the synchronous in-repo `src/content/profile.ts` module without network or KV reads; feed-backed `CollectionPage` / `ItemList` JSON-LD is assembled in the rendered route body, not in `generateMetadata()`
 - homepage agent discovery uses `Link` headers for `api-catalog`, `service-doc`, and `describedby`; the API catalog remains a narrow linkset over existing public resources
 
 ## Active Priorities
@@ -211,5 +213,4 @@ Exit criteria:
 
 ## Open Questions
 
-- exact Notion schema for Profile Source beyond rendering the fixed Profile Page body
 - exact production X API secret provisioning for the fixed `sorcererxw` owned-read source

@@ -69,6 +69,11 @@ export function getFooterLinks(): FooterLinkGroup[] {
           href: "https://t.me/s/tech_bb",
           external: true,
         },
+        {
+          label: "X",
+          href: "https://x.com/sorcererxw",
+          external: true,
+        },
       ],
     },
   ];

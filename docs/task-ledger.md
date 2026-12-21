@@ -16,6 +16,181 @@ Use it to capture:
 
 Write concrete entries so future agents can continue work without replaying prior terminal sessions.
 
+## 2026-12-21 - Fix Profile Hero Vertical Spacing Collapse (`space-y-*` vs `m-0` Tailwind v4 Specificity) (PR #60)
+
+Status: done locally and pushing to PR #60
+
+Summary:
+
+- diagnosed why `ProfileHero` heading and paragraphs collapsed together after removing `intro.module.css`: Tailwind v4 compiles `space-y-*` using zero-specificity `:where(.space-y-4 > :not(:last-child))`, which was overridden by `m-0` utilities on child `<h1>`/`<p>` elements; also restored the original hero heading scale (`text-3xl sm:text-4xl lg:text-5xl`) and `leading-7` (`1.75`) paragraph rhythm matching the former `.reading` typography
+- replaced `space-y-*` + `m-0` collisions with explicit flex/grid `gap-*` stacks in `src/components/home/profile-hero.tsx`, `src/components/shell/public-boundary.tsx`, `src/routes/__root.tsx`, and `src/components/projects/projects-list.tsx`
+
+Files:
+
+- Updated: `src/components/home/profile-hero.tsx`, `src/components/home/profile-hero.test.tsx`, `src/components/shell/public-boundary.tsx`, `src/routes/__root.tsx`, `src/components/projects/projects-list.tsx`, `docs/task-ledger.md`
+
+## 2026-12-21 - Converge Profile Hero from Notion into Local `src/content/profile.ts` (PR #60)
+
+Status: done locally and pushing to PR #60
+
+Summary:
+
+- authored `docs/specs/2026-12-21-local-profile-convergence-design.md` and `docs/plans/2026-12-21-local-profile-convergence.md`, mirroring the earlier local Projects convergence (`src/content/projects.ts`)
+- added typed in-repo profile catalog (`src/domains/profile/types.ts`, `src/content/profile.ts`, `src/domains/profile/get-profile.ts`, `src/domains/profile/get-profile.test.ts`), migrating live Profile Hero copy, updating broken `/blog` -> `/?type=writing` and `/projects` -> `/?type=projects`, and adding `X` (`https://x.com/sorcererxw`)
+- rewrote `src/components/home/profile-hero.tsx` (and `profile-hero.test.tsx`) to render `ProfileContent` directly inside `.frame-grimoire`, removed homepage `hasHomeTableBlock` / `rich-content-table` lazy import from `src/routes/index.tsx`, and switched `src/server-handlers/home-data.ts` (`getHomeData`, `getHomeMetadata`) to synchronous `getProfile()` with zero Notion or KV calls
+- deleted `src/integrations/notion/home.ts`, `src/integrations/notion/home.test.ts`, `src/components/home/intro.tsx`, `src/components/home/intro-content.tsx`, `src/components/home/intro.module.css`, and `src/components/home/intro.test.tsx`
+- removed `withCachedHomeSource` / `key.home` from `src/integrations/kv/provider-wrappers.ts`, `./intro.module.css` from `eslint.config.mjs`, and `NOTION_INTRO_PAGE_ID` from `wrangler.jsonc` + regenerated `cloudflare-env.d.ts` via `pnpm cf-typegen`
+- updated `README.md`, `docs/roadmap.md`, `docs/specs/2026-05-12-personal-site-overview-design.md`, and `docs/verification.md`
+
+Files:
+
+- Created: `docs/specs/2026-12-21-local-profile-convergence-design.md`, `docs/plans/2026-12-21-local-profile-convergence.md`, `src/domains/profile/types.ts`, `src/content/profile.ts`, `src/domains/profile/get-profile.ts`, `src/domains/profile/get-profile.test.ts`
+- Updated: `src/components/home/profile-hero.tsx`, `src/components/home/profile-hero.test.tsx`, `src/routes/index.tsx`, `src/server-handlers/home-data.ts`, `src/server-handlers/home-data.test.ts`, `src/integrations/kv/provider-wrappers.ts`, `src/integrations/kv/provider-wrappers.test.ts`, `wrangler.jsonc`, `cloudflare-env.d.ts`, `eslint.config.mjs`, `README.md`, `docs/roadmap.md`, `docs/specs/2026-05-12-personal-site-overview-design.md`, `docs/verification.md`, `docs/task-ledger.md`
+- Deleted: `src/integrations/notion/home.ts`, `src/integrations/notion/home.test.ts`, `src/components/home/intro.tsx`, `src/components/home/intro-content.tsx`, `src/components/home/intro.module.css`, `src/components/home/intro.test.tsx`
+
+Verification:
+
+- residue grep across `src/`, `wrangler.jsonc`, `cloudflare-env.d.ts`, `eslint.config.mjs`: PASS (`0` matches)
+- `pnpm cf-typegen`: PASS
+- `pnpm test`: PASS (`39` files, `140` tests)
+- `pnpm typecheck`: PASS (`0` errors)
+- `pnpm lint`: PASS (`0` errors, `0` warnings)
+- `pnpm build`: PASS
+- `pnpm exec wrangler deploy --dry-run`: PASS (`Total Upload: 4652.35 KiB / gzip: 774.73 KiB`, `71` ESM modules + `29` client assets; Worker bindings list excludes `NOTION_INTRO_PAGE_ID`)
+- `git diff --check`: PASS
+- browser verification: skipped per harness policy (no explicit browser-work request); live preview HTML verified via `curl` after PR #60 Cloudflare Workers Builds deploy
+
+## 2026-12-21 - Improve Typography Contrast, Stroke Weight, and Reading Clarity (PR #60)
+
+Status: done locally and pushing to PR #60
+
+Summary:
+
+- deepened text contrast tokens in `src/styles/globals.css` (light `--foreground: #111110`, `--muted-foreground: #4c4840`, `--primary: #94621c`; dark `--foreground: #f2efe6`, `--muted-foreground: #b4afa3`)
+- scoped `-webkit-font-smoothing: antialiased` to dark mode only (`dark:antialiased` on `<html>` in `src/routes/__root.tsx`) so light-mode CJK (`PingFang SC`) and `IBM Plex Sans` strokes retain full crisp weight on macOS Retina displays
+- upgraded untitled social posts (X & Telegram) in `OverviewFeed` from washed-out `14px text-muted-foreground` to full-contrast `16px text-foreground`, upgraded titled summaries to `text-foreground/85`, and upgraded Profile Hero and Article Detail prose to full `var(--foreground)` (`1rem` / `1.0625rem`), syncing `feed-layout-engine.ts` line metrics
+
+Files:
+
+- Updated: `src/styles/globals.css`, `src/routes/__root.tsx`, `src/components/feed/overview-feed-view.tsx`, `src/components/feed/overview-feed-view.test.tsx`, `src/domains/feed/feed-layout-engine.ts`, `src/components/home/intro.module.css`, `src/components/article/article-detail-view.module.css`, `docs/task-ledger.md`
+
+## 2026-12-21 - Eliminate Homepage Hydration Flicker via Zero-Duplication SSR 3-Column Masonry & SSR Active Tab Styling (PR #60)
+
+Status: done locally and pushing to PR #60
+
+Summary:
+
+- eliminated the visible vertical row-2 masonry jump and card/image remount flicker between SSR and hydration on `/`: SSR now pre-computes 3-column masonry using `assignFeedLayout(renderedItems, { columnCount: 3, containerWidth: 1112, gap: 20 })` with `contents lg:flex lg:min-w-0 lg:flex-col lg:gap-5` column wrappers and inline `order: chronologicalIndex` (`lg:order-none!` on desktop) so desktop renders zero-gap 3-column masonry at 0ms while mobile/tablet render strict chronological order via CSS `display: contents` + `order`, keeping identical 3-level DOM tree shape across hydration (preventing card/image unmount & remount) with zero DOM duplication
+- eliminated active filter tab flash before hydration in `src/components/ui/tabs.tsx` by styling `data-active:` directly during SSR and seamlessly handing off via `:has(>[data-slot=tab-indicator]:not([hidden]))` once Base UI mounts its sliding indicator
+
+Files:
+
+- Updated: `src/components/feed/overview-feed-view.tsx`, `src/components/feed/overview-feed-view.test.tsx`, `src/components/ui/tabs.tsx`, `docs/task-ledger.md`
+
+## 2026-12-21 - Render SSR-Visible Responsive Grid on Overview Feed Before Hydration (PR #60)
+
+Status: done locally and pushing to PR #60
+
+Summary:
+
+- removed the pre-hydration `opacity-0` veil (`data-overview-feed-reveal="pending"`) on `OverviewFeed` so all feed cards render visibly at first HTML paint without waiting for client JS hydration (improving perceived speed and LCP/CWV)
+- upgraded the SSR fallback layout from `fallback-single-column` (`flex-col`) to a responsive CSS Grid (`grid grid-cols-1 items-start gap-5 sm:grid-cols-2 lg:grid-cols-3`, `data-feed-layout="ssr-responsive-grid"`), keeping mobile 1-column zero-CLS and aligning desktop/tablet top-row cards directly with hydrated 2/3-column masonry placement
+
+Files:
+
+- Updated: `src/components/feed/overview-feed-view.tsx`, `src/components/feed/overview-feed-view.test.tsx`, `docs/task-ledger.md`
+
+## 2026-12-21 - Adopt Precision Engineering Typography (IBM Plex Sans + IBM Plex Mono + Instrument Serif Wordmark) (PR #60)
+
+Status: done locally and pushing to PR #60
+
+Summary:
+
+- installed self-hosted `@fontsource/ibm-plex-sans` (Latin 400/500/600) and converged all headings and body prose onto `IBM Plex Sans` paired with `IBM Plex Mono` for UI controls/metadata/code (`tabular-nums` on `<time>`), reserving `Instrument Serif` exclusively for the `sorcererxw` header wordmark
+- recalibrated heading weights (`font-semibold`) and optical sizes across Profile Hero, Overview Feed cards, Article Detail, bookmarks, and secondary lists, and aligned `src/domains/feed/feed-layout-engine.ts` font metrics to `IBM Plex Sans`
+
+Files:
+
+- Updated: `package.json`, `pnpm-lock.yaml`, `src/styles/globals.css`, `src/components/shell/site-header.tsx`, `src/components/feed/overview-feed-view.tsx`, `src/domains/feed/feed-layout-engine.ts`, `src/components/article/article-detail-view.tsx`, `src/components/article/article-detail-view.module.css`, `src/components/home/intro-content.tsx`, `src/components/home/intro.module.css`, `src/components/ui/card.tsx`, `src/components/article/article-list.tsx`, `src/components/projects/projects-list.tsx`, `src/components/thoughts/thoughts-page.tsx`, `DESIGN.md`, `docs/task-ledger.md`
+
+## 2026-12-21 - Add SpellTip Dither Sheen Image Loading & Fix Article Detail Grid Overflow (PR #60)
+
+Status: done locally and pushing to PR #60
+
+Summary:
+
+- ported SpellTip's `.sandbox-loading-sheen` (`108deg` amber/parchment light sweep over a `4px` dot matrix, `1.45s cubic-bezier(0.4, 0, 0.2, 1) infinite`, with `prefers-reduced-motion` static fallback) into `src/styles/globals.css` as `.dither-image-shell` and wrapped all remote images in `src/components/media/responsive-remote-image.tsx` with `data-image-state="loading" | "loaded" | "error"`, synchronous `.complete` hydration detection, smooth opacity fade-in, and `<noscript>` fallback in `src/routes/__root.tsx`
+- diagnosed and fixed full-page horizontal misalignment on `/articles/grpc-in-prod`: CSS Grid containers (`.article`, `.page`, `.body`, `.reading`, `.children`, `.listItemContent`, `.column`) omitted `grid-template-columns: minmax(0, 1fr)`, allowing wide `pre.shiki code` blocks inside `<figure><div class="border ...">` to expand implicit `auto` grid tracks past the reading column; also fixed `.callout` double-grid sizing on `<Card>` and added `overflow-wrap: anywhere` on `.inlineCode`
+
+Files:
+
+- Updated: `src/styles/globals.css`, `src/components/media/responsive-remote-image.tsx`, `src/components/media/responsive-remote-image.test.tsx`, `src/routes/__root.tsx`, `src/components/article/article-detail-view.tsx`, `src/components/article/article-detail-view.module.css`, `src/components/article/article-detail-view.test.tsx`, `src/components/home/intro-content.tsx`, `src/components/home/intro.module.css`, `docs/task-ledger.md`
+
+## 2026-12-21 - Refine Dither Visual Density & Add Floating Dither Card Hover (PR #60)
+
+Status: done locally and pushing to PR #60
+
+Summary:
+
+- softened border density site-wide based on preview feedback: lowered `--border` to `9%` (dark) / `10%` (light), removed full-page body dot static, removed redundant nested wireframes (logo box, Profile Hero double `.frame-grimoire` + metadata header bar, filter bar bottom rule + outer `TabsList` border, `Badge` secondary border, card media/footer divider rules, `QuotePreview` 4-sided box, article hero double frame, `.dither-rule` double borders)
+- introduced `@utility bg-dither-shadow` (staggered 2-layer `6px × 6px` ordered dither shadow) and added a prominent floating hover/focus parallax interaction (`-translate-x-1 -translate-y-1` card lift + `translate-x-2 translate-y-2` dither shadow reveal) across clickable Overview Feed cards, Article/Home bookmark cards, ProjectsList, and ArticleList, increasing masonry spacing to `gap-5` (`20px`)
+
+Files:
+
+- Updated: `src/styles/globals.css`, `src/lib/utils.ts`, `src/components/ui/badge.tsx`, `src/components/ui/tabs.tsx`, `src/components/ui/segmented-control.tsx`, `src/components/shell/site-header.tsx`, `src/components/home/profile-hero.tsx`, `src/components/home/intro.module.css`, `src/components/feed/overview-feed-view.tsx`, `src/components/feed/masonry-feed.module.css`, `src/domains/feed/feed-layout-engine.ts`, `src/components/article/article-detail-view.tsx`, `src/components/article/article-detail-view.module.css`, `src/components/article/article-list.tsx`, `src/components/projects/projects-list.tsx`, `DESIGN.md`, `docs/task-ledger.md`
+
+Verification:
+
+- `pnpm test`: PASS (`40` files, `145` tests).
+- `pnpm typecheck`: PASS (`0` errors).
+- `pnpm lint`: PASS (`0` errors, `0` warnings).
+- `pnpm build`: PASS (`1.50s`; verified `.bg-dither-shadow`, `group-hover:-translate-x-1`, and `group-hover:translate-x-2` in compiled CSS).
+
+## 2026-12-21 - Comprehensive SpellTip Dither Visual Redesign
+
+Status: done locally
+
+Summary:
+
+- inspected live `https://spelltip.com/` HTML and stylesheet (`app-DXOjrwww.css`) to capture SpellTip's authentic 1-bit dither grimoire aesthetic (`--radius: 0px`, `#141413`/`#171715`/`#10100f`/`#ede9dc`/`#a8a396`/`#d4a359`, `.frame-grimoire`, `.bg-dither`, `.bg-dither-subtle`, `.bg-dither-amber`, `Instrument Serif` + `IBM Plex Mono` + sans, 8×8 crisp pixel SVGs)
+- authored design spec (`docs/specs/2026-12-21-spelltip-dither-redesign-design.md`), implementation plan (`docs/plans/2026-12-21-spelltip-dither-redesign.md`), and updated `DESIGN.md`
+- replaced `@fontsource/libre-bodoni` and `@fontsource/courier-prime` with `@fontsource/instrument-serif` and `@fontsource/ibm-plex-mono`
+- rebuilt `src/styles/globals.css` with SpellTip dark obsidian/brass tokens, archival parchment/bronze light tokens, `--radius: 0px`, three-voice typography, and dither utilities (`.bg-dither`, `.bg-dither-subtle`, `.bg-dither-amber`, `.bg-dither-checker`, `.frame-grimoire`, `.dither-rule`, `.publication-button`, `.publication-link`)
+- extended `tailwind-merge` in `src/lib/utils.ts` with a `bg-image` class group for `bg-dither*` so background-color utilities (`bg-card`, `bg-surface-sunken`) are never stripped when composed with dither pattern utilities
+- added `src/components/ui/pixel-glyph.tsx` (crisp 8×8 `shape-rendering="crispEdges"` SVG markers) and restyled all coss UI primitives (`badge.tsx`, `button.tsx`, `card.tsx`, `segmented-control.tsx`, `separator.tsx`, `table.tsx`, `tabs.tsx`) to `0px` architectural geometry with dither hover/active states
+- redesigned global shell (`__root.tsx`, `site-header.tsx`, `site-footer.tsx`, `theme-toggle.tsx`, `public-boundary.tsx`), Profile Hero (`profile-hero.tsx`, `intro-content.tsx`, `intro.module.css`), Overview Feed (`overview-feed-view.tsx`, `masonry-feed.module.css`, `feed-layout-engine.ts`), Article Detail (`article-detail-view.tsx`, `article-detail-view.module.css`), and shared list views (`article-list.tsx`, `projects-list.tsx`, `thoughts-page.tsx`)
+- updated shell and overview feed test assertions (`site-shell.test.tsx`, `overview-feed-view.test.tsx`) while preserving all product, routing, accessibility, and semantic contracts
+
+Files:
+
+- Added: `docs/specs/2026-12-21-spelltip-dither-redesign-design.md`, `docs/plans/2026-12-21-spelltip-dither-redesign.md`, `src/components/ui/pixel-glyph.tsx`
+- Updated: `package.json`, `pnpm-lock.yaml`, `DESIGN.md`, `src/styles/globals.css`, `src/lib/utils.ts`, `src/routes/__root.tsx`, `src/components/ui/badge.tsx`, `src/components/ui/button.tsx`, `src/components/ui/card.tsx`, `src/components/ui/segmented-control.tsx`, `src/components/ui/separator.tsx`, `src/components/ui/table.tsx`, `src/components/ui/tabs.tsx`, `src/components/shell/site-header.tsx`, `src/components/shell/site-footer.tsx`, `src/components/shell/theme-toggle.tsx`, `src/components/shell/public-boundary.tsx`, `src/components/shell/site-shell.test.tsx`, `src/components/home/profile-hero.tsx`, `src/components/home/intro-content.tsx`, `src/components/home/intro.module.css`, `src/components/feed/overview-feed-view.tsx`, `src/components/feed/overview-feed-view.test.tsx`, `src/components/feed/masonry-feed.module.css`, `src/domains/feed/feed-layout-engine.ts`, `src/components/article/article-detail-view.tsx`, `src/components/article/article-detail-view.module.css`, `src/components/article/article-list.tsx`, `src/components/projects/projects-list.tsx`, `src/components/thoughts/thoughts-page.tsx`, `docs/roadmap.md`, `docs/verification.md`, `docs/task-ledger.md`
+
+Decisions:
+
+- kept full dual-theme parity (obsidian/brass dark + archival parchment/bronze light) rather than dark-only so the existing header `ThemeToggle` and OS preference detection continue working seamlessly
+- kept `<strong>` markup plain in rich-text renderers and styled bold contrast in CSS modules to preserve exact DOM expectations
+- registered `bg-dither*` under `tailwind-merge`'s `bg-image` class group in `src/lib/utils.ts` so `cn("bg-surface-sunken bg-dither-subtle")` retains both classes
+
+Verification:
+
+- `pnpm test`: PASS (`40` files, `145` tests).
+- `pnpm typecheck`: PASS (`0` errors).
+- `pnpm lint`: PASS (`0` errors, `0` warnings).
+- `pnpm build`: PASS (`globals-*.css` `54,323` bytes; verified new fonts, dither utilities, and color tokens with zero old font residue).
+- `pnpm exec wrangler deploy --dry-run`: PASS (`Total Upload: 4668.60 KiB / gzip: 777.42 KiB`).
+- Local Cloudflare Worker (`wrangler dev --config dist/server/wrangler.json`) HTTP/HTML checks: PASS (`/api/health` `200`, `/projects` `308`, `/blog` `404` with `.frame-grimoire`, `/` & `/?type=projects` `200` with `x-blog2-edge-cache: hit`, `frame-grimoire`, `dither-rule`, `111` crisp pixel glyphs, and `104` feed cards).
+- Browser verification: blocked in this session (harness policy restricts browser automation tools to explicit browser-work requests); live interactive visual verification pending on preview deployment.
+- `git diff --check`: PASS.
+
+Follow-up:
+
+- visually inspect light and dark modes on the deployed Cloudflare preview URL across `/`, `/?type=writing`, `/?source=x`, and `/articles/<slug>` (especially Shiki code blocks and dither cover scrims)
+
+Blockers:
+
+- none
+
 ## 2026-12-14 - Explicitly Enable Cloudflare Workers Preview URLs
 
 Status: done locally and pushed to PR #59

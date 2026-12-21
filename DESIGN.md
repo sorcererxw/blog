@@ -1,56 +1,74 @@
 ---
 name: sorcererxw Personal Site
-description: An exacting public identity surface for writing, projects, and social notes.
+description: An exacting public identity surface styled with SpellTip's 1-bit dither grimoire craft language.
 colors:
-  background: "oklch(1 0 0)"
-  foreground: "oklch(0.153 0.006 107.1)"
-  card: "oklch(1 0 0)"
-  card-foreground: "oklch(0.153 0.006 107.1)"
-  primary-ink: "oklch(0.228 0.013 107.4)"
-  primary-foreground: "oklch(0.988 0.003 106.5)"
-  muted-surface: "oklch(0.966 0.005 106.5)"
-  muted-foreground: "oklch(0.58 0.031 107.3)"
-  border: "oklch(0.93 0.007 106.5)"
-  ring: "oklch(0.737 0.021 106.9)"
-  destructive: "oklch(0.577 0.245 27.325)"
+  dark:
+    background: "#141413"
+    foreground: "#ede9dc"
+    card: "#171715"
+    surface-sunken: "#10100f"
+    primary: "#d4a359"
+    primary-foreground: "#141413"
+    muted: "#1d1d1b"
+    muted-foreground: "#a8a396"
+    border: "rgb(230 226 211 / 0.09)"
+    ring: "#d4a359"
+    dither-dot: "rgb(230 226 211 / 0.16)"
+    dither-amber: "rgb(212 163 89 / 0.30)"
+    dither-shadow-dot: "rgb(212 163 89 / 0.62)"
+  light:
+    background: "#f4f1e8"
+    foreground: "#171715"
+    card: "#faf8f2"
+    surface-sunken: "#ece7db"
+    primary: "#9e6b24"
+    primary-foreground: "#faf8f2"
+    muted: "#ebe6da"
+    muted-foreground: "#5f5b51"
+    border: "rgb(23 23 21 / 0.10)"
+    ring: "#9e6b24"
+    dither-dot: "rgb(23 23 21 / 0.16)"
+    dither-amber: "rgb(158 107 36 / 0.22)"
+    dither-shadow-dot: "rgb(158 107 36 / 0.48)"
 typography:
+  brand:
+    fontFamily: "Instrument Serif, Georgia, serif"
+    fontSize: "1.5rem to 1.875rem"
+    fontWeight: 400
+    lineHeight: 1.0
+    letterSpacing: "-0.02em"
   display:
-    fontFamily: "Newsreader, Georgia, serif"
-    fontSize: "clamp(2.75rem, 6vw, 4.75rem)"
+    fontFamily: "IBM Plex Sans, PingFang SC, sans-serif"
+    fontSize: "clamp(2rem, 5vw, 3.5rem)"
     fontWeight: 600
-    lineHeight: 0.98
-    letterSpacing: "-0.04em"
+    lineHeight: 1.08
+    letterSpacing: "-0.025em"
   headline:
-    fontFamily: "Newsreader, Georgia, serif"
-    fontSize: "clamp(2rem, 3vw, 2.75rem)"
-    fontWeight: 500
-    lineHeight: 1.05
-    letterSpacing: "-0.03em"
+    fontFamily: "IBM Plex Sans, PingFang SC, sans-serif"
+    fontSize: "clamp(1.5rem, 2.5vw, 2.125rem)"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "-0.02em"
   title:
-    fontFamily: "Roboto Slab, Georgia, serif"
-    fontSize: "1rem"
-    fontWeight: 500
-    lineHeight: 1.375
-    letterSpacing: "normal"
+    fontFamily: "IBM Plex Sans, PingFang SC, sans-serif"
+    fontSize: "1.125rem to 1.5rem"
+    fontWeight: 600
+    lineHeight: 1.3
+    letterSpacing: "-0.015em"
   body:
-    fontFamily: "Outfit, system-ui, sans-serif"
-    fontSize: "1rem"
+    fontFamily: "IBM Plex Sans, -apple-system, BlinkMacSystemFont, PingFang SC, sans-serif"
+    fontSize: "0.875rem to 1.03125rem"
     fontWeight: 400
     lineHeight: 1.75
     letterSpacing: "normal"
   label:
-    fontFamily: "Instrument Sans, system-ui, sans-serif"
-    fontSize: "0.75rem"
+    fontFamily: "IBM Plex Mono, ui-monospace, monospace"
+    fontSize: "0.6875rem to 0.75rem"
     fontWeight: 500
     lineHeight: 1
-    letterSpacing: "0.08em"
+    letterSpacing: "0.12em"
 rounded:
-  sm: "0.375rem"
-  md: "0.5rem"
-  lg: "0.625rem"
-  xl: "0.875rem"
-  2xl: "1.125rem"
-  4xl: "1.625rem"
+  all: "0px"
 spacing:
   xs: "0.25rem"
   sm: "0.5rem"
@@ -58,179 +76,67 @@ spacing:
   lg: "1.5rem"
   xl: "2rem"
   2xl: "3rem"
-components:
-  button-primary:
-    backgroundColor: "{colors.primary-ink}"
-    textColor: "{colors.primary-foreground}"
-    typography: "{typography.label}"
-    rounded: "{rounded.lg}"
-    padding: "0 0.625rem"
-    height: "2rem"
-  button-outline:
-    backgroundColor: "{colors.background}"
-    textColor: "{colors.foreground}"
-    typography: "{typography.label}"
-    rounded: "{rounded.lg}"
-    padding: "0 0.625rem"
-    height: "2rem"
-  card-feed:
-    backgroundColor: "{colors.card}"
-    textColor: "{colors.card-foreground}"
-    rounded: "{rounded.xl}"
-    padding: "1rem"
-  badge-outline:
-    backgroundColor: "{colors.background}"
-    textColor: "{colors.foreground}"
-    typography: "{typography.label}"
-    rounded: "{rounded.4xl}"
-    padding: "0.125rem 0.5rem"
-    height: "1.25rem"
 ---
 
 # Design System: sorcererxw Personal Site
 
 ## 1. Overview
 
-**Creative North Star: "The Field Notebook"**
+**Creative North Star: "The Dithered Grimoire"**
 
-The visual system should feel like a precise working notebook made public: authored, technical, and selective. It is not a neutral blog archive, and it is not a marketing funnel. The homepage introduces the author, then lets writing, projects, and social notes sit in one readable stream.
-
-The current system is restrained and information-dense. It uses warm gray OKLCH neutrals, editorial serif headings, compact controls, and media-led feed modules. The surface should stay calm enough for long reading while still feeling designed through deliberate type scale, tight source labels, durable links, and real content imagery.
-
-It explicitly rejects template blog chrome, SaaS hero patterns, admin dashboard density, identical project-card grids, gradient text, glass panels, decorative blobs, oversized hero metrics, and vague "modern personal brand" copy.
+Inspired directly by SpellTip's (`https://spelltip.com/`) 1-bit dithered editorial aesthetic, the Personal Site pairs archival specimen-book typography with razor-sharp `0px` architectural framing and ordered dot-matrix stipple textures. It is not a rounded template blog archive, nor a SaaS landing page: the homepage frames the author's profile as a centered grimoire plate, separates it with a dithered structural rule, and opens into a unified masonry stream of writing, projects, and social notes.
 
 **Key Characteristics:**
 
-- One public identity surface, not separate archive pages.
-- Editorial reading rhythm with utilitarian controls.
-- Light, warm-neutral default theme.
-- Flat surfaces with ring and tonal layering before shadows.
-- Real content media for feed and article emphasis.
+- **Zero border radius (`--radius: 0px`)**: Crisp architectural corners across every card, button, badge, filter tab, media frame, table, quote, and callout.
+- **1-bit dither textures as craft vocabulary**: `.bg-dither`, `.bg-dither-subtle`, `.bg-dither-amber`, `.frame-grimoire`, and `.dither-rule` carry depth, framing, and hover feedback instead of blurred drop shadows or gradients.
+- **Three-voice typographic hierarchy**: `Instrument Serif` for editorial headlines, `IBM Plex Mono` for technical UI controls/metadata/code, and clean system sans for bilingual CJK/Latin reading prose.
+- **Crisp 8×8 pixel glyphs (`PixelGlyph`)**: Monochrome `shape-rendering="crispEdges"` SVG markers in brass/amber (`text-primary`) anchor filter tabs, source badges, and section kickers.
+- **Full dual-theme parity**: SpellTip's signature obsidian/amber dark palette (`#141413` + `#d4a359`) alongside an archival warm-parchment/bronze light palette (`#f4f1e8` + `#9e6b24`).
 
 ## 2. Colors
 
-The palette is a restrained warm-neutral system: near-white paper, low-chroma olive-gray ink, and subtle tonal surfaces.
+### Dark Theme (SpellTip Obsidian & Brass)
 
-### Primary
+- **Obsidian Canvas (`#141413`)**: Primary page background overlaid with subtle 4px dither stipple.
+- **Lifted Plate (`#171715`)**: Cards, grimoire inner plates, and interactive controls.
+- **Recessed Stage (`#10100f`)**: Code blocks, media backdrops, quoted X cards, and filter bar wells.
+- **Parchment Ink (`#ede9dc`)**: Primary headings, body copy, and high-contrast text.
+- **Warm Stone (`#a8a396`)**: Secondary summaries, timestamps, and metadata.
+- **Antique Brass (`#d4a359`)**: Primary accent, pixel glyphs, active filter state, hover borders, and amber dither washes.
+- **Hairline Rule (`rgb(230 226 211 / 0.16)`)**: Crisp `1px` structural borders.
 
-- **Olive Ink** (`oklch(0.228 0.013 107.4)`): Primary actions, active filter pills, high-emphasis links, and compact UI contrast.
-- **Ink on Paper** (`oklch(0.153 0.006 107.1)`): Body foreground, major headings, and card text.
+### Light Theme (Archival Parchment & Burnished Bronze)
 
-### Secondary
-
-- **Warm Ash Surface** (`oklch(0.966 0.005 106.5)`): Muted panels, code chips, filter backgrounds, and low-emphasis UI surfaces.
-- **Ash Voice** (`oklch(0.58 0.031 107.3)`): Dates, source labels, supporting copy, and secondary navigation.
-
-### Neutral
-
-- **Paper** (`oklch(1 0 0)`): Page background, card background, and popover background.
-- **Hairline Ash** (`oklch(0.93 0.007 106.5)`): Borders, separators, table rules, media frames, and form inputs.
-- **Soft Focus Ring** (`oklch(0.737 0.021 106.9)`): Focus outlines and ring treatments.
-
-### Named Rules
-
-**The Ink Rarity Rule.** Use Olive Ink for active states and deliberate emphasis, not for decorative blocks.
-
-**The Warm Neutral Rule.** Keep surface colors low-chroma and slightly warm. Do not introduce cold blue-gray defaults unless a specific content need requires them.
+- **Vellum Canvas (`#f4f1e8`)**: Primary daytime page background with subtle 4px dither stipple.
+- **Ivory Plate (`#faf8f2`)**: Elevated card plates and grimoire interiors.
+- **Recessed Paper (`#ece7db`)**: Code blocks, table headers, media wells, and callouts.
+- **Obsidian Ink (`#171715`)**: Primary text and display titles.
+- **Charcoal Stone (`#5f5b51`)**: Secondary copy and metadata (WCAG AA compliant).
+- **Burnished Bronze (`#9e6b24`)**: Daytime brass accent calibrated for AA contrast on warm paper.
+- **Hairline Ink (`rgb(23 23 21 / 0.16)`)**: Crisp `1px` structural borders.
 
 ## 3. Typography
 
-**Display Font:** Newsreader, with Georgia and serif fallback.
-**Body Font:** Outfit, with system-ui and sans-serif fallback.
-**Label/Mono Font:** Instrument Sans for compact UI labels; SFMono-Regular / SF Mono for code.
+- **Brand Wordmark (`--font-serif`)**: Self-hosted `Instrument Serif` (400 normal) reserved exclusively for the `sorcererxw` masthead wordmark.
+- **Headings & Body Prose (`--font-heading` / `--font-sans`)**: Self-hosted `IBM Plex Sans` (400, 500, 600) with native CJK sans fallbacks (`PingFang SC`, `Hiragino Sans GB`, `Microsoft YaHei`, `Noto Sans CJK SC`). Provides unified bilingual Chinese/English rhythm across Profile Hero, feed card titles (`600`), article headlines (`600`), and reading prose (`400`, `1.75`–`1.85` line height).
+- **UI Chrome, Metadata & Code (`--font-mono` / `--font-code`)**: Self-hosted `IBM Plex Mono` (400, 500, 600) sharing the exact IBM Plex design lineage with body text. Used in uppercase with wide tracking (`0.12em`–`0.16em`) and `tabular-nums` for filter tabs, source badges, timestamps, table headers, buttons, captions, and code blocks.
 
-**Character:** The type system mixes an editorial reading voice with compact software controls. Newsreader carries authored long-form identity; Outfit and Instrument Sans keep navigation, filters, and card metadata utilitarian.
+## 4. Dither Elevation & Framing
 
-### Hierarchy
+Depth comes from structural `1px` borders, tonal step changes (`--surface-sunken` -> `--background` -> `--card`), and ordered dither textures rather than soft blur shadows:
 
-- **Display** (600, `clamp(2.75rem, 6vw, 4.75rem)`, 0.98): Article hero headlines and the strongest identity moments.
-- **Headline** (500, `clamp(2rem, 3vw, 2.75rem)`, 1.05): Rich text section headings and major content breaks.
-- **Title** (500, `1rem` to `1.5rem`, 1.375): Cards, component headings, and compact project/feed titles.
-- **Body** (400, `1rem` to `1.05rem`, 1.75 to 1.9): Notion-rendered prose, summaries, descriptions, and article content. Keep long prose near 42rem wide.
-- **Label** (500, `0.75rem`, uppercase only for dates and compact metadata): Feed dates, source tags, and small navigation labels.
-
-### Named Rules
-
-**The Authored Serif Rule.** Use the serif for authored content hierarchy, not for every small label or component title.
-
-**The Label Scarcity Rule.** Uppercase tracking is allowed for dates and source metadata; do not repeat tiny uppercase kickers as section decoration.
-
-## 4. Elevation
-
-The system is flat by default. Depth comes from tonal layering, 1px rings, borders, image planes, and small transform states. Shadows are allowed only as light structural assistance on floating overlays or project cards, never as a generic card recipe.
-
-### Shadow Vocabulary
-
-- **Surface Ring** (`ring-1 ring-foreground/10`): Default card separation without visible lift.
-- **Popover Lift** (`shadow-md ring-1 ring-foreground/10`): Select dropdowns and floating Base UI popups.
-- **Project Hover Shadow** (`0 14px 32px -28px color-mix(in oklab, var(--foreground) 25%, transparent)`): Rare hover depth for project cards.
-
-### Named Rules
-
-**The Flat-At-Rest Rule.** Cards and feed modules sit on the page rather than floating above it. Add lift only for hover, focus, or true overlay behavior.
+- **`.frame-grimoire`**: Double-bordered `9px` outer mat filled with `.bg-dither` wrapping an inner `1px`-bordered `var(--card)` plate. Used for the Profile Hero, `feature` feed cards, Article Detail Hero, and `PublicBoundary`.
+- **`.bg-dither-shadow` (Card Hover Float)**: Staggered 2-layer `6px × 6px` ordered dither shadow plane behind clickable cards; on hover/focus, the card lifts up-left (`-4px, -4px`) while the dither shadow emerges down-right (`+8px, +8px`) for crisp tactile floating parallax without blur shadows.
+- **`.dither-rule`**: Borderless `6px` horizontal `.bg-dither` strip softly separating major page regions and Notion dividers.
+- **`.bg-dither-amber`**: Brass/amber `4px` stipple wash applied to interactive hover states, active filter tab indicators, and button shadows.
+- **`.publication-button`**: Square monospace CTA with a `4px 4px` amber dither offset shadow and crisp tactile translate on hover/press.
 
 ## 5. Components
 
-### Buttons
-
-- **Shape:** Rounded but compact (`var(--radius-lg)`, 0.625rem).
-- **Primary:** Olive Ink background with near-paper text; default height is 2rem with compact horizontal padding.
-- **Hover / Focus:** Use opacity/tone shifts plus visible ring. Active press may translate down by 1px.
-- **Secondary / Ghost / Link:** Keep background mostly transparent or muted. Link buttons use underline on hover, not decorative color blocks.
-
-### Chips
-
-- **Style:** Filter chips and badges use pill shapes, outline borders, compact padding, and label-scale text.
-- **State:** Selected filters invert to foreground background with page-background text. Unselected filters stay transparent with a hairline border.
-
-### Cards / Containers
-
-- **Corner Style:** Feed and component cards use `rounded-xl`; article hero media may use `rounded-2xl`.
-- **Background:** Default cards use Paper/Card. Muted cards use Warm Ash Surface or a low-percentage `color-mix`.
-- **Shadow Strategy:** Ring first, shadow rarely. Feed cards should not become a heavy shadow grid.
-- **Border:** Use Hairline Ash, foreground at low alpha, or ring utilities.
-- **Internal Padding:** Compact cards use 1rem; standard feed modules use 1.25rem; feature modules can use 1.5rem.
-
-### Inputs / Fields
-
-- **Style:** Transparent background, Hairline Ash border, compact 2rem control height.
-- **Focus:** Border shifts to Soft Focus Ring with a 3px translucent ring.
-- **Error / Disabled:** Destructive color only for invalid/error states; disabled states reduce opacity and remove pointer interaction.
-
-### Navigation
-
-- **Style:** Header and footer use a subtle tonal mix of background and card. The wordmark uses serif type with the favicon mark.
-- **States:** Active routes underline with offset; inactive routes use muted foreground and transition to foreground on hover.
-- **Mobile:** Navigation wraps instead of collapsing into a hidden menu. Keep links readable and avoid horizontal overflow.
-
-### Overview Feed
-
-- **Style:** URL-backed filter chips above a responsive feed. SSR renders a single-column fallback; hydrated tablet and desktop views may calculate masonry columns.
-- **Modules:** Media is cropped decisively, usually 16:10 for single images. Text uses serif titles for non-Telegram items and quieter body text for summaries.
-- **Motion:** Filter changes animate opacity and small translate/scale changes, with reduced-motion support.
-
-### Article Detail
-
-- **Style:** Article pages use large image-led hero blocks with dark overlay and serif display headlines.
-- **Reading Width:** Rich article content stays near 42rem for readable prose.
-- **Rich Content:** Code, callouts, bookmarks, tables, and images use the same ring/border/radius vocabulary as the rest of the site.
-
-## 6. Do's and Don'ts
-
-### Do:
-
-- **Do** lead with identity, then evidence: the Profile Hero comes before the Overview Feed.
-- **Do** keep writing, projects, and social posts visually unified in the homepage feed.
-- **Do** use OKLCH semantic tokens from `src/app/globals.css` as the source of truth.
-- **Do** preserve cover images and content media as part of the public design language.
-- **Do** keep prose readable with long-form content near 42rem and body line-height around 1.75 to 1.9.
-- **Do** use visible focus rings and semantic links for keyboard and screen-reader access.
-
-### Don't:
-
-- **Don't** make the site feel like a template blog archive.
-- **Don't** make it feel like a SaaS landing page, an admin dashboard, or a portfolio full of identical project cards.
-- **Don't** use gradient text, glassy panels, decorative blobs, repeated icon-card grids, oversized hero metrics, or vague "modern personal brand" copy.
-- **Don't** reintroduce `/blog` as a primary product surface; writing belongs in the homepage overview feed and article detail pages.
-- **Don't** use side-stripe borders as card accents. Use full borders, icons, source labels, or tonal surfaces instead.
-- **Don't** communicate state by color alone, clip text, or allow horizontal overflow on mobile.
+- **Header (`SiteHeader`)**: Sticky `1px`-bordered bar (`bg-background/95`) with square-framed `/favicon.svg` emblem, `Instrument Serif` wordmark, and square dither-hover `ThemeToggle`.
+- **Footer (`SiteFooter`)**: Capped by a full-width `.dither-rule`, displaying `© 2026 sorcererxw` and external `Footer site map` links (`Jike`, `Github`, `Telegram`) in tracked uppercase monospace with `ArrowUpRight` icons.
+- **Overview Feed (`OverviewFeed`)**:
+  - Square coss UI `Tabs` filter bar (`All`, `Writing`, `Projects`, `Telegram`, `X`) with 8×8 pixel glyphs and sliding `.bg-dither-amber` active indicator.
+  - Unified `0px` cards (`gap-4` masonry) with recessed `MediaGrid`, pixel-glyph `Badge`, `Instrument Serif` title, sans summary, recessed square `QuotePreview`, and bottom hairline footer carrying the crawlable `<time>` destination anchor + `ArrowUpRight` indicator.
+- **Article Detail (`ArticleDetailView`)**: `.frame-grimoire` hero plate with dithered cover scrim, `44rem` reading measure, square language-headed Shiki code blocks on `--surface-sunken`, italic dither-tinted blockquotes, square semantic tables, and `.publication-button` `"Back to writing"` CTA.

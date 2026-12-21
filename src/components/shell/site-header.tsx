@@ -1,52 +1,52 @@
 import { SiteLink } from "@/components/navigation/site-link";
-import { cn } from "@/lib/utils";
-
-import { getCurrentPublicRoute, getPublicRoutes } from "@/domains/shell/site-links";
 import { ThemeToggle } from "@/components/shell/theme-toggle";
+import {
+  getCurrentPublicRoute,
+  getPublicRoutes,
+} from "@/domains/shell/site-links";
+import { cn } from "@/lib/utils";
 
 type SiteHeaderProps = {
   currentPath?: string | null;
 };
 
-export function SiteHeader({
-  currentPath = null,
-}: SiteHeaderProps) {
+export function SiteHeader({ currentPath = null }: SiteHeaderProps) {
   const currentRoute = getCurrentPublicRoute(currentPath);
   const publicRoutes = getPublicRoutes(currentRoute);
 
   return (
-    <header className="bg-[color:color-mix(in_oklab,var(--background)_94%,var(--card)_6%)]">
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-xs">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-5">
         <SiteLink
-          className="inline-flex items-center gap-3 self-start text-current"
+          className="group inline-flex items-center gap-3 text-foreground transition-colors hover:text-primary focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-primary"
           href="/"
         >
           <img
             alt="sorcererxw blog logo"
-            className="h-10 w-auto flex-none"
-            height={40}
+            className="h-8 w-auto flex-none"
+            height={32}
             src="/favicon.svg"
-            width={37}
+            width={30}
           />
-          <span className="font-display text-2xl font-medium">
+          <span className="font-serif text-2xl font-normal leading-none tracking-tight sm:text-3xl">
             sorcererxw
           </span>
         </SiteLink>
 
-        <div className="flex items-center gap-4 self-start sm:self-auto">
+        <div className="flex items-center gap-3">
           {publicRoutes.length > 0 ? (
             <nav
               aria-label="Public routes"
-              className="flex flex-wrap items-center gap-x-6 gap-y-2 sm:justify-end"
+              className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs uppercase tracking-widest"
             >
               {publicRoutes.map((route) => (
                 <SiteLink
                   key={route.key}
                   aria-current={route.active ? "page" : undefined}
                   className={cn(
-                    "text-sm font-medium transition-colors hover:text-foreground",
+                    "transition-colors hover:text-primary",
                     route.active
-                      ? "text-foreground underline underline-offset-4"
+                      ? "text-primary underline underline-offset-4"
                       : "text-muted-foreground",
                   )}
                   href={route.href}
