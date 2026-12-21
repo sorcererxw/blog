@@ -31,26 +31,32 @@ colors:
     dither-amber: "rgb(158 107 36 / 0.22)"
     dither-shadow-dot: "rgb(158 107 36 / 0.48)"
 typography:
-  display:
+  brand:
     fontFamily: "Instrument Serif, Georgia, serif"
-    fontSize: "clamp(2.5rem, 6vw, 4.5rem)"
+    fontSize: "1.5rem to 1.875rem"
     fontWeight: 400
     lineHeight: 1.0
     letterSpacing: "-0.02em"
+  display:
+    fontFamily: "IBM Plex Sans, PingFang SC, sans-serif"
+    fontSize: "clamp(2rem, 5vw, 3.5rem)"
+    fontWeight: 600
+    lineHeight: 1.08
+    letterSpacing: "-0.025em"
   headline:
-    fontFamily: "Instrument Serif, Georgia, serif"
-    fontSize: "clamp(1.85rem, 3vw, 2.75rem)"
-    fontWeight: 400
-    lineHeight: 1.06
+    fontFamily: "IBM Plex Sans, PingFang SC, sans-serif"
+    fontSize: "clamp(1.5rem, 2.5vw, 2.125rem)"
+    fontWeight: 600
+    lineHeight: 1.2
     letterSpacing: "-0.02em"
   title:
-    fontFamily: "Instrument Serif, Georgia, serif"
-    fontSize: "1.5rem"
-    fontWeight: 400
-    lineHeight: 1.25
+    fontFamily: "IBM Plex Sans, PingFang SC, sans-serif"
+    fontSize: "1.125rem to 1.5rem"
+    fontWeight: 600
+    lineHeight: 1.3
     letterSpacing: "-0.015em"
   body:
-    fontFamily: "-apple-system, BlinkMacSystemFont, Inter, PingFang SC, sans-serif"
+    fontFamily: "IBM Plex Sans, -apple-system, BlinkMacSystemFont, PingFang SC, sans-serif"
     fontSize: "0.875rem to 1.03125rem"
     fontWeight: 400
     lineHeight: 1.75
@@ -112,9 +118,9 @@ Inspired directly by SpellTip's (`https://spelltip.com/`) 1-bit dithered editori
 
 ## 3. Typography
 
-- **Display & Headings (`--font-heading`)**: Self-hosted `Instrument Serif` (400 normal & italic) with CJK serif fallbacks. Used at regular weight (`400`) with tight tracking (`-0.02em`) for the wordmark, Profile Hero headings, feed card titles, and article headlines.
-- **UI Chrome, Metadata & Code (`--font-mono` / `--font-code`)**: Self-hosted `IBM Plex Mono` (400, 500, 600). Used in uppercase with wide tracking (`0.12em`–`0.16em`) for filter tabs, source badges, timestamps, table headers, buttons, captions, and code blocks.
-- **Body Prose (`--font-sans`)**: Clean system sans stack (`-apple-system, BlinkMacSystemFont, Inter, PingFang SC, ...`) for effortless bilingual CJK and English reading at `1.75`–`1.85` line height.
+- **Brand Wordmark (`--font-serif`)**: Self-hosted `Instrument Serif` (400 normal) reserved exclusively for the `sorcererxw` masthead wordmark.
+- **Headings & Body Prose (`--font-heading` / `--font-sans`)**: Self-hosted `IBM Plex Sans` (400, 500, 600) with native CJK sans fallbacks (`PingFang SC`, `Hiragino Sans GB`, `Microsoft YaHei`, `Noto Sans CJK SC`). Provides unified bilingual Chinese/English rhythm across Profile Hero, feed card titles (`600`), article headlines (`600`), and reading prose (`400`, `1.75`–`1.85` line height).
+- **UI Chrome, Metadata & Code (`--font-mono` / `--font-code`)**: Self-hosted `IBM Plex Mono` (400, 500, 600) sharing the exact IBM Plex design lineage with body text. Used in uppercase with wide tracking (`0.12em`–`0.16em`) and `tabular-nums` for filter tabs, source badges, timestamps, table headers, buttons, captions, and code blocks.
 
 ## 4. Dither Elevation & Framing
 

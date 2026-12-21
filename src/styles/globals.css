@@ -1,5 +1,7 @@
 @import "@fontsource/instrument-serif/latin-400.css";
-@import "@fontsource/instrument-serif/latin-400-italic.css";
+@import "@fontsource/ibm-plex-sans/latin-400.css";
+@import "@fontsource/ibm-plex-sans/latin-500.css";
+@import "@fontsource/ibm-plex-sans/latin-600.css";
 @import "@fontsource/ibm-plex-mono/latin-400.css";
 @import "@fontsource/ibm-plex-mono/latin-500.css";
 @import "@fontsource/ibm-plex-mono/latin-600.css";
@@ -16,12 +18,11 @@
 [data-theme="light"],
 [data-theme="default"] {
   color-scheme: light;
-  --font-heading-system:
-    "Instrument Serif", Georgia, "Songti SC", "Noto Serif CJK SC",
-    "Noto Serif SC", serif;
+  --font-brand-system: "Instrument Serif", Georgia, serif;
   --font-sans-system:
-    -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC",
+    "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "PingFang SC",
     "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-heading-system: var(--font-sans-system);
   --font-mono-system:
     "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
     "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", monospace;
@@ -108,7 +109,7 @@
 @theme inline {
   --font-sans: var(--font-sans-system);
   --font-heading: var(--font-heading-system);
-  --font-serif: var(--font-heading-system);
+  --font-serif: var(--font-brand-system);
   --font-display: var(--font-sans-system);
   --font-code: var(--font-mono-system);
   --font-mono: var(--font-mono-system);
@@ -161,7 +162,11 @@
   }
 
   :where(h1, h2, h3, h4, h5, h6) {
-    @apply font-heading font-normal;
+    @apply font-heading font-semibold;
+  }
+
+  time {
+    font-variant-numeric: tabular-nums;
   }
 
   :where(pre, code) {
@@ -257,9 +262,9 @@
 
   .publication-home-title {
     font-family: var(--font-heading);
-    font-weight: 400;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
     color: var(--foreground);
   }
 

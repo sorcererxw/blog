@@ -71,7 +71,7 @@ export function ProjectsList({ items, className }: ProjectsListProps) {
                       {item.emoji}
                     </span>
                   ) : null}
-                  <h3 className="project-card-title m-0 font-heading text-2xl font-normal leading-tight tracking-tight transition-colors">
+                  <h3 className="project-card-title m-0 font-heading text-xl font-semibold leading-snug tracking-tight transition-colors">
                     {item.title}
                   </h3>
                 </div>

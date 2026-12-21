@@ -28,7 +28,7 @@ export function SiteHeader({ currentPath = null }: SiteHeaderProps) {
             src="/favicon.svg"
             width={30}
           />
-          <span className="font-heading text-2xl leading-none tracking-tight sm:text-3xl">
+          <span className="font-serif text-2xl font-normal leading-none tracking-tight sm:text-3xl">
             sorcererxw
           </span>
         </SiteLink>

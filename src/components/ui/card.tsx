@@ -161,7 +161,7 @@ export function CardTitle({
   ...props
 }: useRender.ComponentProps<"div">): React.ReactElement {
   const defaultProps = {
-    className: cn("font-heading font-normal text-xl leading-tight tracking-tight", className),
+    className: cn("font-heading font-semibold text-lg leading-snug tracking-tight", className),
     "data-slot": "card-title",
   };
 

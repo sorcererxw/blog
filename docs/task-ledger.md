@@ -16,6 +16,19 @@ Use it to capture:
 
 Write concrete entries so future agents can continue work without replaying prior terminal sessions.
 
+## 2026-12-21 - Adopt Precision Engineering Typography (IBM Plex Sans + IBM Plex Mono + Instrument Serif Wordmark) (PR #60)
+
+Status: done locally and pushing to PR #60
+
+Summary:
+
+- installed self-hosted `@fontsource/ibm-plex-sans` (Latin 400/500/600) and converged all headings and body prose onto `IBM Plex Sans` paired with `IBM Plex Mono` for UI controls/metadata/code (`tabular-nums` on `<time>`), reserving `Instrument Serif` exclusively for the `sorcererxw` header wordmark
+- recalibrated heading weights (`font-semibold`) and optical sizes across Profile Hero, Overview Feed cards, Article Detail, bookmarks, and secondary lists, and aligned `src/domains/feed/feed-layout-engine.ts` font metrics to `IBM Plex Sans`
+
+Files:
+
+- Updated: `package.json`, `pnpm-lock.yaml`, `src/styles/globals.css`, `src/components/shell/site-header.tsx`, `src/components/feed/overview-feed-view.tsx`, `src/domains/feed/feed-layout-engine.ts`, `src/components/article/article-detail-view.tsx`, `src/components/article/article-detail-view.module.css`, `src/components/home/intro-content.tsx`, `src/components/home/intro.module.css`, `src/components/ui/card.tsx`, `src/components/article/article-list.tsx`, `src/components/projects/projects-list.tsx`, `src/components/thoughts/thoughts-page.tsx`, `DESIGN.md`, `docs/task-ledger.md`
+
 ## 2026-12-21 - Add SpellTip Dither Sheen Image Loading & Fix Article Detail Grid Overflow (PR #60)
 
 Status: done locally and pushing to PR #60

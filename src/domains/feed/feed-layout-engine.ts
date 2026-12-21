@@ -72,18 +72,18 @@ type AssignOptions = {
   measuredHeights?: Readonly<Record<string, number>>;
 };
 
-const SUMMARY_FONT = '14px "Inter", sans-serif';
+const SUMMARY_FONT = '14px "IBM Plex Sans", sans-serif';
 const SUMMARY_LINE_HEIGHT = 22.75;
-const QUOTE_FONT = '14px "Inter", sans-serif';
+const QUOTE_FONT = '14px "IBM Plex Sans", sans-serif';
 const QUOTE_LINE_HEIGHT = 22.75;
 
 const TITLE_STYLE_BY_SIZE: Record<
   ModuleSize,
   { font: string; lineHeight: number }
 > = {
-  compact: { font: '400 20px "Instrument Serif"', lineHeight: 25 },
-  feature: { font: '400 30px "Instrument Serif"', lineHeight: 37.5 },
-  standard: { font: '400 24px "Instrument Serif"', lineHeight: 30 },
+  compact: { font: '600 18px "IBM Plex Sans"', lineHeight: 24 },
+  feature: { font: '600 24px "IBM Plex Sans"', lineHeight: 30 },
+  standard: { font: '600 20px "IBM Plex Sans"', lineHeight: 26 },
 };
 
 const CARD_HORIZONTAL_CHROME = 42;

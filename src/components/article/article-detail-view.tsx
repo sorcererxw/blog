@@ -269,10 +269,10 @@ function renderBlock(block: ArticleDetailBlock) {
           <Tag
             className={cn(
               block.level === 1
-                ? "font-heading text-3xl font-normal tracking-tight text-foreground md:text-4xl"
+                ? "font-heading text-2xl font-semibold tracking-tight text-foreground md:text-3xl"
                 : block.level === 2
-                  ? "font-heading text-2xl font-normal tracking-tight text-foreground md:text-3xl"
-                  : "font-heading text-xl font-normal tracking-tight text-foreground md:text-2xl",
+                  ? "font-heading text-xl font-semibold tracking-tight text-foreground md:text-2xl"
+                  : "font-heading text-lg font-semibold tracking-tight text-foreground md:text-xl",
             )}
             id={block.id}
           >
@@ -374,7 +374,7 @@ function renderBlock(block: ArticleDetailBlock) {
                 <CardDescription className="font-mono text-xs uppercase tracking-widest text-primary">
                   Reference
                 </CardDescription>
-                <CardTitle className="font-heading text-2xl text-foreground">
+                <CardTitle className="font-heading text-lg font-semibold text-foreground">
                   {block.title ?? block.url}
                 </CardTitle>
               </CardHeader>

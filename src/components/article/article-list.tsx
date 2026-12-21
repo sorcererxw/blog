@@ -134,8 +134,8 @@ export function ArticleList({ items, className }: ArticleListProps) {
                     <div className="flex min-w-0 items-start justify-between gap-4">
                       <h2
                         className={cn(
-                          "m-0 text-pretty font-heading text-2xl font-normal leading-tight tracking-tight transition-colors group-hover:text-primary md:text-3xl",
-                          item.cover && "text-3xl md:text-4xl",
+                          "m-0 text-pretty font-heading text-xl font-semibold leading-snug tracking-tight transition-colors group-hover:text-primary md:text-2xl",
+                          item.cover && "text-2xl md:text-3xl",
                         )}
                       >
                         {item.title}

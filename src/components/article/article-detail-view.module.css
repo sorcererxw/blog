@@ -99,10 +99,10 @@
 .headline {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
   text-wrap: balance;
 }
 
@@ -208,23 +208,23 @@
 .reading h4 {
   margin: 0;
   font-family: var(--font-heading);
-  font-weight: 400;
+  font-weight: 600;
   letter-spacing: -0.02em;
-  line-height: 1.06;
+  line-height: 1.2;
 }
 
 .reading h2 {
-  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
   margin-top: 0.75rem;
 }
 
 .reading h3 {
-  font-size: 1.625rem;
+  font-size: 1.3125rem;
   margin-top: 0.5rem;
 }
 
 .reading h4 {
-  font-size: 1.35rem;
+  font-size: 1.125rem;
 }
 
 .reading p,
@@ -268,10 +268,10 @@
   background-size: 4px 4px;
   padding: 0.875rem 1.125rem;
   color: var(--foreground);
-  font-family: var(--font-heading);
-  font-size: 1.3rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
   font-style: italic;
-  line-height: 1.45;
+  line-height: 1.75;
 }
 
 .reading pre {
@@ -635,7 +635,7 @@
   }
 
   .headline {
-    font-size: clamp(2.15rem, 10vw, 3.25rem);
+    font-size: clamp(1.75rem, 8vw, 2.5rem);
   }
 
   .columns2,

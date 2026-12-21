@@ -435,10 +435,10 @@ function ModuleInner({
         {isTelegram || !item.title ? null : (
           <h2
             className={cn(
-              "m-0 flex items-baseline gap-2 font-heading text-2xl font-normal leading-tight tracking-tight text-foreground transition-colors",
+              "m-0 flex items-baseline gap-2 font-heading text-xl font-semibold leading-snug tracking-tight text-foreground transition-colors",
               hasDestination && "group-hover:text-primary",
-              moduleSize === "compact" && "text-xl",
-              moduleSize === "feature" && "text-3xl",
+              moduleSize === "compact" && "text-lg",
+              moduleSize === "feature" && "text-2xl",
             )}
           >
             {item.titleEmoji ? (

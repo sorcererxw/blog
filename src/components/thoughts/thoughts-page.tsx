@@ -211,7 +211,7 @@ function WebpagePreview({ item }: { item: ThoughtItem }) {
         <div className="font-mono text-xs uppercase tracking-wider text-primary">
           {item.webpage.sitename}
         </div>
-        <CardTitle className="font-heading text-xl font-normal">
+        <CardTitle className="font-heading text-lg font-semibold">
           {item.webpage.title}
         </CardTitle>
       </CardHeader>

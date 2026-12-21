@@ -239,7 +239,7 @@ function renderBlock(
     case "heading_1":
       return (
         <>
-          <h1 className="font-heading text-4xl font-normal leading-none tracking-tight text-foreground sm:text-5xl md:text-6xl">
+          <h1 className="font-heading text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl md:text-5xl">
             {renderRichText(getRichText(block))}
           </h1>
           {renderChildren(block, tableComponents)}
@@ -248,7 +248,7 @@ function renderBlock(
     case "heading_2":
       return (
         <>
-          <h2 className="font-heading text-3xl font-normal tracking-tight text-foreground sm:text-4xl">
+          <h2 className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
             {renderRichText(getRichText(block))}
           </h2>
           {renderChildren(block, tableComponents)}
@@ -257,7 +257,7 @@ function renderBlock(
     case "heading_3":
       return (
         <>
-          <h3 className="font-heading text-2xl font-normal tracking-tight text-foreground sm:text-3xl">
+          <h3 className="font-heading text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
             {renderRichText(getRichText(block))}
           </h3>
           {renderChildren(block, tableComponents)}
@@ -370,7 +370,7 @@ function renderBlock(
                 <CardDescription className="font-mono text-xs uppercase tracking-widest text-primary">
                   Reference
                 </CardDescription>
-                <CardTitle className="font-heading text-2xl text-foreground">
+                <CardTitle className="font-heading text-lg font-semibold text-foreground">
                   {readPlainText(bookmark?.caption) || url}
                 </CardTitle>
               </CardHeader>
