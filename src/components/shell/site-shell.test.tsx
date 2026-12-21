@@ -46,6 +46,7 @@ describe("site shell", () => {
       "Jike",
       "Github",
       "Telegram",
+      "X",
     ]);
   });
 
@@ -65,6 +66,7 @@ describe("site shell", () => {
     expect(markup).toContain('href="https://github.com/sorcererxw"');
     expect(markup).toContain('href="https://t.me/s/tech_bb"');
     expect(markup).toContain('href="https://jike.sorcererxw.com"');
+    expect(markup).toContain('href="https://x.com/sorcererxw"');
     expect(markup).not.toContain('href="/stack"');
     expect(markup).not.toContain('href="/blog"');
     expect(markup).not.toContain('href="/projects"');
