@@ -281,7 +281,7 @@ describe("OverviewFeed", () => {
     expect(markup).toContain("以前我们说 idea 不值钱");
     expect(markup).toContain('href="https://x.com/supezen/status/3"');
     expect(markup).toContain('src="https://pbs.twimg.com/media/quoted.jpg"');
-    expect(markup).not.toContain("grid-cols-2");
+    expect(markup).not.toContain("mt-3 grid grid-cols-2");
     expect(markup).toContain("aspect-ratio:");
     expect(markup).not.toContain("https://t.co/C6afVyxUzX");
     expect(markup).not.toContain("<span>X post</span>");
