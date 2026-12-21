@@ -29,7 +29,7 @@ export const badgeVariants = cva(
         outline:
           "border-border bg-background text-muted-foreground [button&,a&]:hover:border-primary [button&,a&]:hover:bg-dither-amber [button&,a&]:hover:text-primary",
         secondary:
-          "border-border bg-surface-sunken text-muted-foreground [button&,a&]:hover:border-primary [button&,a&]:hover:text-primary",
+          "border-transparent bg-surface-sunken/90 text-muted-foreground [button&,a&]:hover:text-primary",
         success: "border-success/40 bg-success/10 text-success-foreground",
         warning: "border-primary/45 bg-dither-amber text-primary",
       },

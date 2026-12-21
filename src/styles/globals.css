@@ -48,14 +48,17 @@
   --success-foreground: #1f5c3b;
   --warning: #9e6b24;
   --warning-foreground: #785016;
-  --border: rgb(23 23 21 / 0.16);
-  --input: rgb(23 23 21 / 0.22);
+  --border: rgb(23 23 21 / 0.1);
+  --input: rgb(23 23 21 / 0.16);
   --ring: #9e6b24;
   --surface-sunken: #ece7db;
   --dither-dot: rgb(23 23 21 / 0.16);
-  --dither-dot-subtle: rgb(23 23 21 / 0.055);
-  --dither-amber: rgb(158 107 36 / 0.24);
-  --dither-amber-strong: rgb(158 107 36 / 0.42);
+  --dither-dot-subtle: rgb(23 23 21 / 0.05);
+  --dither-amber: rgb(158 107 36 / 0.22);
+  --dither-amber-strong: rgb(158 107 36 / 0.38);
+  --dither-shadow-bg: rgb(158 107 36 / 0.08);
+  --dither-shadow-dot: rgb(158 107 36 / 0.48);
+  --dither-shadow-dot-alt: rgb(23 23 21 / 0.22);
 }
 
 .dark,
@@ -63,15 +66,15 @@
   color-scheme: dark;
   --background: #141413;
   --foreground: #ede9dc;
-  --card: #171715;
+  --card: #181816;
   --card-foreground: #ede9dc;
-  --popover: #171715;
+  --popover: #181816;
   --popover-foreground: #ede9dc;
   --primary: #d4a359;
   --primary-foreground: #141413;
-  --secondary: #1d1d1b;
+  --secondary: #1e1e1c;
   --secondary-foreground: #ede9dc;
-  --muted: #1d1d1b;
+  --muted: #1e1e1c;
   --muted-foreground: #a8a396;
   --accent: #d4a359;
   --accent-foreground: #141413;
@@ -83,14 +86,17 @@
   --success-foreground: #8ad0a9;
   --warning: #d4a359;
   --warning-foreground: #e8be7d;
-  --border: rgb(230 226 211 / 0.16);
-  --input: rgb(230 226 211 / 0.22);
+  --border: rgb(230 226 211 / 0.09);
+  --input: rgb(230 226 211 / 0.15);
   --ring: #d4a359;
   --surface-sunken: #10100f;
-  --dither-dot: rgb(230 226 211 / 0.18);
-  --dither-dot-subtle: rgb(230 226 211 / 0.055);
-  --dither-amber: rgb(212 163 89 / 0.34);
-  --dither-amber-strong: rgb(212 163 89 / 0.52);
+  --dither-dot: rgb(230 226 211 / 0.16);
+  --dither-dot-subtle: rgb(230 226 211 / 0.05);
+  --dither-amber: rgb(212 163 89 / 0.3);
+  --dither-amber-strong: rgb(212 163 89 / 0.48);
+  --dither-shadow-bg: rgb(212 163 89 / 0.09);
+  --dither-shadow-dot: rgb(212 163 89 / 0.62);
+  --dither-shadow-dot-alt: rgb(230 226 211 / 0.24);
 }
 
 @theme inline {
@@ -158,8 +164,6 @@
 
   body {
     @apply bg-background text-foreground;
-    background-image: radial-gradient(var(--dither-dot-subtle) 1px, transparent 0);
-    background-size: 4px 4px;
   }
 
   ::selection {
@@ -201,6 +205,17 @@
     -2px 0;
 }
 
+@utility bg-dither-shadow {
+  background-color: var(--dither-shadow-bg);
+  background-image:
+    radial-gradient(var(--dither-shadow-dot) 1.25px, transparent 0),
+    radial-gradient(var(--dither-shadow-dot-alt) 1px, transparent 0);
+  background-size: 6px 6px;
+  background-position:
+    0 0,
+    3px 3px;
+}
+
 @utility frame-grimoire {
   isolation: isolate;
   position: relative;
@@ -209,12 +224,12 @@
   background-image: radial-gradient(var(--dither-dot) 1px, transparent 0);
   background-size: 4px 4px;
   border-radius: 0;
-  padding: 9px;
+  padding: 7px;
 
   &::before {
     content: "";
     position: absolute;
-    inset: 8px;
+    inset: 6px;
     border: 1px solid var(--border);
     background-color: var(--card);
     z-index: -1;
@@ -223,13 +238,11 @@
 }
 
 @utility dither-rule {
-  height: 8px;
+  height: 6px;
   width: 100%;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  background-color: var(--background);
   background-image: radial-gradient(var(--dither-dot) 1px, transparent 0);
   background-size: 4px 4px;
+  opacity: 0.72;
 }
 
 @layer utilities {

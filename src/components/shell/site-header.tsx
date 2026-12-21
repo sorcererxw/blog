@@ -21,15 +21,13 @@ export function SiteHeader({ currentPath = null }: SiteHeaderProps) {
           className="group inline-flex items-center gap-3 text-foreground transition-colors hover:text-primary focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-primary"
           href="/"
         >
-          <span className="inline-flex size-9 shrink-0 items-center justify-center border border-border bg-card p-1.5 transition-colors group-hover:border-primary group-hover:bg-dither-amber">
-            <img
-              alt="sorcererxw blog logo"
-              className="h-full w-auto flex-none"
-              height={24}
-              src="/favicon.svg"
-              width={22}
-            />
-          </span>
+          <img
+            alt="sorcererxw blog logo"
+            className="h-8 w-auto flex-none"
+            height={32}
+            src="/favicon.svg"
+            width={30}
+          />
           <span className="font-heading text-2xl leading-none tracking-tight sm:text-3xl">
             sorcererxw
           </span>

@@ -16,6 +16,26 @@ Use it to capture:
 
 Write concrete entries so future agents can continue work without replaying prior terminal sessions.
 
+## 2026-12-21 - Refine Dither Visual Density & Add Floating Dither Card Hover (PR #60)
+
+Status: done locally and pushing to PR #60
+
+Summary:
+
+- softened border density site-wide based on preview feedback: lowered `--border` to `9%` (dark) / `10%` (light), removed full-page body dot static, removed redundant nested wireframes (logo box, Profile Hero double `.frame-grimoire` + metadata header bar, filter bar bottom rule + outer `TabsList` border, `Badge` secondary border, card media/footer divider rules, `QuotePreview` 4-sided box, article hero double frame, `.dither-rule` double borders)
+- introduced `@utility bg-dither-shadow` (staggered 2-layer `6px × 6px` ordered dither shadow) and added a prominent floating hover/focus parallax interaction (`-translate-x-1 -translate-y-1` card lift + `translate-x-2 translate-y-2` dither shadow reveal) across clickable Overview Feed cards, Article/Home bookmark cards, ProjectsList, and ArticleList, increasing masonry spacing to `gap-5` (`20px`)
+
+Files:
+
+- Updated: `src/styles/globals.css`, `src/lib/utils.ts`, `src/components/ui/badge.tsx`, `src/components/ui/tabs.tsx`, `src/components/ui/segmented-control.tsx`, `src/components/shell/site-header.tsx`, `src/components/home/profile-hero.tsx`, `src/components/home/intro.module.css`, `src/components/feed/overview-feed-view.tsx`, `src/components/feed/masonry-feed.module.css`, `src/domains/feed/feed-layout-engine.ts`, `src/components/article/article-detail-view.tsx`, `src/components/article/article-detail-view.module.css`, `src/components/article/article-list.tsx`, `src/components/projects/projects-list.tsx`, `DESIGN.md`, `docs/task-ledger.md`
+
+Verification:
+
+- `pnpm test`: PASS (`40` files, `145` tests).
+- `pnpm typecheck`: PASS (`0` errors).
+- `pnpm lint`: PASS (`0` errors, `0` warnings).
+- `pnpm build`: PASS (`1.50s`; verified `.bg-dither-shadow`, `group-hover:-translate-x-1`, and `group-hover:translate-x-2` in compiled CSS).
+
 ## 2026-12-21 - Comprehensive SpellTip Dither Visual Redesign
 
 Status: done locally

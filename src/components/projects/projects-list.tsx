@@ -57,7 +57,13 @@ export function ProjectsList({ items, className }: ProjectsListProps) {
         items={items}
         renderItem={(item) => {
           const card = (
-            <Card className="group h-full rounded-none border border-border bg-card py-0 transition-colors duration-150 hover:border-primary/80 [&:hover_.project-card-cta]:text-primary [&:hover_.project-card-title]:text-primary">
+            <Card
+              className={cn(
+                "relative z-10 h-full rounded-none border border-border bg-card py-0 transition-[transform,border-color] duration-200 ease-out [&:hover_.project-card-cta]:text-primary [&:hover_.project-card-title]:text-primary",
+                item.url &&
+                  "group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:border-primary/75 group-active:translate-x-0 group-active:translate-y-0",
+              )}
+            >
               <div className="grid h-full gap-4 p-5">
                 <div className="flex items-start gap-3">
                   {item.emoji ? (
@@ -73,7 +79,7 @@ export function ProjectsList({ items, className }: ProjectsListProps) {
                   {item.description}
                 </p>
                 {item.url ? (
-                  <span className="project-card-cta mt-auto inline-flex border-t border-border/80 pt-3 font-mono text-xs font-medium uppercase tracking-widest text-muted-foreground transition-colors">
+                  <span className="project-card-cta mt-auto inline-flex pt-1 font-mono text-xs font-medium uppercase tracking-widest text-muted-foreground transition-colors">
                     Visit project ↗
                   </span>
                 ) : null}
@@ -82,10 +88,16 @@ export function ProjectsList({ items, className }: ProjectsListProps) {
           );
 
           return (
-            <article className="h-full">
+            <article className={cn("relative h-full", item.url && "group")}>
+              {item.url ? (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 border border-primary/45 bg-dither-shadow opacity-0 transition-[opacity,transform] duration-200 ease-out group-hover:translate-x-2 group-hover:translate-y-2 group-hover:opacity-100 group-active:translate-x-1 group-active:translate-y-1"
+                />
+              ) : null}
               {item.url ? (
                 <SiteLink
-                  className="flex h-full flex-col text-inherit no-underline"
+                  className="relative z-10 flex h-full flex-col text-inherit no-underline"
                   href={item.url}
                   rel="noreferrer"
                   target="_blank"

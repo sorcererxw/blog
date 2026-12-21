@@ -252,7 +252,7 @@ function MediaGrid({
     const [media] = item.media;
 
     return (
-      <div className="aspect-[16/10] overflow-hidden border-b border-border bg-surface-sunken bg-dither-subtle">
+      <div className="aspect-[16/10] overflow-hidden bg-surface-sunken bg-dither-subtle">
         <ResponsiveRemoteImage
           alt={media.alt}
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.015]"
@@ -268,7 +268,7 @@ function MediaGrid({
   }
 
   return (
-    <div className="grid grid-cols-2 gap-px overflow-hidden border-b border-border bg-border">
+    <div className="grid grid-cols-2 gap-px overflow-hidden bg-background">
       {item.media.map((media, index) => (
         <div
           className={cn(
@@ -318,7 +318,7 @@ function QuoteMediaGrid({ media }: { media: FeedMediaPreview[] }) {
 
     return (
       <div
-        className="mt-3 overflow-hidden border border-border bg-surface-sunken bg-dither-subtle"
+        className="mt-3 overflow-hidden bg-surface-sunken bg-dither-subtle"
         style={{ aspectRatio: String(getSingleQuoteMediaAspectRatio(item)) }}
       >
         <ResponsiveRemoteImage
@@ -335,7 +335,7 @@ function QuoteMediaGrid({ media }: { media: FeedMediaPreview[] }) {
   }
 
   return (
-    <div className="mt-3 grid grid-cols-2 gap-px overflow-hidden border border-border bg-border">
+    <div className="mt-3 grid grid-cols-2 gap-px overflow-hidden bg-background">
       {visibleMedia.map((item, index) => (
         <div
           className={cn(
@@ -367,7 +367,7 @@ function QuotePreview({ quote }: { quote: FeedQuotePreview }) {
 
   return (
     <SiteLink
-      className="block border border-border bg-surface-sunken bg-dither-subtle px-4 py-3 text-inherit no-underline transition-colors hover:border-primary/70"
+      className="block border-l-2 border-primary/45 bg-surface-sunken/85 px-4 py-3 text-inherit no-underline transition-colors hover:border-primary hover:bg-surface-sunken"
       href={quote.url}
       prefetch={false}
       rel="noreferrer"
@@ -448,7 +448,7 @@ function ModuleInner({
         )}
         <FeedText item={item} />
         {item.quote ? <QuotePreview quote={item.quote} /> : null}
-        <div className="mt-1 flex items-center justify-between gap-3 border-t border-border/80 pt-3">
+        <div className="flex items-center justify-between gap-3 pt-1">
           {footerDestination && footerDestination.kind !== "none" ? (
             <SiteLink
               className="justify-self-start no-underline hover:[&_time]:text-primary hover:[&_time]:underline hover:[&_time]:underline-offset-4"
@@ -469,7 +469,7 @@ function ModuleInner({
           {hasDestination ? (
             <ArrowUpRight
               aria-hidden="true"
-              className="size-3.5 shrink-0 text-muted-foreground transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary"
+              className="size-3.5 shrink-0 text-muted-foreground/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary"
             />
           ) : null}
         </div>
@@ -550,8 +550,10 @@ const FeedModule = memo(function FeedModule({
         destination ? `Open ${item.metaLabel ?? item.type} item` : undefined
       }
       className={cn(
-        "group block gap-0 overflow-hidden border border-border bg-card px-0 py-0 text-inherit no-underline transition-colors duration-150 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-primary",
-        destination && "cursor-pointer hover:border-primary/80",
+        "relative z-10 block gap-0 overflow-hidden border border-border bg-card px-0 py-0 text-inherit no-underline transition-[transform,border-color,background-color] duration-200 ease-out focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none",
+        isFeature && "border-t-2 border-t-primary/70",
+        destination &&
+          "cursor-pointer group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:border-primary/75 group-focus-within:-translate-x-1 group-focus-within:-translate-y-1 group-focus-within:border-primary/75 group-active:translate-x-0 group-active:translate-y-0",
       )}
       data-size={moduleSize}
       onClick={destination ? handleCardClick : undefined}
@@ -569,7 +571,13 @@ const FeedModule = memo(function FeedModule({
   );
 
   return (
-    <article className={cn(isFeature && "frame-grimoire")}>
+    <article className={cn("relative", destination && "group")}>
+      {destination ? (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 border border-primary/45 bg-dither-shadow opacity-0 transition-[opacity,transform] duration-200 ease-out group-hover:translate-x-2 group-hover:translate-y-2 group-hover:opacity-100 group-focus-within:translate-x-2 group-focus-within:translate-y-2 group-focus-within:opacity-100 group-active:translate-x-1 group-active:translate-y-1 motion-reduce:transition-none"
+        />
+      ) : null}
       {surface}
     </article>
   );
@@ -607,7 +615,7 @@ function mergeItemsForExit(
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
-const FEED_COLUMN_GAP = 16;
+const FEED_COLUMN_GAP = 20;
 
 type MeasuredHeightCache = {
   columnWidthKey: number;
@@ -874,39 +882,32 @@ export function OverviewFeed({ initialFilter, items }: OverviewFeedProps) {
       data-overview-feed
       id="overview"
     >
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
-        <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-muted-foreground">
-          <PixelGlyph className="text-primary" name="all" size={12} />
-          <span>Overview</span>
-        </div>
-
-        <div className="flex max-w-full flex-nowrap items-center overflow-x-auto">
-          <Tabs value={activeFilterKey}>
-            <TabsList aria-label="Overview feed filters">
-              {filterLinks.map((link) => (
-                <TabsTab
-                  key={link.key}
-                  nativeButton={false}
-                  render={
-                    <SiteLink
-                      data-overview-filter-link
-                      href={link.href}
-                      onClick={handleFilterClick(link.href)}
-                    />
-                  }
-                  value={link.key}
-                >
-                  <PixelGlyph
-                    className="text-primary"
-                    name={link.glyph}
-                    size={10}
+      <div className="mb-6 flex flex-nowrap items-center justify-start gap-4 overflow-x-auto sm:justify-end">
+        <Tabs value={activeFilterKey}>
+          <TabsList aria-label="Overview feed filters">
+            {filterLinks.map((link) => (
+              <TabsTab
+                key={link.key}
+                nativeButton={false}
+                render={
+                  <SiteLink
+                    data-overview-filter-link
+                    href={link.href}
+                    onClick={handleFilterClick(link.href)}
                   />
-                  <span>{link.label}</span>
-                </TabsTab>
-              ))}
-            </TabsList>
-          </Tabs>
-        </div>
+                }
+                value={link.key}
+              >
+                <PixelGlyph
+                  className="text-primary"
+                  name={link.glyph}
+                  size={10}
+                />
+                <span>{link.label}</span>
+              </TabsTab>
+            ))}
+          </TabsList>
+        </Tabs>
       </div>
 
       <div aria-live="polite" data-overview-feed-region ref={feedRegionRef}>
@@ -923,14 +924,14 @@ export function OverviewFeed({ initialFilter, items }: OverviewFeedProps) {
           >
             {hydratedLayout ? (
               <div
-                className="mt-4 grid gap-4"
+                className="mt-4 grid gap-5"
                 data-feed-layout="hydrated-masonry"
                 style={{
                   gridTemplateColumns: `repeat(${hydratedLayout.columns.length}, minmax(0, 1fr))`,
                 }}
               >
                 {hydratedLayout.columns.map((column, columnIndex) => (
-                  <div className="flex flex-col gap-4" key={columnIndex}>
+                  <div className="flex flex-col gap-5" key={columnIndex}>
                     {column.items.map(({ item }) => (
                       <div
                         className={masonryStyles.cell}
@@ -949,7 +950,7 @@ export function OverviewFeed({ initialFilter, items }: OverviewFeedProps) {
               </div>
             ) : (
               <div
-                className="mt-4 flex flex-col gap-4"
+                className="mt-4 flex flex-col gap-5"
                 data-feed-layout="fallback-single-column"
               >
                 {renderedItems.map((item) => (

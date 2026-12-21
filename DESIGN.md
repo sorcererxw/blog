@@ -11,10 +11,11 @@ colors:
     primary-foreground: "#141413"
     muted: "#1d1d1b"
     muted-foreground: "#a8a396"
-    border: "rgb(230 226 211 / 0.16)"
+    border: "rgb(230 226 211 / 0.09)"
     ring: "#d4a359"
-    dither-dot: "rgb(230 226 211 / 0.18)"
-    dither-amber: "rgb(212 163 89 / 0.34)"
+    dither-dot: "rgb(230 226 211 / 0.16)"
+    dither-amber: "rgb(212 163 89 / 0.30)"
+    dither-shadow-dot: "rgb(212 163 89 / 0.62)"
   light:
     background: "#f4f1e8"
     foreground: "#171715"
@@ -24,10 +25,11 @@ colors:
     primary-foreground: "#faf8f2"
     muted: "#ebe6da"
     muted-foreground: "#5f5b51"
-    border: "rgb(23 23 21 / 0.16)"
+    border: "rgb(23 23 21 / 0.10)"
     ring: "#9e6b24"
     dither-dot: "rgb(23 23 21 / 0.16)"
-    dither-amber: "rgb(158 107 36 / 0.24)"
+    dither-amber: "rgb(158 107 36 / 0.22)"
+    dither-shadow-dot: "rgb(158 107 36 / 0.48)"
 typography:
   display:
     fontFamily: "Instrument Serif, Georgia, serif"
@@ -119,7 +121,8 @@ Inspired directly by SpellTip's (`https://spelltip.com/`) 1-bit dithered editori
 Depth comes from structural `1px` borders, tonal step changes (`--surface-sunken` -> `--background` -> `--card`), and ordered dither textures rather than soft blur shadows:
 
 - **`.frame-grimoire`**: Double-bordered `9px` outer mat filled with `.bg-dither` wrapping an inner `1px`-bordered `var(--card)` plate. Used for the Profile Hero, `feature` feed cards, Article Detail Hero, and `PublicBoundary`.
-- **`.dither-rule`**: `8px` horizontal `.bg-dither` strip bounded by `1px` top/bottom hairlines separating major page regions and Notion dividers.
+- **`.bg-dither-shadow` (Card Hover Float)**: Staggered 2-layer `6px × 6px` ordered dither shadow plane behind clickable cards; on hover/focus, the card lifts up-left (`-4px, -4px`) while the dither shadow emerges down-right (`+8px, +8px`) for crisp tactile floating parallax without blur shadows.
+- **`.dither-rule`**: Borderless `6px` horizontal `.bg-dither` strip softly separating major page regions and Notion dividers.
 - **`.bg-dither-amber`**: Brass/amber `4px` stipple wash applied to interactive hover states, active filter tab indicators, and button shadows.
 - **`.publication-button`**: Square monospace CTA with a `4px 4px` amber dither offset shadow and crisp tactile translate on hover/press.
 

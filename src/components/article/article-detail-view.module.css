@@ -10,14 +10,11 @@
   gap: 3rem;
 }
 
-.heroFrame {
-  width: 100%;
-}
-
 .hero {
   position: relative;
   overflow: clip;
   min-height: clamp(22rem, 52vw, 36rem);
+  border: 1px solid var(--border);
   border-radius: 0;
   background: var(--surface-sunken);
 }
@@ -362,21 +359,48 @@
 }
 
 .bookmarkLink {
+  position: relative;
   display: block;
   text-decoration: none;
 }
 
-.bookmark {
-  display: block;
+.bookmarkLink::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in oklab, var(--primary) 45%, transparent);
+  background-color: var(--dither-shadow-bg);
+  background-image:
+    radial-gradient(var(--dither-shadow-dot) 1.25px, transparent 0),
+    radial-gradient(var(--dither-shadow-dot-alt) 1px, transparent 0);
+  background-size: 6px 6px;
+  background-position:
+    0 0,
+    3px 3px;
+  opacity: 0;
+  pointer-events: none;
   transition:
-    border-color 150ms ease,
-    background-color 150ms ease;
+    opacity 200ms ease,
+    transform 200ms ease;
 }
 
-.bookmark:hover {
-  border-color: var(--primary);
-  background-image: radial-gradient(var(--dither-amber) 1px, transparent 0);
-  background-size: 4px 4px;
+.bookmarkLink:hover::before {
+  opacity: 1;
+  transform: translate(8px, 8px);
+}
+
+.bookmark {
+  position: relative;
+  z-index: 1;
+  display: block;
+  transition:
+    transform 200ms ease,
+    border-color 200ms ease;
+}
+
+.bookmarkLink:hover .bookmark {
+  border-color: color-mix(in oklab, var(--primary) 75%, transparent);
+  transform: translate(-4px, -4px);
 }
 
 .bookmarkImageWrap {

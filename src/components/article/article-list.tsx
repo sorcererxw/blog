@@ -90,13 +90,17 @@ export function ArticleList({ items, className }: ArticleListProps) {
               <article
                 key={item.slug}
                 className={cn(
-                  "min-w-0 border border-border bg-card transition-colors hover:border-primary/80",
-                  index === 0 && "frame-grimoire sm:col-span-2",
+                  "group relative min-w-0",
+                  index === 0 && "sm:col-span-2",
                 )}
               >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 border border-primary/45 bg-dither-shadow opacity-0 transition-[opacity,transform] duration-200 ease-out group-hover:translate-x-2 group-hover:translate-y-2 group-hover:opacity-100 group-active:translate-x-1 group-active:translate-y-1"
+                />
                 <SiteLink
                   className={cn(
-                    "group grid gap-4 bg-card p-5 text-inherit no-underline",
+                    "relative z-10 grid gap-4 border border-border bg-card p-5 text-inherit no-underline transition-[transform,border-color] duration-200 ease-out group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:border-primary/75 group-active:translate-x-0 group-active:translate-y-0",
                     index === 0 &&
                       "sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] sm:items-start",
                   )}

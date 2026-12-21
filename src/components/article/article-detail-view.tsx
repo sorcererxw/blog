@@ -553,64 +553,62 @@ export function ArticleDetailView({
   return (
     <article className={cn(styles.article, className)}>
       <div className={styles.page}>
-        <header className={cn("frame-grimoire", styles.heroFrame)}>
-          <div className={styles.hero}>
-            <div
-              className={styles.coverWrap}
-              aria-hidden={article.cover ? undefined : true}
-            >
-              {article.cover ? (
-                <ResponsiveRemoteImage
-                  alt={article.title}
-                  className={styles.cover}
-                  fetchPriority="high"
-                  preset="hero"
-                  src={article.cover}
-                />
-              ) : (
-                <div className={cn(styles.cover, styles.coverEmpty)}>
-                  <span className={styles.coverFallback}>Article</span>
-                </div>
-              )}
-              <div aria-hidden="true" className={styles.coverScrim} />
+        <header className={styles.hero}>
+          <div
+            className={styles.coverWrap}
+            aria-hidden={article.cover ? undefined : true}
+          >
+            {article.cover ? (
+              <ResponsiveRemoteImage
+                alt={article.title}
+                className={styles.cover}
+                fetchPriority="high"
+                preset="hero"
+                src={article.cover}
+              />
+            ) : (
+              <div className={cn(styles.cover, styles.coverEmpty)}>
+                <span className={styles.coverFallback}>Article</span>
+              </div>
+            )}
+            <div aria-hidden="true" className={styles.coverScrim} />
+          </div>
+
+          <div className={styles.head}>
+            <div className={styles.kicker}>
+              <PixelGlyph className="text-primary" name="writing" size={12} />
+              <span>Writing</span>
             </div>
 
-            <div className={styles.head}>
-              <div className={styles.kicker}>
-                <PixelGlyph className="text-primary" name="writing" size={12} />
-                <span>Writing</span>
-              </div>
+            <h1 className={styles.headline}>{article.title}</h1>
 
-              <h1 className={styles.headline}>{article.title}</h1>
-
-              <div className={styles.byline}>
-                <span className={styles.authorBadge} aria-hidden="true">
-                  {iconLabel ? (
-                    <span className={styles.mark}>{iconLabel}</span>
-                  ) : article.icon?.kind === "url" ? (
-                    <span
-                      className={styles.iconImage}
-                      style={{
-                        backgroundImage: `url(${buildCloudflareImageUrl(article.icon.value, "icon")})`,
-                      }}
-                    />
-                  ) : (
-                    <span className={styles.authorInitial}>S</span>
-                  )}
-                </span>
-                <SiteLink className={styles.authorLink} href={authorHref}>
-                  sorcererxw
-                </SiteLink>
-                <span className={styles.separator} aria-hidden="true">
-                  ·
-                </span>
-                <time
-                  className={styles.date}
-                  dateTime={articleDate.toISOString()}
-                >
-                  {date}
-                </time>
-              </div>
+            <div className={styles.byline}>
+              <span className={styles.authorBadge} aria-hidden="true">
+                {iconLabel ? (
+                  <span className={styles.mark}>{iconLabel}</span>
+                ) : article.icon?.kind === "url" ? (
+                  <span
+                    className={styles.iconImage}
+                    style={{
+                      backgroundImage: `url(${buildCloudflareImageUrl(article.icon.value, "icon")})`,
+                    }}
+                  />
+                ) : (
+                  <span className={styles.authorInitial}>S</span>
+                )}
+              </span>
+              <SiteLink className={styles.authorLink} href={authorHref}>
+                sorcererxw
+              </SiteLink>
+              <span className={styles.separator} aria-hidden="true">
+                ·
+              </span>
+              <time
+                className={styles.date}
+                dateTime={articleDate.toISOString()}
+              >
+                {date}
+              </time>
             </div>
           </div>
         </header>

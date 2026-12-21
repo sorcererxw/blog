@@ -9,6 +9,7 @@ const twMerge = extendTailwindMerge({
         "bg-dither-subtle",
         "bg-dither-amber",
         "bg-dither-checker",
+        "bg-dither-shadow",
       ],
     },
   },
