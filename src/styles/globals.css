@@ -59,6 +59,9 @@
   --dither-shadow-bg: rgb(158 107 36 / 0.08);
   --dither-shadow-dot: rgb(158 107 36 / 0.48);
   --dither-shadow-dot-alt: rgb(23 23 21 / 0.22);
+  --dither-sheen-dot: rgb(23 23 21 / 0.18);
+  --dither-sheen-edge: rgb(250 248 242 / 0.55);
+  --dither-sheen-core: rgb(158 107 36 / 0.24);
 }
 
 .dark,
@@ -97,6 +100,9 @@
   --dither-shadow-bg: rgb(212 163 89 / 0.09);
   --dither-shadow-dot: rgb(212 163 89 / 0.62);
   --dither-shadow-dot-alt: rgb(230 226 211 / 0.24);
+  --dither-sheen-dot: rgb(230 226 211 / 0.22);
+  --dither-sheen-edge: rgb(237 233 220 / 0.08);
+  --dither-sheen-core: rgb(212 163 89 / 0.28);
 }
 
 @theme inline {
@@ -318,5 +324,73 @@
   .publication-link:focus-visible {
     outline: 1px solid var(--primary);
     outline-offset: 2px;
+  }
+
+  .dither-image-shell {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background-color: var(--surface-sunken);
+    background-image: radial-gradient(var(--dither-sheen-dot) 1px, transparent 0);
+    background-size: 4px 4px;
+  }
+
+  .dither-image-shell::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    will-change: transform, opacity;
+    background: linear-gradient(
+      108deg,
+      transparent 22%,
+      var(--dither-sheen-edge) 43%,
+      var(--dither-sheen-core) 50%,
+      var(--dither-sheen-edge) 57%,
+      transparent 78%
+    );
+    transform: translateX(-120%);
+    opacity: 1;
+    transition: opacity 260ms ease-out;
+  }
+
+  .dither-image-shell[data-image-state="loading"]::after {
+    animation: dither-loading-sheen 1.45s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  .dither-image-shell[data-image-state="loaded"]::after,
+  .dither-image-shell[data-image-state="error"]::after {
+    animation: none;
+    opacity: 0;
+  }
+
+  .dither-image-shell[data-image-state="loaded"] {
+    background-image: none;
+  }
+}
+
+@keyframes dither-loading-sheen {
+  0% {
+    transform: translateX(-120%);
+  }
+
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dither-image-shell[data-image-state="loading"]::after {
+    animation: none;
+    transform: none;
+    background: linear-gradient(
+      108deg,
+      transparent 30%,
+      var(--dither-sheen-edge) 46%,
+      var(--dither-sheen-core) 50%,
+      var(--dither-sheen-edge) 54%,
+      transparent 70%
+    );
   }
 }

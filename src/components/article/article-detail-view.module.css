@@ -1,13 +1,17 @@
 .article {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 3rem;
+  min-width: 0;
 }
 
 .page {
   width: min(100% - 2.5rem, 64rem);
   margin-inline: auto;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 3rem;
+  min-width: 0;
 }
 
 .hero {
@@ -22,6 +26,11 @@
 .coverWrap {
   position: absolute;
   inset: 0;
+}
+
+.coverWrap > * {
+  width: 100%;
+  height: 100%;
 }
 
 .cover {
@@ -163,15 +172,35 @@
 
 .body {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 3rem;
   justify-items: center;
+  min-width: 0;
 }
 
 .reading {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
   width: min(100%, 44rem);
   min-width: 0;
+}
+
+.reading > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.reading figure,
+.reading li,
+.reading details {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.reading iframe {
+  max-width: 100%;
+  border: 1px solid var(--border);
 }
 
 .reading h2,
@@ -253,6 +282,8 @@
 }
 
 .highlightedCode {
+  min-width: 0;
+  max-width: 100%;
   overflow-x: auto;
   font-size: 0.84375rem;
 }
@@ -342,6 +373,7 @@
   font-family: var(--font-code), monospace;
   font-size: 0.85em;
   color: var(--foreground);
+  overflow-wrap: anywhere;
 }
 
 .headingAnchor {
@@ -421,32 +453,37 @@
 }
 
 .mediaBlock {
-  max-width: 48rem;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
 }
 
 .children {
   margin-top: 1rem;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
+  min-width: 0;
 }
 
 .todo {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 0.75rem;
   align-items: start;
+  min-width: 0;
 }
 
 .listItemContent {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
+  min-width: 0;
 }
 
 .callout {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: start;
-  gap: 1rem;
+  display: block;
+  min-width: 0;
 }
 
 .calloutGray {
@@ -566,7 +603,9 @@
 
 .column {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
+  min-width: 0;
 }
 
 .endMatter {

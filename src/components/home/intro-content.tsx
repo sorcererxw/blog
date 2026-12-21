@@ -284,11 +284,11 @@ function renderBlock(
 
       return (
         <Card className={cn(styles.callout, "bg-surface-sunken bg-dither-subtle")}>
-          <CardContent className="grid grid-cols-[auto_1fr] gap-4 pt-5">
+          <CardContent className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 pt-5">
             <div className="pt-0.5 font-mono text-base text-primary">
               {icon ?? "!"}
             </div>
-            <div className="space-y-3 text-base leading-relaxed text-foreground">
+            <div className="min-w-0 space-y-3 text-base leading-relaxed text-foreground">
               <div>{renderRichText(getRichText(block))}</div>
               {renderChildren(block, tableComponents)}
             </div>

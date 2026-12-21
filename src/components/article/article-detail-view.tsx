@@ -312,8 +312,8 @@ function renderBlock(block: ArticleDetailBlock) {
       }
 
       return (
-        <figure className="space-y-2.5">
-          <div className="border border-border bg-surface-sunken">
+        <figure className="min-w-0 max-w-full space-y-2.5">
+          <div className="min-w-0 max-w-full overflow-hidden border border-border bg-surface-sunken">
             {block.language ? (
               <div className="flex items-center justify-between border-b border-border bg-card bg-dither-subtle px-3.5 py-2">
                 <p className="m-0 font-mono text-xs font-medium uppercase tracking-widest text-muted-foreground">
@@ -404,11 +404,11 @@ function renderBlock(block: ArticleDetailBlock) {
             colorToClassName(block.color),
           )}
         >
-          <CardContent className="grid grid-cols-[auto_1fr] gap-4 pt-5">
+          <CardContent className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 pt-5">
             <div className="pt-0.5 font-mono text-base text-primary">
               {block.emoji ?? "!"}
             </div>
-            <div className="space-y-3 text-base leading-relaxed text-foreground">
+            <div className="min-w-0 space-y-3 text-base leading-relaxed text-foreground">
               <div>{renderRichText(block.richText, block.text)}</div>
               {renderChildren(block.children)}
             </div>

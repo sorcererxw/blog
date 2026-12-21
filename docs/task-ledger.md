@@ -16,6 +16,19 @@ Use it to capture:
 
 Write concrete entries so future agents can continue work without replaying prior terminal sessions.
 
+## 2026-12-21 - Add SpellTip Dither Sheen Image Loading & Fix Article Detail Grid Overflow (PR #60)
+
+Status: done locally and pushing to PR #60
+
+Summary:
+
+- ported SpellTip's `.sandbox-loading-sheen` (`108deg` amber/parchment light sweep over a `4px` dot matrix, `1.45s cubic-bezier(0.4, 0, 0.2, 1) infinite`, with `prefers-reduced-motion` static fallback) into `src/styles/globals.css` as `.dither-image-shell` and wrapped all remote images in `src/components/media/responsive-remote-image.tsx` with `data-image-state="loading" | "loaded" | "error"`, synchronous `.complete` hydration detection, smooth opacity fade-in, and `<noscript>` fallback in `src/routes/__root.tsx`
+- diagnosed and fixed full-page horizontal misalignment on `/articles/grpc-in-prod`: CSS Grid containers (`.article`, `.page`, `.body`, `.reading`, `.children`, `.listItemContent`, `.column`) omitted `grid-template-columns: minmax(0, 1fr)`, allowing wide `pre.shiki code` blocks inside `<figure><div class="border ...">` to expand implicit `auto` grid tracks past the reading column; also fixed `.callout` double-grid sizing on `<Card>` and added `overflow-wrap: anywhere` on `.inlineCode`
+
+Files:
+
+- Updated: `src/styles/globals.css`, `src/components/media/responsive-remote-image.tsx`, `src/components/media/responsive-remote-image.test.tsx`, `src/routes/__root.tsx`, `src/components/article/article-detail-view.tsx`, `src/components/article/article-detail-view.module.css`, `src/components/article/article-detail-view.test.tsx`, `src/components/home/intro-content.tsx`, `src/components/home/intro.module.css`, `docs/task-ledger.md`
+
 ## 2026-12-21 - Refine Dither Visual Density & Add Floating Dither Card Hover (PR #60)
 
 Status: done locally and pushing to PR #60

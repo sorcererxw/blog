@@ -48,6 +48,9 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
     >
       <head>
         <HeadContent />
+        <noscript>
+          <style>{`[data-image-state="loading"] img{opacity:1!important}[data-image-state="loading"]::after{display:none!important}`}</style>
+        </noscript>
         <script
           dangerouslySetInnerHTML={{ __html: TRAKS_QUEUE_INIT_SCRIPT }}
         />
